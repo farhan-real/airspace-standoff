@@ -169,7 +169,7 @@
   "./js/systems/engine/physics.js": "50e7dd413c40",
   "./js/systems/engine/presetexchange.js": "500df8d041ce",
   "./js/systems/engine/prng.js": "bc39f643fec5",
-  "./js/systems/engine/pwa.js": "e818dc3d0657",
+  "./js/systems/engine/pwa.js": "19bb38091243",
   "./js/systems/engine/rwr.js": "dac2f1c732e5",
   "./js/systems/engine/save/deserializer.js": "4a07d6e586f8",
   "./js/systems/engine/save/manager.js": "142e74e97232",
