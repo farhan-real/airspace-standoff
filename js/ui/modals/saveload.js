@@ -10,7 +10,7 @@ class SaveLoadModal {
         <div class="saveload-window">
           <div class="inspect-header">
             <div class="modal-title-row">
-              <h2>SAVED GAME</h2>
+              <h2>SAVED SORTIE</h2>
               <span class="subtext" style="color:var(--color-frost-glow);font-family:var(--font-dotdigital);font-size:0.62rem;">SINGLE SAVE OVERVIEW</span>
             </div>
             <button type="button" id="btn-close-saveload" class="hud-btn small"><img src="icons/close.svg" width="10" height="10" alt="Close"></button>
@@ -53,8 +53,8 @@ class SaveLoadModal {
     if (!save || save.isCompleted) {
       bodyEl.innerHTML = `
         <div class="saveload-empty">
-          <b>NO ACTIVE SAVED GAME</b>
-          <span>${save && save.isCompleted ? 'Your previous game has been completed. Start a New Game to play.' : 'Use SAVE or SAVE &amp; QUIT during a sortie to store progress.'}</span>
+          <b>NO ACTIVE SAVED SORTIE</b>
+          <span>${save && save.isCompleted ? 'Your previous sortie has been completed. Launch a new sortie to play.' : 'Use SAVE or SAVE &amp; QUIT during a sortie to store progress.'}</span>
         </div>`;
       footerEl.innerHTML = `
         <div class="saveload-footer-right">
@@ -128,7 +128,7 @@ class SaveLoadModal {
       <button type="button" id="btn-delete-saved-game" class="hud-btn alert">DELETE SAVE</button>
       <div class="saveload-footer-right">
         <button type="button" id="btn-saveload-cancel" class="hud-btn">CANCEL</button>
-        <button type="button" id="btn-resume-saved-game" class="hud-btn highlight">LOAD PREVIOUS GAME</button>
+        <button type="button" id="btn-resume-saved-game" class="hud-btn highlight">RESUME SORTIE</button>
       </div>`;
 
     requestAnimationFrame(() => {
@@ -148,7 +148,7 @@ class SaveLoadModal {
         if (typeof AudioSys !== 'undefined') AudioSys.playClick();
       };
       if (game && game.procurement && typeof game.procurement.showConfirmModal === 'function') {
-        game.procurement.showConfirmModal('DELETE SAVED GAME', `Delete saved game for "${sum.squadronName}" (${sum.elapsedClock})?`, doDelete, { confirmText: 'DELETE', isAlert: true });
+        game.procurement.showConfirmModal('DELETE SAVED SORTIE', `Delete saved sortie for "${sum.squadronName}" (${sum.elapsedClock})?`, doDelete, { confirmText: 'DELETE', isAlert: true });
       } else {
         doDelete();
       }

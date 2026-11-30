@@ -177,7 +177,7 @@ class ProcurementManager {
         const editorRandomRoster = window.MissionEditor && window.MissionEditor.canProvideRandomSquadron(this.game);
         const maxUnits = this.game.getMaxSquadronSize();
         if (this.game.procurementSquadron.length === 0 && !editorRandomRoster) {
-          this.showAlertModal('EMPTY SQUADRON', 'Add at least one aircraft to your squadron before starting a new game.');
+          this.showAlertModal('EMPTY SQUADRON', 'Add at least one aircraft to your squadron before launching a sortie.');
           return;
         }
         if (this.game.procurementSquadron.length > maxUnits && !editorRandomRoster) {
@@ -190,9 +190,9 @@ class ProcurementManager {
         }
         const isEditorSortie = Boolean(this.game.pendingMissionEditorSettings);
         const confirmText = isEditorSortie
-          ? 'Start this custom editor game? It will not be ranked or saved to the leaderboard.'
-          : `Start new game with ${this.game.procurementSquadron.length} aircraft?`;
-        this.showConfirmModal(isEditorSortie ? 'START UNRANKED GAME' : 'NEW GAME', confirmText, () => this.game.scrambleFlight(), { confirmText: 'START GAME', isAlert: false });
+          ? 'Launch this custom editor sortie? It will not be ranked or saved to the leaderboard.'
+          : `Launch sortie with your configured ${this.game.procurementSquadron.length}-aircraft squadron?`;
+        this.showConfirmModal(isEditorSortie ? 'LAUNCH UNRANKED SORTIE' : 'LAUNCH SORTIE', confirmText, () => this.game.scrambleFlight(), { confirmText: 'LAUNCH SORTIE', isAlert: false });
       };
     }
 
