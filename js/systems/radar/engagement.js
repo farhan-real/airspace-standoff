@@ -22,8 +22,9 @@ class RadarCombatRenderer {
     else { active = craftB; commanderTeam = activeUnit; detSet = team; }
 
     ctx.save();
-    ctx.lineWidth = 1.3;
-    ctx.setLineDash([3, 4]);
+    ctx.setLineDash([]);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
 
     this.renderLocksForList(ctx, cam, listA, active, commanderTeam, detSet);
     if (listB) this.renderLocksForList(ctx, cam, listB, active, commanderTeam, detSet);
@@ -45,13 +46,35 @@ class RadarCombatRenderer {
       const p2x = cam.toScreenX(tgt.x);
       const p2y = cam.toScreenY(tgt.y);
 
+      const isActive = Boolean(activeUnit && activeUnit.id === source.id);
+      const isThreat = (source.team !== team && tgt.team === team);
+      ctx.lineWidth = isActive ? 1.35 : (isThreat ? 1.2 : 0.95);
+      ctx.strokeStyle = isActive
+        ? 'rgba(0, 240, 255, 0.50)'
+        : (isThreat ? 'rgba(239, 68, 68, 0.46)' : 'rgba(0, 240, 255, 0.18)');
+
       ctx.beginPath();
       ctx.moveTo(p1x, p1y);
       ctx.lineTo(p2x, p2y);
-      ctx.strokeStyle = (activeUnit && activeUnit.id === source.id)
-        ? '#00f0ff'
-        : (source.team !== team && tgt.team === team ? '#ef4444' : 'rgba(0, 240, 255, 0.40)');
       ctx.stroke();
+
+      const dx = p2x - p1x;
+      const dy = p2y - p1y;
+      const len = Math.hypot(dx, dy);
+      if (len > 30) {
+        const ux = dx / len;
+        const uy = dy / len;
+        const tipDist = Math.max(12, len - 17);
+        const cx = p1x + ux * tipDist;
+        const cy = p1y + uy * tipDist;
+        const back = 5.5;
+        const wing = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - ux * back - uy * wing, cy - uy * back + ux * wing);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx - ux * back + uy * wing, cy - uy * back - ux * wing);
+        ctx.stroke();
+      }
     }
   }
 
@@ -102,14 +125,20 @@ class RadarCombatRenderer {
         ctx.moveTo(pMx, pMy);
         ctx.lineTo(tx, ty);
         if (m.guidanceMode === 'COAST_INERTIAL') {
-          ctx.strokeStyle = isOwn ? 'rgba(245, 158, 11, 0.48)' : 'rgba(251, 146, 60, 0.42)';
-          ctx.setLineDash([2, 5]);
+          ctx.lineCap = 'round';
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = isOwn ? 'rgba(245, 158, 11, 0.58)' : 'rgba(251, 146, 60, 0.50)';
+          ctx.setLineDash([0.5, 9.5]);
         } else if (m.guidanceMode === 'ACTIVE_SEEKER') {
-          ctx.strokeStyle = isOwn ? 'rgba(0, 245, 160, 0.68)' : 'rgba(251, 113, 133, 0.68)';
-          ctx.setLineDash([4, 2]);
+          ctx.lineCap = 'butt';
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = isOwn ? 'rgba(0, 245, 160, 0.82)' : 'rgba(251, 113, 133, 0.80)';
+          ctx.setLineDash([8, 3, 2, 3]);
         } else {
-          ctx.strokeStyle = isOwn ? '#38bdf8' : '#fb7185';
-          ctx.setLineDash(isOwn ? [3, 3] : [2, 4]);
+          ctx.lineCap = 'round';
+          ctx.lineWidth = 1.65;
+          ctx.strokeStyle = isOwn ? 'rgba(56, 189, 248, 0.85)' : 'rgba(251, 113, 133, 0.78)';
+          ctx.setLineDash(isOwn ? [0.5, 6.5] : [0.5, 7.5]);
         }
         ctx.stroke();
 
@@ -145,6 +174,7 @@ class RadarCombatRenderer {
 
         ctx.save();
         ctx.setLineDash([]);
+        ctx.lineCap = 'butt';
         ctx.lineWidth = 1.2;
         ctx.strokeStyle = farthestOwnMsl.hasOwnSeekerLock
           ? 'rgba(0, 245, 160, 0.50)'
