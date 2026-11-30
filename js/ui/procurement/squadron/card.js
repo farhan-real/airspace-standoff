@@ -172,7 +172,7 @@ class RosterCardBuilder {
 
       <div class="roster-section-box gun-section-box">
         <div class="station-header-row">
-          <span class="station-title">AUTOCANNON / GUN: <b>${activeGun ? activeGun.name : 'M61A2'}</b></span>
+          <span class="station-title">AUTOCANNON / GUN</span>
           <span class="station-tag centerline-tag ${rGunDps.colorClass}">${activeGunDmg} HP/s</span>
         </div>
         <div class="su-gun-selector-row">
