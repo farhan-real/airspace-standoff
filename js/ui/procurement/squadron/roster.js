@@ -200,8 +200,8 @@ class ProcurementRoster {
         && window.MissionEditor.canProvideRandomSquadron(pm.game);
       const canScramble = editorRandomRoster || (count > 0 && count <= maxUnits && spent <= budgetMax);
       scrambleBtnEl.disabled = !canScramble;
-      scrambleBtnEl.textContent = editorRandomRoster ? 'NEW GAME (EDITOR)'
-        : (canScramble ? 'NEW GAME'
+      scrambleBtnEl.textContent = editorRandomRoster ? 'LAUNCH SORTIE (EDITOR)'
+        : (canScramble ? 'LAUNCH SORTIE'
           : (count === 0 ? 'ASSIGN AIRCRAFT'
             : (isOverCount ? 'SQUADRON LIMIT EXCEEDED' : 'BUDGET EXCEEDED')));
     }

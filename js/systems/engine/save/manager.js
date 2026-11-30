@@ -119,16 +119,16 @@ class SaveGameManager {
     const loadBtn = document.getElementById('btn-proc-load');
     if (!loadBtn) return;
     const save = this.getSave();
-    loadBtn.textContent = 'LOAD PREVIOUS GAME';
+    loadBtn.textContent = 'RESUME SAVED SORTIE';
     if (!save) {
       loadBtn.disabled = true;
-      loadBtn.title = 'No saved game available';
+      loadBtn.title = 'No saved sortie available';
     } else if (save.isCompleted) {
       loadBtn.disabled = true;
-      loadBtn.title = 'Previous game is completed';
+      loadBtn.title = 'Previous sortie is completed';
     } else {
       loadBtn.disabled = false;
-      loadBtn.title = `Inspect or resume saved game (${save.squadronName} - ${save.elapsedClock})`;
+      loadBtn.title = `Inspect or resume saved sortie (${save.squadronName} - ${save.elapsedClock})`;
     }
   }
 }
