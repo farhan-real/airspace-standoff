@@ -14,6 +14,9 @@ Stationed at a high-contrast C4ISR tactical radar terminal, you command a custom
 
 Play online at [airspace-standoff.pages.dev](https://airspace-standoff.pages.dev/) or [farhan-real.github.io/airspace-standoff](https://farhan-real.github.io/airspace-standoff/)
 
+> [!IMPORTANT]
+> Disable the "Dark Reader" extension, as it causes UI problems
+
 ---
 
 ## Table of Contents
