@@ -12,50 +12,88 @@ class ProcurementRoster {
   buildRenderKey(pm, squadron) {
     return (squadron || []).map((it, idx) => {
       if (!it) return `${idx}:EMPTY`;
-      return `${idx}:${it.specId}:${it.chosenGunId}:${JSON.stringify(it.weapons || [])}:${JSON.stringify(it.upgrades || [])}:${it.callsign}:${Boolean(it.isLead)}:${pm.activeBayIndex === idx}`;
+      const isExp = (typeof pm.isBayExpanded === 'function') ? pm.isBayExpanded(idx) : (pm.activeBayIndex === idx);
+      return `${idx}:${it.specId}:${it.chosenGunId}:${JSON.stringify(it.weapons || [])}:${JSON.stringify(it.upgrades || [])}:${it.callsign}:${Boolean(it.isLead)}:${pm.activeBayIndex === idx}:${isExp}`;
     }).join('|');
   }
 
-  setActiveBay(pm, sIdx) {
+  syncAllExpansionStates(pm) {
     const container = document.getElementById('squadron-list');
     if (!container) {
       pm.updateUI();
       return;
     }
-    pm.activeBayIndex = sIdx;
-    pm.targetEquipStation = null;
+    const prevScroll = container.scrollTop;
+    pm._suppressHeaderScroll = true;
 
     container.querySelectorAll('.squad-unit-card').forEach(cardEl => {
       const cardIdx = parseInt(cardEl.dataset.sidx, 10);
-      const isSelected = (cardIdx === sIdx);
-      cardEl.classList.toggle('active-bay', isSelected);
-
-      const header = cardEl.querySelector('.squad-unit-header');
-      if (!header) return;
-      let subRow = header.querySelector('.suh-preset-row');
-      let badge = subRow ? subRow.querySelector('.active-bay-badge') : null;
-
-      if (isSelected) {
-        if (!subRow) {
-          subRow = document.createElement('div');
-          subRow.className = 'suh-preset-row';
-          const topRow = header.querySelector('.suh-top-row');
-          if (topRow) topRow.insertAdjacentElement('afterend', subRow);
-          else header.prepend(subRow);
-        }
-        if (!badge) {
-          badge = document.createElement('span');
-          badge.className = 'active-bay-badge';
-          badge.textContent = 'SELECTED';
-          subRow.appendChild(badge);
-        }
-      } else if (badge) {
-        badge.remove();
-        if (subRow && subRow.children.length === 0) subRow.remove();
+      const isExpanded = (typeof pm.isBayExpanded === 'function') ? pm.isBayExpanded(cardIdx) : (cardIdx === pm.activeBayIndex);
+      cardEl.classList.toggle('collapsed', !isExpanded);
+      const toggleBtn = cardEl.querySelector('.btn-toggle-collapse');
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        toggleBtn.title = isExpanded ? 'Collapse card' : 'Expand card';
       }
     });
 
     this.lastRenderKey = this.buildRenderKey(pm, pm.game.procurementSquadron);
+    container.scrollTop = prevScroll;
+    requestAnimationFrame(() => {
+      if (container) container.scrollTop = prevScroll;
+      pm._suppressHeaderScroll = false;
+    });
+  }
+
+  setActiveBay(pm, sIdx, options = {}) {
+    const container = document.getElementById('squadron-list');
+    if (!container) {
+      pm.updateUI();
+      return;
+    }
+    const prevScroll = container.scrollTop;
+    pm._suppressHeaderScroll = true;
+    pm.activeBayIndex = sIdx;
+    pm.targetEquipStation = null;
+    if (!options.keepExpansion && typeof pm.expandOnlyBay === 'function') {
+      pm.expandOnlyBay(sIdx);
+    }
+
+    container.querySelectorAll('.squad-unit-card').forEach(cardEl => {
+      const cardIdx = parseInt(cardEl.dataset.sidx, 10);
+      const isSelected = (cardIdx === sIdx);
+      const isExpanded = (typeof pm.isBayExpanded === 'function') ? pm.isBayExpanded(cardIdx) : isSelected;
+      cardEl.classList.toggle('active-bay', isSelected);
+      cardEl.classList.toggle('collapsed', !isExpanded);
+
+      const toggleBtn = cardEl.querySelector('.btn-toggle-collapse');
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        toggleBtn.title = isExpanded ? 'Collapse card' : 'Expand card';
+      }
+
+      const titleGroup = cardEl.querySelector('.suh-title-group');
+      if (titleGroup) {
+        let badge = titleGroup.querySelector('.active-bay-badge');
+        if (isSelected && !badge) {
+          badge = document.createElement('span');
+          badge.className = 'active-bay-badge';
+          badge.textContent = 'SELECTED';
+          const roleBadge = titleGroup.querySelector('.squad-unit-badge');
+          if (roleBadge) roleBadge.insertAdjacentElement('afterend', badge);
+          else titleGroup.appendChild(badge);
+        } else if (!isSelected && badge) {
+          badge.remove();
+        }
+      }
+    });
+
+    this.lastRenderKey = this.buildRenderKey(pm, pm.game.procurementSquadron);
+    container.scrollTop = prevScroll;
+    requestAnimationFrame(() => {
+      if (container) container.scrollTop = prevScroll;
+      pm._suppressHeaderScroll = false;
+    });
     if (pm.shelf) pm.shelf.syncActiveAircraft();
   }
 
@@ -152,6 +190,10 @@ class ProcurementRoster {
       quickStatEl.textContent = `${count} / ${maxUnits} AIRCRAFT ASSIGNED`;
       quickStatEl.style.color = isOverCount ? '#f26d7d' : '';
     }
+    const collapseAllBtn = document.getElementById('btn-roster-collapse-all');
+    if (collapseAllBtn) collapseAllBtn.disabled = (count === 0);
+    const expandAllBtn = document.getElementById('btn-roster-expand-all');
+    if (expandAllBtn) expandAllBtn.disabled = (count === 0);
 
     if (scrambleBtnEl) {
       const editorRandomRoster = window.MissionEditor
@@ -187,6 +229,13 @@ class ProcurementRoster {
 
     if (this.pm.activeBayIndex === undefined || this.pm.activeBayIndex >= squadron.length) {
       this.pm.activeBayIndex = 0;
+    }
+    if (!this.pm.expandedBays) {
+      this.pm.expandedBays = new Set([this.pm.activeBayIndex]);
+    } else {
+      Array.from(this.pm.expandedBays).forEach(idx => {
+        if (idx < 0 || idx >= squadron.length) this.pm.expandedBays.delete(idx);
+      });
     }
 
     const renderKey = this.buildRenderKey(this.pm, squadron);

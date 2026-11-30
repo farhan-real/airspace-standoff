@@ -127,7 +127,21 @@
       <div class="flight-roster" id="proc-flight-roster">
         <div class="roster-header-bar">
           <h3>SQUADRON ROSTER</h3>
-          <span id="roster-quick-stat" class="subtext">0 AIRCRAFT ASSIGNED</span>
+          <div class="roster-header-controls">
+            <button type="button" id="btn-roster-collapse-all" class="hud-btn small roster-bulk-btn" title="Collapse all aircraft rows" aria-label="Collapse all aircraft rows">
+              <svg class="btn-vector-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 3 8 7 12 3"></polyline>
+                <polyline points="4 13 8 9 12 13"></polyline>
+              </svg>
+            </button>
+            <button type="button" id="btn-roster-expand-all" class="hud-btn small roster-bulk-btn" title="Expand all aircraft cards" aria-label="Expand all aircraft cards">
+              <svg class="btn-vector-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 6 8 2 12 6"></polyline>
+                <polyline points="4 10 8 14 12 10"></polyline>
+              </svg>
+            </button>
+            <span id="roster-quick-stat" class="subtext">0 AIRCRAFT ASSIGNED</span>
+          </div>
         </div>
         <div id="squadron-list" class="squadron-container"></div>
       </div>
