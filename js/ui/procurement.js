@@ -10,6 +10,7 @@ class ProcurementManager {
     this.currentA2GCategory = 'ALL';
     this.searchQuery = '';
     this.activeBayIndex = 0;
+    this.expandedBays = new Set([0]);
     this._isUpdatingUI = false;
 
     this.dialogModal = new DialogModal(this);
@@ -43,6 +44,45 @@ class ProcurementManager {
   syncModeDropdowns() {
     if (typeof ProcurementHeaderDropdowns === 'undefined') throw new Error('ProcurementHeaderDropdowns is not loaded.');
     ProcurementHeaderDropdowns.syncModeDropdowns(this);
+  }
+
+  isBayExpanded(sIdx) {
+    return Boolean(this.expandedBays && this.expandedBays.has(sIdx));
+  }
+
+  expandOnlyBay(sIdx) {
+    this.expandedBays = new Set();
+    if (typeof sIdx === 'number' && sIdx >= 0) this.expandedBays.add(sIdx);
+  }
+
+  toggleBayExpanded(sIdx) {
+    if (!this.expandedBays) this.expandedBays = new Set();
+    if (this.expandedBays.has(sIdx)) {
+      this.expandedBays.delete(sIdx);
+    } else {
+      this.expandedBays.clear();
+      this.expandedBays.add(sIdx);
+    }
+  }
+
+  expandAllBays() {
+    const len = (this.game && Array.isArray(this.game.procurementSquadron)) ? this.game.procurementSquadron.length : 0;
+    this.expandedBays = new Set();
+    for (let i = 0; i < len; i++) this.expandedBays.add(i);
+    if (this.roster && typeof this.roster.syncAllExpansionStates === 'function') {
+      this.roster.syncAllExpansionStates(this);
+    } else {
+      this.updateUI();
+    }
+  }
+
+  collapseAllBays() {
+    this.expandedBays = new Set();
+    if (this.roster && typeof this.roster.syncAllExpansionStates === 'function') {
+      this.roster.syncAllExpansionStates(this);
+    } else {
+      this.updateUI();
+    }
   }
 
   setLeadAirframe(sIdx) {
@@ -158,6 +198,22 @@ class ProcurementManager {
 
     if (typeof ProcurementActionDispatcher !== 'undefined' && ProcurementActionDispatcher.initCollapsibleHeader) {
       ProcurementActionDispatcher.initCollapsibleHeader(this);
+    }
+
+    const btnCollapseAll = document.getElementById('btn-roster-collapse-all');
+    if (btnCollapseAll) {
+      btnCollapseAll.onclick = () => {
+        this.collapseAllBays();
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
+    }
+
+    const btnExpandAll = document.getElementById('btn-roster-expand-all');
+    if (btnExpandAll) {
+      btnExpandAll.onclick = () => {
+        this.expandAllBays();
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
     }
 
     this.bindHeaderPresetActions();

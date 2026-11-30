@@ -6,6 +6,7 @@ class ProcurementActionDispatcher {
   static setLeadAirframe(procurementManager, sIdx) {
     procurementManager.game.procurementSquadron.forEach((item, idx) => { item.isLead = (idx === sIdx); });
     procurementManager.activeBayIndex = sIdx;
+    if (typeof procurementManager.expandOnlyBay === 'function') procurementManager.expandOnlyBay(sIdx);
     procurementManager.updateUI();
     if (typeof AudioSys !== 'undefined') AudioSys.playClick();
   }
@@ -49,6 +50,7 @@ class ProcurementActionDispatcher {
       procurementManager.game.procurementSquadron[0].isLead = true;
     }
     procurementManager.activeBayIndex = 0;
+    if (typeof procurementManager.expandOnlyBay === 'function') procurementManager.expandOnlyBay(0);
     const win = document.querySelector('.procurement-window');
     if (win) win.classList.remove('header-hidden');
     procurementManager.updateUI();
@@ -63,6 +65,7 @@ class ProcurementActionDispatcher {
         procurementManager.game.procurementSquadron[0].isLead = true;
       }
       procurementManager.activeBayIndex = 0;
+      if (typeof procurementManager.expandOnlyBay === 'function') procurementManager.expandOnlyBay(0);
       const win = document.querySelector('.procurement-window');
       if (win) win.classList.remove('header-hidden');
       procurementManager.updateUI();
@@ -73,6 +76,7 @@ class ProcurementActionDispatcher {
   static clearSquadron(procurementManager) {
     procurementManager.game.procurementSquadron = [];
     procurementManager.activeBayIndex = 0;
+    if (procurementManager.expandedBays) procurementManager.expandedBays.clear();
     const win = document.querySelector('.procurement-window');
     if (win) win.classList.remove('header-hidden');
     procurementManager.updateUI();

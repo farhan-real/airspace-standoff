@@ -181,6 +181,7 @@ class ProcurementEquipHandler {
       specId: specId, chosenGunId: spec.builtInGun, weapons: [], upgrades: [], isLead: isFirst
     });
     this.pm.activeBayIndex = this.pm.game.procurementSquadron.length - 1;
+    if (typeof this.pm.expandOnlyBay === 'function') this.pm.expandOnlyBay(this.pm.activeBayIndex);
     this.pm.updateUI();
   }
 
@@ -197,6 +198,7 @@ class ProcurementEquipHandler {
       specId: item.specId, chosenGunId: item.chosenGunId, weapons: clonedWeapons, upgrades: [...item.upgrades], isLead: false
     });
     this.pm.activeBayIndex = this.pm.game.procurementSquadron.length - 1;
+    if (typeof this.pm.expandOnlyBay === 'function') this.pm.expandOnlyBay(this.pm.activeBayIndex);
     this.pm.updateUI();
   }
 
@@ -301,8 +303,13 @@ class ProcurementEquipHandler {
       }
       item.upgrades.push(itemData.id);
     }
+    this.pm.activeBayIndex = sIdx;
+    if (typeof this.pm.expandOnlyBay === 'function') this.pm.expandOnlyBay(sIdx);
     if (typeof AudioSys !== 'undefined') AudioSys.playClick();
     this.pm.updateSquadronCard(sIdx);
+    if (this.pm.roster && typeof this.pm.roster.syncAllExpansionStates === 'function') {
+      this.pm.roster.syncAllExpansionStates(this.pm);
+    }
   }
 }
 

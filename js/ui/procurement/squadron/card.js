@@ -13,8 +13,9 @@ class RosterCardBuilder {
     if (!spec) return null;
 
     const isActiveBay = (pm.activeBayIndex === sIdx);
+    const isExpanded = (typeof pm.isBayExpanded === 'function') ? pm.isBayExpanded(sIdx) : isActiveBay;
     const card = document.createElement('div');
-    card.className = 'squad-unit-card' + (item.isLead ? ' lead-bay-card' : '') + (isActiveBay ? ' active-bay' : '');
+    card.className = 'squad-unit-card' + (item.isLead ? ' lead-bay-card' : '') + (isActiveBay ? ' active-bay' : '') + (isExpanded ? '' : ' collapsed');
     card.dataset.sidx = sIdx;
 
     if (!item.weapons) item.weapons = [];
@@ -79,9 +80,30 @@ class RosterCardBuilder {
     if (typeof PresetMatcher === 'undefined') throw new Error('PresetMatcher is not loaded.');
     const presetMatch = PresetMatcher.match(item.specId, item.weapons, item.chosenGunId, item.upgrades, pm.customLoadouts);
     const presetMatchHtml = presetMatch ? PresetMatcher.renderMatchHtml(presetMatch) : '';
-    const subRowHtml = (presetMatchHtml || isActiveBay)
-      ? `<div class="suh-preset-row">${presetMatchHtml}${isActiveBay ? '<span class="active-bay-badge">SELECTED</span>' : ''}</div>`
+    const subRowHtml = presetMatchHtml
+      ? `<div class="suh-preset-row">${presetMatchHtml}</div>`
       : '';
+
+    const weaponsMap = window.WEAPONS_CATALOG || {};
+    const wpnCounts = new Map();
+    item.weapons.forEach(wEntry => {
+      const wId = (typeof wEntry === 'object' && wEntry !== null) ? (wEntry.id || wEntry.specId) : wEntry;
+      const wObj = weaponsMap[wId];
+      const wLabel = wObj ? (wObj.shortName || wObj.name || wId) : wId;
+      wpnCounts.set(wLabel, (wpnCounts.get(wLabel) || 0) + 1);
+    });
+    const wpnChips = [];
+    wpnCounts.forEach((cnt, lbl) => {
+      wpnChips.push(`<span class="suh-wpn-chip">${lbl}${cnt > 1 ? ` <b>&times;${cnt}</b>` : ''}</span>`);
+    });
+    const wpnChipsHtml = wpnChips.length > 0 ? wpnChips.join('') : '<span class="suh-wpn-empty">NO ORDNANCE</span>';
+
+    const totalSlotCap = metrics
+      ? ((metrics.internalCapacity || 0) + (metrics.externalCapacity || 0) + (metrics.centerlineCapacity || 0))
+      : Number(spec.externalSlots !== undefined ? spec.externalSlots : (spec.totalSlots || 6));
+    const totalSlotUsed = metrics
+      ? ((metrics.internalUsed || 0) + (metrics.externalUsed || 0) + (metrics.centerlineUsed || 0))
+      : 0;
 
     const leadButtonHtml = item.isLead
       ? `<button type="button" class="hud-btn small btn-toggle-lead active-lead" data-sidx="${sIdx}" data-inspect-type="lead" data-inspect-id="${spec.id}"><img src="icons/star.svg" width="11" height="11" alt="Lead" style="vertical-align:middle;margin-right:3px;">FLIGHT LEAD</button>`
@@ -91,15 +113,35 @@ class RosterCardBuilder {
       <div class="squad-unit-header">
         <div class="suh-top-row">
           <div class="suh-title-group">
-            <span class="squad-callsign-tag" data-sidx="${sIdx}" title="Click to rename callsign">${item.callsign}</span>
+            <button type="button" class="btn-toggle-collapse" data-sidx="${sIdx}" aria-expanded="${isExpanded ? 'true' : 'false'}" title="${isExpanded ? 'Collapse card' : 'Expand card'}">
+              <img src="icons/chevron.svg" width="9" height="9" alt="Toggle">
+            </button>
+            <span class="suh-slot-num">#${sIdx + 1}</span>
+            <span class="squad-callsign-tag" data-sidx="${sIdx}" title="Click to rename callsign">${item.isLead ? '<img src="icons/star.svg" width="9" height="9" alt="Lead" class="suh-lead-star">' : ''}${item.callsign}</span>
             <span class="squad-unit-name">${spec.name}</span>
             <span class="squad-unit-badge badge-cat-${category.toLowerCase()}">${category}</span>
+            ${isActiveBay ? '<span class="active-bay-badge">SELECTED</span>' : ''}
           </div>
           <div class="suh-right-meta">
             <span class="squad-unit-cost ${metrics ? metrics.costColorClass : 'stat-tier-3'}">$${totalCost.toFixed(1)}M</span>
             <button type="button" class="spec-inspect-btn small" data-inspect-type="airframe" data-inspect-id="${spec.id}">SPECS</button>
+            <button type="button" class="btn-quick-remove-jet" data-sidx="${sIdx}" title="Remove aircraft"><img src="icons/close.svg" width="8" height="8" alt="Remove"></button>
           </div>
         </div>
+        <div class="suh-collapsed-summary">
+          <div class="suh-summary-weapons">
+            ${item.isLead ? '<span class="suh-mini-pill lead">LEAD</span>' : ''}
+            ${wpnChipsHtml}
+          </div>
+          <div class="suh-summary-stats">
+            <span class="suh-stat-pill">SLOTS <b>${totalSlotUsed}/${totalSlotCap}</b></span>
+            <span class="suh-stat-pill">SYS <b>${item.upgrades.length}/${socketCount}</b></span>
+            <span class="suh-stat-pill weight" style="color:${weightColor};">${weightCategory} ${wrPercent}%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="squad-unit-body">
         ${subRowHtml}
         <div class="squad-unit-actions">
           ${leadButtonHtml}
@@ -107,7 +149,6 @@ class RosterCardBuilder {
           <button type="button" class="hud-btn small btn-clone-jet" data-sidx="${sIdx}">CLONE</button>
           <button type="button" class="hud-btn small alert btn-remove-airframe" data-sidx="${sIdx}">REMOVE</button>
         </div>
-      </div>
 
       <div class="roster-section-box stats-section-box">
         <div class="station-header-row">
@@ -157,34 +198,77 @@ class RosterCardBuilder {
       </div>
 
       ${stationsHtml}
+      </div>
     `;
+
+    const selectAndExpand = () => {
+      if (pm.roster && typeof pm.roster.setActiveBay === 'function') {
+        pm.roster.setActiveBay(pm, sIdx);
+      } else {
+        pm.activeBayIndex = sIdx;
+        pm.targetEquipStation = null;
+        if (typeof pm.expandOnlyBay === 'function') pm.expandOnlyBay(sIdx);
+        pm.updateUI();
+      }
+    };
 
     card.onclick = (e) => {
       if (!e.target.closest('button, input, select, .squad-callsign-tag, .custom-dropdown, .empty-internal-slot, .empty-bay-indicator, .installed-item-card')) {
-        if (pm.activeBayIndex !== sIdx) {
-          if (pm.roster && typeof pm.roster.setActiveBay === 'function') {
-            pm.roster.setActiveBay(pm, sIdx);
-          } else {
-            pm.activeBayIndex = sIdx;
-            pm.targetEquipStation = null;
-            pm.updateUI();
-          }
+        const currentlyExpanded = (typeof pm.isBayExpanded === 'function') ? pm.isBayExpanded(sIdx) : (pm.activeBayIndex === sIdx);
+        if (pm.activeBayIndex !== sIdx || !currentlyExpanded) {
+          selectAndExpand();
+          if (typeof AudioSys !== 'undefined') AudioSys.playClick();
         }
       }
+    };
+
+    const toggleCollapseBtn = card.querySelector('.btn-toggle-collapse');
+    if (toggleCollapseBtn) {
+      toggleCollapseBtn.onclick = (e) => {
+        e.stopPropagation();
+        const currentlyExpanded = (typeof pm.isBayExpanded === 'function') ? pm.isBayExpanded(sIdx) : (pm.activeBayIndex === sIdx);
+        if (currentlyExpanded) {
+          if (pm.expandedBays) pm.expandedBays.delete(sIdx);
+          if (pm.roster && typeof pm.roster.syncAllExpansionStates === 'function') {
+            pm.roster.syncAllExpansionStates(pm);
+          } else {
+            pm.updateUI();
+          }
+        } else {
+          selectAndExpand();
+        }
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
+    }
+
+    const removeAirframe = (e) => {
+      e.stopPropagation();
+      pm.game.procurementSquadron.splice(sIdx, 1);
+      if (pm.activeBayIndex >= pm.game.procurementSquadron.length) {
+        pm.activeBayIndex = Math.max(0, pm.game.procurementSquadron.length - 1);
+      }
+      if (pm.expandedBays) {
+        const nextExpanded = new Set();
+        pm.expandedBays.forEach(idx => {
+          if (idx < sIdx) nextExpanded.add(idx);
+          else if (idx > sIdx) nextExpanded.add(idx - 1);
+        });
+        if (nextExpanded.size === 0 && pm.game.procurementSquadron.length > 0) {
+          nextExpanded.add(pm.activeBayIndex);
+        }
+        pm.expandedBays = nextExpanded;
+      }
+      pm.updateUI();
+      if (typeof AudioSys !== 'undefined') AudioSys.playClick();
     };
 
     card.querySelector('.squad-callsign-tag').onclick = (e) => { e.stopPropagation(); pm.openCallsignPickerModal(sIdx); };
     card.querySelector('.btn-toggle-lead').onclick = (e) => { e.stopPropagation(); pm.setLeadAirframe(sIdx); };
     card.querySelector('.btn-save-config').onclick = (e) => { e.stopPropagation(); pm.saveSquadronBayConfig(sIdx); };
     card.querySelector('.btn-clone-jet').onclick = (e) => { e.stopPropagation(); pm.cloneAirframe(sIdx); };
-    card.querySelector('.btn-remove-airframe').onclick = (e) => {
-      e.stopPropagation();
-      pm.game.procurementSquadron.splice(sIdx, 1);
-      if (pm.activeBayIndex >= pm.game.procurementSquadron.length) {
-        pm.activeBayIndex = Math.max(0, pm.game.procurementSquadron.length - 1);
-      }
-      pm.updateUI();
-    };
+    card.querySelector('.btn-remove-airframe').onclick = removeAirframe;
+    const quickRemoveBtn = card.querySelector('.btn-quick-remove-jet');
+    if (quickRemoveBtn) quickRemoveBtn.onclick = removeAirframe;
 
     const gunCdd = card.querySelector(`#cdd-gun-${sIdx}`);
     if (gunCdd) {
