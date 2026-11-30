@@ -22,30 +22,30 @@ window.MANUAL_SYSTEMS = [
             <tr><th>TARGETING POD</th><th>RECON RANGE</th><th>A2G ACCURACY</th><th>CLOUD MITIGATION</th><th>SPECIAL ROLE</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>AN/AAQ-14 LANTIRN</b></td><td>34 km</td><td style="color:#00f5a0;">+16% Pk</td><td>20%</td><td>Budget night FLIR pod for early strike fighters.</td></tr>
-            <tr><td><b>AN/AAQ-28 LITENING</b></td><td>36 km</td><td style="color:#00f5a0;">+18% Pk</td><td>25%</td><td>Standard laser designator and decoy spotter.</td></tr>
-            <tr><td><b>Sapsan-E Optical Pod</b></td><td>42 km</td><td style="color:#00f5a0;">+20% Pk</td><td>30%</td><td>All-weather Flanker and Fullback optical targeter.</td></tr>
-            <tr><td><b>AN/ASQ-228 ATFLIR</b></td><td>45 km</td><td style="color:#00f5a0;">+22% Pk</td><td>35%</td><td>Exposes both Radar Decoys and Thermal Mockups.</td></tr>
-            <tr><td><b>Thales Damocles Pod</b></td><td>52 km</td><td style="color:#00f5a0;">+24% Pk</td><td>42%</td><td>Long-standoff European designator for Rafale and Tornado.</td></tr>
-            <tr><td><b>AN/AAQ-33 Sniper XR</b></td><td>55 km</td><td style="color:#00f5a0;">+26% Pk</td><td>50%</td><td>Top precision boost and halves cloud laser scatter.</td></tr>
-            <tr><td><b>AN/ASG-34 Legion Pod</b></td><td>58 km</td><td style="color:#00f5a0;">+20% Pk</td><td>35%</td><td>Combines passive A2A IRST stealth tracking + ground laser.</td></tr>
-            <tr><td><b>RAPTOR / ATARS Recon</b></td><td>65 km</td><td style="color:#38bdf8;">+14% Pk</td><td>30%</td><td>Longest 65 km ground decoy and silent SHORAD scanner.</td></tr>
+            <tr><td><b>AN/AAQ-14 LANTIRN</b></td><td>34 km</td><td style="color:#7cdca6;">+16% Pk</td><td>20%</td><td>Budget night FLIR pod for early strike fighters.</td></tr>
+            <tr><td><b>AN/AAQ-28 LITENING</b></td><td>36 km</td><td style="color:#7cdca6;">+18% Pk</td><td>25%</td><td>Standard laser designator and decoy spotter.</td></tr>
+            <tr><td><b>Sapsan-E Optical Pod</b></td><td>42 km</td><td style="color:#7cdca6;">+20% Pk</td><td>30%</td><td>All-weather Flanker and Fullback optical targeter.</td></tr>
+            <tr><td><b>AN/ASQ-228 ATFLIR</b></td><td>45 km</td><td style="color:#7cdca6;">+22% Pk</td><td>35%</td><td>Exposes both Radar Decoys and Thermal Mockups.</td></tr>
+            <tr><td><b>Thales Damocles Pod</b></td><td>52 km</td><td style="color:#7cdca6;">+24% Pk</td><td>42%</td><td>Long-standoff European designator for Rafale and Tornado.</td></tr>
+            <tr><td><b>AN/AAQ-33 Sniper XR</b></td><td>55 km</td><td style="color:#7cdca6;">+26% Pk</td><td>50%</td><td>Top precision boost and halves cloud laser scatter.</td></tr>
+            <tr><td><b>AN/ASG-34 Legion Pod</b></td><td>58 km</td><td style="color:#7cdca6;">+20% Pk</td><td>35%</td><td>Combines passive A2A IRST stealth tracking + ground laser.</td></tr>
+            <tr><td><b>RAPTOR / ATARS Recon</b></td><td>65 km</td><td style="color:#a8c7fa;">+14% Pk</td><td>30%</td><td>Longest 65 km ground decoy and silent SHORAD scanner.</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="ge-subhead">2. PASSIVE AIR IRST, ELINT RECEIVERS &amp; ECM JAMMING PODS</div>
       <div class="ge-grid-2">
-        <div class="ge-card" style="border-left:3px solid #00f0ff;">
-          <b style="color:#00f0ff;">PASSIVE IRST &amp; ELINT PODS</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+        <div class="ge-card ge-tone-primary">
+          <b style="color:#a8c7fa;">PASSIVE IRST &amp; ELINT PODS</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             &bull; <b>Skyward-G &amp; IRST21 Pods:</b> Give non-stealth fighters passive infrared air-to-air tracking (28 km stealth burn-through) that ignores RF jamming and cuts through 90&deg; Doppler notching.<br>
             &bull; <b>AN/ALQ-218 ELINT Pod:</b> Immediately maps radiating ground SAMs and radars out to <b>135 km</b> and extends Anti-Radiation Missile reach by <b>+15%</b>.
           </div>
         </div>
-        <div class="ge-card" style="border-left:3px solid #c084fc;">
-          <b style="color:#c084fc;">ECM JAMMING PODS (30% TO 60%)</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+        <div class="ge-card ge-tone-purple">
+          <b style="color:#d0bcff;">ECM JAMMING PODS (30% TO 60%)</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             &bull; <b>AN/ALQ-165 ASPJ (32%):</b> Internal 1-slot stealth jammer keeping VLO clean.<br>
             &bull; <b>ALQ-184 (30%), ALQ-131 (35%), Khibiny (38%), Sorbtsiya (42%):</b> Compact external self-protection pods (70 to 90 km).<br>
             &bull; <b>ALQ-99 (45%), SAP-14 (55%), ALQ-249 NGJ (60%):</b> Wide-area escort jammers blinding S-400s and enemy radars across 95 to 125 km.
@@ -54,8 +54,8 @@ window.MANUAL_SYSTEMS = [
       </div>
 
       <div class="ge-subhead">3. DECOYS, REPEATERS &amp; SAM BAIT SYSTEMS</div>
-      <div class="ge-card" style="border-left:3px solid #fbbf24;">
-        <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+      <div class="ge-card ge-tone-amber">
+        <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
           &bull; <b>ADM-160B MALD (2x) &amp; ADM-141C ITALD (4x):</b> Air-launched decoy gliders that mirror your aircraft radar signature ahead of your wing. Enemy pilots fall for decoys 35% to 100% of the time depending on difficulty, and Attack Mode SAMs waste missiles on ITALD gliders while exposing hidden battery positions.<br>
           &bull; <b>BriteCloud DRFM (4x), AN/ALE-55 FOTD (4x), AN/ALE-50 (6x), BOL-518 (8x):</b> Expendable and towed active RF repeaters expanding your onboard countermeasure pool to break active radar locks in multi-SAM killboxes.
         </div>

@@ -19,46 +19,46 @@ window.MANUAL_THEATER = [
       <div class="ge-subhead">1. THE 6 BEHAVIORAL DIMENSIONS</div>
       <div class="ge-grid-2">
         <div class="ge-card">
-          <b style="color:#38bdf8;">1. TARGET FOCUS &amp; DECOY IDENTIFICATION</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+          <b style="color:#a8c7fa;">1. TARGET FOCUS &amp; DECOY IDENTIFICATION</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             Permissive Sector and Buffer Zone pilots chase any radar blip. In High-Threat, Fortified Airspace, and Air Denial sectors, pilots check if a target is shooting back or flying too simply, but <b>still fall for decoy drones (MALD) 35% to 55% of the time</b> under combat stress.
           </div>
         </div>
         <div class="ge-card">
-          <b style="color:#00f5a0;">2. SPEED &amp; ENGINE THROTTLE CONTROL</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+          <b style="color:#7cdca6;">2. SPEED &amp; ENGINE THROTTLE CONTROL</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             Higher tiers adjust throttle to keep their best turning speed (corner velocity, sOpt). However, <b>under heavy turn stress (high G-force) their discipline slips</b>: you can pull them into tight circling dogfights to drain their speed and leave them vulnerable.
           </div>
         </div>
         <div class="ge-card">
-          <b style="color:#ffd700;">3. MISSILE SALVOS &amp; DUAL MISSILE TRAPS</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+          <b style="color:#f5d376;">3. MISSILE SALVOS &amp; DUAL MISSILE TRAPS</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             Air Denial Zone and Extreme Threat Sector pilots occasionally pair radar-guided and heat-seeking missiles in the same attack, triggering the <b>+25% Mixed-Missile Bonus</b>. This forces you to defend against two conflicting threats at once.
           </div>
         </div>
         <div class="ge-card">
-          <b style="color:#f43f5e;">4. EVASIVE MANEUVERS, NOTCHING &amp; CHAFF</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+          <b style="color:#f26d7d;">4. EVASIVE MANEUVERS, NOTCHING &amp; CHAFF</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             Every difficulty actively defends with committed maneuvers (Barrel Rolls, Break Turns, Chaff Salvos, plus Split-S Dives &amp; Zoom Climbs at Veteran+, TVC Cobras at Elite+, and IR Idle cooling). Reaction range scales from 11.5 km (58% chance, 12% notch) on Permissive Sector up to 30 km (98% chance, 68% notch, 3.2s cooldown) on Extreme Threat Sector, dropping at close range (&lt;14 km).
           </div>
         </div>
         <div class="ge-card">
-          <b style="color:#c084fc;">5. WINGMAN TEAMWORK &amp; ELEMENT PAIRS</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+          <b style="color:#d0bcff;">5. WINGMAN TEAMWORK &amp; ELEMENT PAIRS</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             Escalated Airspace, Hostile Airspace, and above fly in 2-plane pairs (Lead + Wingman). Wingmen trail by 4 to 8 km to cross-fire. If you shoot down the flight lead, the surviving wingman pauses in confusion for 3.5 to 5.5 seconds before taking over.
           </div>
         </div>
         <div class="ge-card">
-          <b style="color:#00f0ff;">6. APPROACH ROUTES &amp; MISSION PLANNING</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+          <b style="color:#a8c7fa;">6. APPROACH ROUTES &amp; MISSION PLANNING</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             High-tier squadrons plan flank routes (some high on the edges, some low). When low on missiles or damaged, they plan a covered retreat toward their fortified base line (and active SAM/CIWS batteries if operational).
           </div>
         </div>
       </div>
 
-      <div class="ge-card" style="border-left:3px solid #00f5a0;margin-top:8px;">
-        <b style="color:#00f5a0;">CONTINUOUS DIFFICULTY-SCALED STAT, WEIGHT &amp; LOADOUT AI</b>
-        <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+      <div class="ge-card ge-tone-green" style="margin-top:8px;">
+        <b style="color:#7cdca6;">CONTINUOUS DIFFICULTY-SCALED STAT, WEIGHT &amp; LOADOUT AI</b>
+        <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
           Adversary pilots evaluate their own <b>live airframe stats</b> (agility, sprint speed, G-limit, HP/armor, radar reach, look-down filter, RCS &amp; beam spike, thermal plume, TVC/COFFIN, IRST, TFR), <b>live payload weight (Wr)</b>, <b>pilot stress &amp; energy</b>, and <b>remaining weapons</b> along a smooth, fully continuous precision curve (<b>8% on Permissive Sector up to 100% on Extreme Threat Sector</b>) without artificial yes/no cutoff gates:<br>
           &bull; <b>Low Difficulties (Permissive / Buffer &bull; 8% - 16% Precision):</b> Coarse, minimal repertoire &mdash; basic direct pursuit, broad barrel rolls or break turns, and simple weapon range firing without weight adjustments, corner-speed tuning, or thermal cooling.<br>
           &bull; <b>Mid Difficulties (Contested &rarr; Forward &bull; 28% - 68% Precision):</b> Smoothly scales live weight standoff (heavier jets stand off farther, then push closer as missiles are spent), activates TFR ground-hugging, interpolates corner-speed throttle, blends 4th-root RCS stealth flanking, and adjusts altitude to hunt deck-skimming targets.<br>
@@ -67,8 +67,8 @@ window.MANUAL_THEATER = [
       </div>
 
       <div class="ge-subhead">2. EXPLOITING ENEMY WEAKNESSES</div>
-      <div class="ge-card" style="border-left:3px solid #00f5a0;">
-        <ul style="list-style:none;padding-left:0;font-size:0.72rem;line-height:1.55;color:#cbd5e1;">
+      <div class="ge-card ge-tone-green">
+        <ul style="list-style:none;padding-left:0;font-size:0.72rem;line-height:1.55;color:#b9c0ce;">
           <li style="margin-bottom:5px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Exploit Approach Routes:</b> High-difficulty and Stealth Ambush flights sweep around outer edges. Fly stealth jets along the sides to hit them while their radars face inward.</li>
           <li style="margin-bottom:5px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Shoot Down the Flight Lead First:</b> Eliminating the leader throws the wingmen into confusion for several seconds, leaving them wide open.</li>
           <li style="margin-bottom:5px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Use Decoy Drones (MALD):</b> Even the best enemy aces have a 35% mistake rate against decoys. Launch decoys ahead of your squad to soak up their first missile volley.</li>
@@ -103,7 +103,7 @@ window.MANUAL_THEATER = [
       <div class="ge-grid-2">
         <div class="ge-card">
           <b style="color:var(--stat-tier-1);">THE 4 WEAPON RANGE CLASSES</b>
-          <div style="font-size:0.70rem;color:#cbd5e1;line-height:1.45;">
+          <div style="font-size:0.70rem;color:#b9c0ce;line-height:1.45;">
             <img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>ULR (Ultra-Long: 110 - 135 km):</b> AIM-260, R-37M, PL-21, Kinzhal.<br>
             <img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>LR (Long-Range: 78 - 95 km):</b> Meteor ramjet, PL-15E dual-pulse, AGM-88G.<br>
             <img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>MR (Medium-Range: 60 - 75 km):</b> AIM-120D AMRAAM, MPBM burst.<br>
@@ -112,7 +112,7 @@ window.MANUAL_THEATER = [
         </div>
         <div class="ge-card">
           <b style="color:var(--theme-accent);">ROLE-BASED ORDNANCE PROFILES</b>
-          <div style="font-size:0.70rem;color:#cbd5e1;line-height:1.45;">
+          <div style="font-size:0.70rem;color:#b9c0ce;line-height:1.45;">
             <img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Standoff Sniper:</b> ULR + LR ramjet missiles + heavy centerline rail.<br>
             <img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>High-Speed Interceptor:</b> High-Mach BVR + WVR snap + Supercruise VCE.<br>
             <img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>WVR Dogfighter:</b> Dual WVR missiles + gunpods + TVC agility.<br>
@@ -128,13 +128,13 @@ window.MANUAL_THEATER = [
       <div class="ge-grid-2">
         <div class="ge-card">
           <b style="color:var(--stat-tier-2);">STRATEGIC GROUND TARGETS &amp; VP VALUES</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             Command Bunker (18 HP, +800 VP) &bull; SAM Battery (+220 to +400 VP) &bull; Radar Array (+250 to +420 VP) &bull; EW Jammer (+250 to +280 VP) &bull; CIWS (+220 VP) &bull; Fuel Depot (+200 VP) &bull; Logistics Hub (+260 VP) &bull; Mobile Radar (+150 VP). Munitions Centers are hardened indestructible safe zones.
           </div>
         </div>
         <div class="ge-card">
           <b style="color:var(--stat-tier-1);">AERIAL TARGETS &amp; SPEED RUN MULTIPLIER</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             Combat aircraft kills award 150 VP base + 10x airframe cost (+850 VP ace bounty). Completing missions under 6 minutes (9 minutes in Attack) awards a fast-clear speed bonus: <code>(par - elapsed) &times; 2.5 VP</code>. Total score multiplies by difficulty and defense budget ratio.
           </div>
         </div>
@@ -145,17 +145,17 @@ window.MANUAL_THEATER = [
         Enemy squadrons and named Aces regulate missile expenditure across the entire engagement so they sustain lethal BVR and WVR pressure into the middle and end of every battle instead of dumping all ordnance in the opening exchange. Discipline scales directly with both <b>Difficulty Tier</b> and active <b>Air Combat Doctrine</b>.
       </div>
       <div class="ge-grid-2">
-        <div class="ge-card" style="border-left:3px solid #00f0ff;">
-          <b style="color:#00f0ff;">PACING, SATURATION CAPS &amp; RESERVE CONSERVATION</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+        <div class="ge-card ge-tone-primary">
+          <b style="color:#a8c7fa;">PACING, SATURATION CAPS &amp; RESERVE CONSERVATION</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             &bull; <b>Per-Aircraft Shot Cooldown:</b> Each fighter enforces a minimum delay between launches (2.8s at Permissive Sector up to 5.6s at Extreme Threat Sector, scaled by Doctrine) so inbound missiles force reactions before follow-up shots.<br>
             &bull; <b>Inbound Overkill Prevention:</b> Tracks active missiles already flying toward each target, enforces a max inbound cap (2 to 3 missiles, adjusted by Doctrine), and discounts target effective HP by difficulty (20% up to 95%).<br>
             &bull; <b>Validated Salvos &amp; Reserve Mode:</b> Secondary salvo missiles must independently pass range, minimum-arming, and boresight checks so WVR IR missiles are never wasted at BVR distance. Once ammo drops into the reserve threshold (15% to 50%), AI requires +4% to +14% higher Pk, tightens range (0.84x), and switches to single-shot fire.
           </div>
         </div>
-        <div class="ge-card" style="border-left:3px solid #f43f5e;">
-          <b style="color:#f43f5e;">DYNAMIC PER-AIRCRAFT AGGRESSION MODIFIERS</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.45;">
+        <div class="ge-card ge-tone-red">
+          <b style="color:#f26d7d;">DYNAMIC PER-AIRCRAFT AGGRESSION MODIFIERS</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.45;">
             &bull; <b>Heavily Armed Loadouts (&ge;8 missiles &amp; &ge;62% left):</b> Missile-heavy platforms lower their Pk gate (up to -5%), shorten shot cooldown (-20%), and open 2-missile salvos earlier.<br>
             &bull; <b>Last-Stand Attrition (&le;2 jets or &le;30% squadron left):</b> Surviving fighters lower their Pk gate (-5%), compress cooldown (-28%), and bypass reserve holds to spend remaining ordnance.<br>
             &bull; <b>Immediate Danger (Inbound &lt;32 km, HP &le;2, or Bandit &lt;22 km):</b> Threatened fighters cut cooldown (-34%), relax Pk (-6%) for defensive snapshots, and add +24 priority against the locking attacker (+20 under 22 km). Scaled from 25% weight at Permissive Sector to 100% at Air Denial / Extreme Threat and modulated by Doctrine.

@@ -99,10 +99,9 @@ window.initFlightManual = function() {
           scrollToTarget(el);
           nav.querySelectorAll('.manual-nav-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          const nRect = nav.getBoundingClientRect();
-          const bRect = btn.getBoundingClientRect();
-          const bOffset = bRect.left - nRect.left + nav.scrollLeft - (nav.clientWidth - btn.clientWidth) / 2;
-          nav.scrollTo({ left: Math.max(0, bOffset), behavior: 'smooth' });
+          if (typeof btn.scrollIntoView === 'function') {
+            btn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+          }
         }
       };
     });
@@ -190,7 +189,7 @@ window.initFlightManual = function() {
       if (act) act.classList.add('active');
       if (cnt) cnt.textContent = '0 matches';
       c.innerHTML = `
-        <div style="text-align:center;padding:40px;color:#8494ab;font-family:var(--font-mono);font-size:0.80rem;">
+        <div style="text-align:center;padding:40px;color:#9aa0ad;font-family:var(--font-mono);font-size:0.80rem;">
           <b style="color:var(--theme-accent);">NO PROCEDURES MATCH "${filterQuery.toUpperCase()}"</b>
           <p style="margin-top:6px;font-size:0.72rem;">Try "EMCON", "Clutter", "Doctrine", "Pods", "Runways", "Tunguska", "Targeting Pod", or "Controls".</p>
         </div>`;
@@ -205,10 +204,14 @@ window.initFlightManual = function() {
         ? '<span class="manual-ref-badge"><img src="icons/settings.svg" width="10" height="10" alt="Ref" class="manual-inline-ico"> FLIGHT SYSTEMS REFERENCE</span>'
         : '<span class="manual-classified-badge">CLASSIFIED</span>';
 
+      const secMatch = /^(SECTION\s+\d+):\s*(.+)$/i.exec(ch.title || '');
+      const titleHtml = secMatch
+        ? `<div class="ge-title-main"><span class="ge-sec-pill">${secMatch[1]}</span><span class="ge-title-text">${secMatch[2]}</span></div>`
+        : `<div class="ge-title-main"><span class="ge-title-text">${ch.title}</span></div>`;
       return `
         <div class="glossary-entry" id="${ch.id}">
           <div class="ge-title">
-            <span>${ch.title}</span>
+            ${titleHtml}
             ${badgeHtml}
           </div>
           <div class="ge-content">${descContent}</div>
@@ -235,6 +238,34 @@ window.initFlightManual = function() {
 
     if (closeBtn) closeBtn.onclick = closeModal;
     if (mEl) mEl.onclick = (e) => { if (e.target === mEl) closeModal(e); };
+
+    const contentEl = document.getElementById('glossary-modal-content');
+    if (contentEl && !contentEl._tocScrollBound) {
+      contentEl._tocScrollBound = true;
+      let tocTick = false;
+      contentEl.addEventListener('scroll', () => {
+        if (tocTick) return;
+        tocTick = true;
+        requestAnimationFrame(() => {
+          tocTick = false;
+          const entries = contentEl.querySelectorAll('.glossary-entry');
+          const nav = document.getElementById('manual-quick-nav-bar');
+          if (!entries.length || !nav) return;
+          const cTop = contentEl.getBoundingClientRect().top + 40;
+          let activeId = entries[0].id;
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].getBoundingClientRect().top <= cTop) {
+              activeId = entries[i].id;
+            } else {
+              break;
+            }
+          }
+          nav.querySelectorAll('.manual-nav-btn').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-target') === activeId);
+          });
+        });
+      }, { passive: true });
+    }
 
     if (searchInput) {
       let debounceTimer = null;

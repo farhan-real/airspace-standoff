@@ -42,7 +42,7 @@ function getManualControlsContent() {
 
   return `
     <div class="ge-desc">
-      AIRSPACE STANDOFF supports full desktop keyboard and mouse controls, tablet touch interactions, and mobile portrait/landscape gestures. Rebind any action at any time in the <b>SETTINGS</b> menu.
+      AIRSPACE STANDOFF supports full desktop keyboard and mouse controls, tablet touch interactions, and landscape touch gestures. Rebind any action at any time in the <b>SETTINGS</b> menu.
     </div>
 
     <div class="ge-subhead">1. FLIGHT &amp; PROPULSION CONTROLS</div>
@@ -142,7 +142,7 @@ function getManualControlsContent() {
           <tr>
             <td><b>Stores Management System (SMS)</b></td>
             <td><span class="manual-key-badge">MFD RACK</span></td>
-            <td>Displays station tags: <b style="color:#2dd4bf;">[INT]</b> (doors closed, 0 drag/RCS), <b style="color:#38bdf8;">[EXT]</b>, or <b style="color:#fbbf24;">[CTR]</b>. Marks depleted racks cleanly.</td>
+            <td>Displays station tags: <b style="color:#7cdca6;">[INT]</b> (doors closed, 0 drag/RCS), <b style="color:#a8c7fa;">[EXT]</b>, or <b style="color:#f3c874;">[CTR]</b>. Marks depleted racks cleanly.</td>
           </tr>
         </tbody>
       </table>
@@ -200,7 +200,7 @@ function getManualControlsContent() {
         <li style="margin-bottom:6px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Direct Pan:</b> Click/touch and drag across the radar scope to freely pan across the theater grid.</li>
         <li style="margin-bottom:6px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Zoom:</b> Scroll mouse wheel or pinch with two fingers on touchscreen devices to smoothly zoom between 0.65&times; and 4.0&times; magnification.</li>
         <li style="margin-bottom:6px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Target Selection:</b> Tap any aircraft or surface installation directly on the radar scope to acquire a target solution.</li>
-        <li style="margin-bottom:6px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Mobile Steering Overlay:</b> In portrait or touch mode, large on-screen steering buttons appear at the lower right corner for continuous high-G banking.</li>
+        <li style="margin-bottom:6px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Mobile Steering Overlay:</b> In landscape touch mode, large on-screen steering buttons appear at the lower right corner for continuous high-G banking.</li>
       </ul>
     </div>
   `;

@@ -12,18 +12,18 @@ window.MANUAL_GROUND = [
         Every hostile airbase operates a 5-segment runway (700 meters per reinforced concrete segment, 7 HP Fortified each). Different aircraft types require different numbers of contiguous intact segments to launch:
       </div>
       <div class="ge-grid-2">
-        <div class="ge-card" style="border-left:3px solid #00f0ff;">
-          <b style="color:#00f0ff;">AIRCRAFT CONTIGUOUS SEGMENT REQUIREMENTS</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.5;">
+        <div class="ge-card ge-tone-primary">
+          <b style="color:#a8c7fa;">AIRCRAFT CONTIGUOUS SEGMENT REQUIREMENTS</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.5;">
             &bull; <b>4 Segments (2,800m):</b> Heavy Interceptors &amp; Strategic Bombers (MiG-31BM, Su-34, Darkstar, B-1B, B-52H, Tu-160M, B-2A, B-21)<br>
             &bull; <b>3 Segments (2,100m):</b> Standard Air Superiority &amp; Stealth Fighters (Su-35S, F-15EX, J-20, Su-57, F-22A, Eurofighter, Su-30SM)<br>
             &bull; <b>2 Segments (1,400m):</b> STOL, CAS &amp; Light Multirole Fighters (JAS-39E, F-16V, MiG-29K, F-35A, Rafale-C, A-10C, Su-39, MiG-27K, A-16, F-16XL, Jaguar)<br>
             &bull; <b>1 Segment (700m):</b> STOVL Harriers &amp; Autonomous UCAV Drones (AV-8B+, A-29B, MQ-99, MQ-101, XQ-58A, Kizilelma)
           </div>
         </div>
-        <div class="ge-card" style="border-left:3px solid #fbbf24;">
-          <b style="color:#fbbf24;">TACTICAL RUNWAY CRATERING &amp; PARKING NODES</b>
-          <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.5;">
+        <div class="ge-card ge-tone-amber">
+          <b style="color:#f3c874;">TACTICAL RUNWAY CRATERING &amp; PARKING NODES</b>
+          <div style="font-size:0.72rem;color:#b9c0ce;line-height:1.5;">
             &bull; <b>Middle Segment Cut (Seg 3):</b> Disables the main runway, clears its <b>[OBJ]</b> objective, and grounds 3- and 4-segment aircraft, while 1- and 2-segment aircraft can still launch from the remaining 2-segment halves.<br>
             &bull; <b>Quarter Cuts (Seg 2 &amp; Seg 4):</b> Leaves only single isolated segments, clearing the objective and grounding all 2-, 3-, and 4-segment manned aircraft (only 1-segment STOVL jets and UCAVs can launch).<br>
             &bull; <b>Parking Nodes:</b> Jets wait inside <b>Open Fields</b> (3 HP Soft), <b>Hangars</b> (8 HP Armored), and <b>Hardened Shelters</b> (10 HP Fortified). Bombing storage destroys parked jets inside. Before takeoff, jets physically <b>taxi</b> and perform a <b>takeoff roll</b> where strafing or runway cratering destroys them!
