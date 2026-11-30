@@ -1,16 +1,15 @@
 /* AIRSPACE STANDOFF: Mission Editor Preview & Footer Controls */
 
 .mission-editor-preview-card {
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-bottom: 1px solid var(--liquid-glass-border-bottom);
-  border-radius: var(--radius-card);
-  padding: 10px 12px;
+  grid-column: 1 / -1;
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-card-border);
+  border-radius: 16px;
+  padding: 12px 15px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  box-shadow: var(--glass-3d-card-shadow);
+  box-shadow: var(--md-card-shadow);
 }
 
 .me-preview-head {
@@ -48,13 +47,12 @@
 }
 
 .me-preview-chip {
-  font: 600 0.52rem var(--font-dotdigital);
-  padding: 3px 7px;
-  border-radius: var(--radius-badge);
-  background: var(--glass-3d-well-bg);
-  border: 1px solid var(--glass-3d-well-border);
+  font: 600 0.54rem var(--font-dotdigital);
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--md-well);
+  border: none;
   color: var(--color-pure-white);
-  box-shadow: var(--glass-3d-well-shadow);
 }
 
 .me-preview-chip b {
@@ -67,10 +65,9 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
-  background: var(--glass-3d-card-bg);
-  border-top: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  padding: 11px 20px;
+  background: var(--md-modal-bg);
+  border-top: 1px solid var(--md-outline-subtle);
 }
 
 .mission-editor-state {
@@ -81,42 +78,26 @@
 
 .mission-editor-state.armed { color: var(--color-green); }
 
-@media (max-width: 680px) {
+@media (max-width: 900px) {
   .mission-editor-window {
     width: 96vw;
     height: 94dvh;
     border-radius: var(--radius-card);
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    background: #06080c !important;
   }
-
   .mission-editor-body {
+    grid-template-columns: 1fr;
     padding: 8px 10px;
     gap: 8px;
   }
-
-  .mission-editor-grid {
-    grid-template-columns: 1fr;
-    gap: 6px;
+  .mission-editor-intro-card,
+  .mission-editor-inspection-setting {
+    grid-column: 1;
   }
-
-  .mission-editor-section {
-    padding: 8px;
-  }
-
-  .mission-editor-footer {
-    padding: 8px 10px;
-  }
-
-  .mission-editor-footer .hud-btn {
-    padding-inline: 8px;
-    font-size: 0.62rem;
-  }
-
-  .mission-editor-state {
-    display: none;
-  }
+  .mission-editor-grid { grid-template-columns: 1fr; gap: 6px; }
+  .mission-editor-section { padding: 9px; }
+  .mission-editor-footer { padding: 8px 12px; }
+  .mission-editor-footer .hud-btn { padding-inline: 10px; font-size: 0.62rem; }
+  .mission-editor-state { display: none; }
 }
 
 @media (max-height: 550px) {

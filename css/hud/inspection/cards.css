@@ -1,13 +1,6 @@
 /* AIRSPACE STANDOFF: Inspection Cards, Telemetry Meters & Data Views */
 
-.inspection-card {
-  padding: 8px 10px;
-  background: var(--liquid-glass-bg);
-  border: 1px solid var(--glass-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: var(--radius-card);
-  box-shadow: var(--glass-shadow);
-}
+.inspection-card { padding: 10px 12px; background: var(--md-surface-2); border: 1px solid var(--md-card-border); border-radius: 16px; }
 
 .inspection-card h3 {
   margin: 0 0 5px 0;
@@ -74,13 +67,7 @@
   gap: 5px;
 }
 
-.inspection-metric {
-  min-width: 0;
-  padding: 6px 8px;
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-}
+.inspection-metric { min-width: 0; padding: 7px 9px; background: var(--md-well); border: none; border-radius: 12px; }
 
 .inspection-metric-top {
   display: flex;
@@ -172,16 +159,7 @@
   line-height: 1.3;
 }
 
-.inspection-probability-card {
-  padding: 8px 10px;
-  background: var(--liquid-glass-bg);
-  border: 1px solid var(--glass-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: var(--radius-card);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
+.inspection-probability-card { padding: 10px 12px; background: var(--md-surface-2); border: 1px solid var(--md-card-border); border-radius: 16px; display: flex; flex-direction: column; gap: 5px; }
 
 .inspection-probability-head {
   display: flex;
@@ -287,15 +265,7 @@
   font: 700 0.66rem var(--font-dotdigital);
 }
 
-.inspection-data-section {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 6px 8px;
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-}
+.inspection-data-section { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; background: var(--md-well); border: none; border-radius: 14px; }
 
 .inspection-data-title {
   color: var(--theme-accent);

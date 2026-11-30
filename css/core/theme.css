@@ -1,106 +1,127 @@
 /* AIRSPACE STANDOFF: Master Theme Tokens - AMOLED Black & Crystal Jewel Glass */
 
 :root {
-  /* True AMOLED Black Base */
+  /* True AMOLED Black Base & Material 3 Neutral Surface Hierarchy */
   --color-pitch-black: #000000;
   --color-canvas: #000000;
-  --color-canvas-subtle: #050709;
+  --color-canvas-subtle: #000000;
+  --md-surface-0: #000000;
+  --md-surface-1: #07080b;
+  --md-surface-2: #111319;
+  --md-surface-3: #181b24;
+  --md-surface-4: #222633;
+  --md-well: #08090d;
+  --md-modal-bg: #0c0d12;
+  --md-outline: rgba(255, 255, 255, 0.11);
+  --md-outline-subtle: rgba(255, 255, 255, 0.065);
+  --md-card-border: rgba(255, 255, 255, 0.07);
+  --md-card-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
 
-  /* Vivid High-Contrast Accents */
-  --theme-primary: #0ea5e9;
-  --theme-primary-hover: #38bdf8;
-  --theme-primary-active: #00e5ff;
-  --theme-primary-glow: rgba(0, 229, 255, 0.28);
-  --theme-primary-dim: rgba(14, 165, 233, 0.18);
+  /* Material You Dynamic Palette (Periwinkle Primary / Lavender Tertiary) */
+  --md-primary: #a8c7fa;
+  --md-on-primary: #062e6f;
+  --md-primary-container: #1b2a44;
+  --md-on-primary-container: #d3e3fd;
+  --md-tertiary: #d0bcff;
+  --md-tertiary-container: #29203d;
+  --md-on-tertiary-container: #eaddff;
 
-  --theme-accent: #00e5ff;
-  --theme-accent-hover: #7dd3fc;
-  --theme-accent-glow: rgba(0, 229, 255, 0.34);
+  --theme-primary: #8ab4f8;
+  --theme-primary-hover: #a8c7fa;
+  --theme-primary-active: #c2d9fc;
+  --theme-primary-glow: transparent;
+  --theme-primary-dim: rgba(168, 199, 250, 0.14);
 
-  --color-ice-highlight: #ffffff;
-  --color-frost-glow: #e2e8f0;
-  --color-moon-mist: #a6b0bf;
-  --color-fog-veil: #6b7485;
+  --theme-accent: #a8c7fa;
+  --theme-accent-hover: #d3e3fd;
+  --theme-accent-glow: transparent;
+
+  /* Material Ink Scale */
+  --color-ice-highlight: #e8eaed;
+  --color-frost-glow: #cfd5df;
+  --color-moon-mist: #9aa0ad;
+  --color-fog-veil: #686e7a;
   --color-pure-white: #ffffff;
 
-  --color-cyan: #00e5ff;
-  --color-blue: #38bdf8;
-  --color-red: #ff3864;
-  --color-green: #00f5a0;
-  --color-amber: #fbbf24;
-  --color-orange: #fb923c;
-  --color-purple: #a78bfa;
-  --color-magenta: #f472b6;
-  --color-gold: #fde047;
+  /* Calibrated Material Semantic Palette */
+  --color-cyan: #a8c7fa;
+  --color-blue: #8ab4f8;
+  --color-red: #f26d7d;
+  --color-green: #7cdca6;
+  --color-amber: #f3c874;
+  --color-orange: #f2a66e;
+  --color-purple: #d0bcff;
+  --color-magenta: #f09bc2;
+  --color-gold: #f5d376;
 
   /* Spec Tier Evaluation Colors */
-  --stat-tier-1: #00e5ff;
-  --stat-tier-2: #00f5a0;
-  --stat-tier-3: #fbbf24;
-  --stat-tier-4: #fb923c;
-  --stat-tier-5: #ff3864;
+  --stat-tier-1: #a8c7fa;
+  --stat-tier-2: #7cdca6;
+  --stat-tier-3: #f3c874;
+  --stat-tier-4: #f2a66e;
+  --stat-tier-5: #f26d7d;
 
-  /* Clean Smoked Crystal Glass (Zero Muddy Mixing) */
-  --liquid-glass-bg: linear-gradient(170deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 45%, rgba(255, 255, 255, 0.01) 100%), rgba(10, 12, 16, 0.84);
-  --liquid-glass-bg-hover: linear-gradient(170deg, rgba(255, 255, 255, 0.13) 0%, rgba(0, 229, 255, 0.07) 55%, rgba(255, 255, 255, 0.03) 100%), rgba(14, 19, 26, 0.90);
-  --liquid-glass-border: rgba(255, 255, 255, 0.12);
-  --liquid-glass-border-top: rgba(255, 255, 255, 0.30);
-  --liquid-glass-border-bottom: rgba(255, 255, 255, 0.06);
-  --liquid-glass-border-hover: rgba(0, 229, 255, 0.55);
-  --liquid-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.88);
-  --liquid-glass-filter: blur(8px) saturate(125%);
+  /* Flat Borderless Material 3 Tonal Aliases */
+  --liquid-glass-bg: #111319;
+  --liquid-glass-bg-hover: #181b24;
+  --liquid-glass-border: transparent;
+  --liquid-glass-border-top: transparent;
+  --liquid-glass-border-bottom: transparent;
+  --liquid-glass-border-hover: rgba(168, 199, 250, 0.45);
+  --liquid-glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.78);
+  --liquid-glass-filter: none;
 
-  /* Card Glass (Fast 60-120fps Scrolling on Android & Desktop) */
-  --glass-3d-card-bg: linear-gradient(170deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.008) 100%), #07090d;
-  --glass-3d-card-border: rgba(255, 255, 255, 0.11);
-  --glass-3d-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px rgba(0, 0, 0, 0.80);
-  --glass-3d-card-hover-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 24px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(0, 229, 255, 0.25);
+  /* Cards & Recessed Wells */
+  --glass-3d-card-bg: #111319;
+  --glass-3d-card-border: transparent;
+  --glass-3d-card-shadow: none;
+  --glass-3d-card-hover-shadow: none;
 
-  /* Recessed Pitch-Black Wells */
-  --glass-3d-well-bg: rgba(0, 0, 0, 0.78);
-  --glass-3d-well-border: rgba(255, 255, 255, 0.09);
-  --glass-3d-well-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.95);
+  --glass-3d-well-bg: #08090d;
+  --glass-3d-well-border: transparent;
+  --glass-3d-well-shadow: none;
 
-  /* Jewel Glass Buttons */
-  --glass-3d-btn-bg: linear-gradient(170deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.02) 100%), rgba(15, 18, 24, 0.86);
-  --glass-3d-btn-bg-hover: linear-gradient(170deg, rgba(0, 229, 255, 0.24) 0%, rgba(14, 165, 233, 0.12) 60%, rgba(0, 229, 255, 0.07) 100%), rgba(10, 22, 32, 0.92);
-  --glass-3d-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 8px rgba(0, 0, 0, 0.72);
-  --glass-3d-btn-active-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.88);
+  /* Material 3 Expressive Tonal Buttons */
+  --glass-3d-btn-bg: #181b24;
+  --glass-3d-btn-bg-hover: #222633;
+  --glass-3d-btn-shadow: none;
+  --glass-3d-btn-active-shadow: none;
 
-  /* Semantic Jewel Button Surfaces */
-  --jewel-cyan-bg: linear-gradient(170deg, rgba(0, 229, 255, 0.28) 0%, rgba(14, 165, 233, 0.15) 60%, rgba(0, 229, 255, 0.09) 100%), rgba(6, 22, 32, 0.86);
-  --jewel-cyan-hover: linear-gradient(170deg, rgba(0, 229, 255, 0.42) 0%, rgba(14, 165, 233, 0.24) 60%, rgba(0, 229, 255, 0.14) 100%), rgba(8, 30, 44, 0.94);
-  --jewel-red-bg: linear-gradient(170deg, rgba(255, 56, 100, 0.28) 0%, rgba(244, 63, 94, 0.16) 60%, rgba(255, 56, 100, 0.10) 100%), rgba(34, 8, 16, 0.86);
-  --jewel-red-hover: linear-gradient(170deg, rgba(255, 56, 100, 0.44) 0%, rgba(244, 63, 94, 0.26) 60%, rgba(255, 56, 100, 0.16) 100%), rgba(48, 10, 22, 0.94);
-  --jewel-green-bg: linear-gradient(170deg, rgba(0, 245, 160, 0.24) 0%, rgba(16, 185, 129, 0.14) 60%, rgba(0, 245, 160, 0.08) 100%), rgba(5, 26, 19, 0.86);
-  --jewel-green-hover: linear-gradient(170deg, rgba(0, 245, 160, 0.38) 0%, rgba(16, 185, 129, 0.22) 60%, rgba(0, 245, 160, 0.14) 100%), rgba(7, 36, 26, 0.94);
-  --jewel-amber-bg: linear-gradient(170deg, rgba(250, 204, 21, 0.16) 0%, rgba(250, 204, 21, 0.06) 100%), rgba(12, 13, 18, 0.84);
-  --jewel-amber-hover: linear-gradient(170deg, rgba(250, 204, 21, 0.28) 0%, rgba(250, 204, 21, 0.12) 100%), rgba(18, 20, 26, 0.92);
-  --jewel-purple-bg: linear-gradient(170deg, rgba(167, 139, 250, 0.26) 0%, rgba(139, 92, 246, 0.14) 60%, rgba(167, 139, 250, 0.09) 100%), rgba(20, 14, 36, 0.86);
-  --jewel-purple-hover: linear-gradient(170deg, rgba(167, 139, 250, 0.40) 0%, rgba(139, 92, 246, 0.24) 60%, rgba(167, 139, 250, 0.15) 100%), rgba(28, 19, 50, 0.94);
+  /* Material Semantic Containers */
+  --jewel-cyan-bg: #1b2a44;
+  --jewel-cyan-hover: #243759;
+  --jewel-red-bg: #31141c;
+  --jewel-red-hover: #421a25;
+  --jewel-green-bg: #11281d;
+  --jewel-green-hover: #173627;
+  --jewel-amber-bg: #2b210e;
+  --jewel-amber-hover: #3a2c12;
+  --jewel-purple-bg: #29203d;
+  --jewel-purple-hover: #362a52;
 
-  /* General Glass Aliases */
+  /* General Surface Aliases */
   --glass-bg: var(--liquid-glass-bg);
   --glass-bg-hover: var(--liquid-glass-bg-hover);
-  --glass-bg-elevated: rgba(255, 255, 255, 0.07);
-  --glass-bg-active: rgba(0, 229, 255, 0.16);
-  --glass-bg-modal: linear-gradient(170deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.008) 100%), rgba(8, 10, 14, 0.88);
-  --glass-border: var(--liquid-glass-border);
-  --glass-border-hover: var(--liquid-glass-border-hover);
-  --glass-border-active: rgba(0, 229, 255, 0.62);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --glass-bg-elevated: #181b24;
+  --glass-bg-active: #1b2a44;
+  --glass-bg-modal: #0c0d12;
+  --glass-border: var(--md-outline-subtle);
+  --glass-border-hover: var(--md-primary);
+  --glass-border-active: var(--md-primary);
+  --glass-highlight: none;
   --glass-shadow: var(--liquid-glass-shadow);
-  --glass-filter: var(--liquid-glass-filter);
+  --glass-filter: none;
 
-  /* Radii */
-  --radius-btn: 8px;
-  --radius-badge: 5px;
-  --radius-input: 8px;
-  --radius-card: 12px;
-  --radius-modal: 16px;
+  /* Material 3 Expressive Shape Scale */
+  --radius-btn: 999px;
+  --radius-badge: 8px;
+  --radius-input: 14px;
+  --radius-card: 16px;
+  --radius-modal: 24px;
   --radius-pill: 999px;
+  --ease-m3: cubic-bezier(0.2, 0, 0, 1);
 
-  --gradient-ice-highlight: linear-gradient(135deg, #ffffff 0%, #7dd3fc 52%, #00e5ff 100%);
+  --gradient-ice-highlight: none;
 
   /* Typography */
   --font-untitled-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;

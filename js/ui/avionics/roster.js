@@ -15,9 +15,13 @@ class AvionicsRosterDisplay {
     const listEl = document.getElementById('flight-units-list');
     if (!listEl) return;
 
+    const workspace = document.getElementById('cockpit-workspace');
     const fleetPane = document.getElementById('pane-fleet');
     const isMobile = (window.innerWidth <= 1024);
     if (isMobile && fleetPane && !fleetPane.classList.contains('drawer-open')) {
+      return;
+    }
+    if (!isMobile && workspace && workspace.classList.contains('fleet-collapsed')) {
       return;
     }
 
@@ -45,9 +49,9 @@ class AvionicsRosterDisplay {
         const altColor = this.ui.getAltColor(a.altFt || 30000);
         const loadColor = this.ui.getLoadColor(a.Wr || 0);
         const displayHp = a.hp > 0.05 ? Math.max(1, Math.round(a.hp)) : 0;
-        const hpColor = displayHp <= 1 ? '#ff3366' : (displayHp <= 2 ? '#f97316' : '#00f5a0');
+        const hpColor = displayHp <= 1 ? '#f26d7d' : (displayHp <= 2 ? '#f2a66e' : '#7cdca6');
         const payloadPercent = Math.round((a.Wr || 0) * 100);
-        const teamColor = a.isAce ? '#ffd700' : (isBlue ? '#00f0ff' : '#ff3366');
+        const teamColor = a.isAce ? '#f5d376' : (isBlue ? '#a8c7fa' : '#f26d7d');
 
         card.innerHTML = `
           <div class="tcard-top">
@@ -59,7 +63,7 @@ class AvionicsRosterDisplay {
             <div class="tcard-metric-cell"><span>SPD:</span><b class="tcard-spd" style="color:${spdColor};">M ${machNum.toFixed(2)}</b></div>
             <div class="tcard-metric-cell"><span>ALT:</span><b class="tcard-alt" style="color:${altColor};">FL${Math.round((a.altFt || 30000) / 100)}</b></div>
             <div class="tcard-metric-cell"><span>PAYLOAD:</span><b class="tcard-load" style="color:${loadColor};">${payloadPercent}%</b></div>
-            <div class="tcard-metric-cell"><span>STATUS:</span><b class="tcard-status" style="color:#38bdf8;">COMBAT</b></div>
+            <div class="tcard-metric-cell"><span>STATUS:</span><b class="tcard-status" style="color:#a8c7fa;">COMBAT</b></div>
           </div>`;
 
         card.onclick = () => {
@@ -134,11 +138,11 @@ class AvionicsRosterDisplay {
         cached.lastHp = displayHp;
         if (cached.hpEl) {
           cached.hpEl.textContent = `${displayHp} / ${a.maxHp} HP`;
-          cached.hpEl.style.color = displayHp <= 1 ? '#ff3366' : (displayHp <= 2 ? '#f97316' : '#00f5a0');
+          cached.hpEl.style.color = displayHp <= 1 ? '#f26d7d' : (displayHp <= 2 ? '#f2a66e' : '#7cdca6');
         }
         if (cached.hpFill) {
           cached.hpFill.style.width = `${((a.hp / a.maxHp) * 100)}%`;
-          cached.hpFill.style.background = displayHp <= 1 ? '#ff3366' : (displayHp <= 2 ? '#f97316' : '#00f5a0');
+          cached.hpFill.style.background = displayHp <= 1 ? '#f26d7d' : (displayHp <= 2 ? '#f2a66e' : '#7cdca6');
         }
       }
 
@@ -170,7 +174,7 @@ class AvionicsRosterDisplay {
         cached.lastStatus = curStatus;
         if (cached.statusEl) {
           cached.statusEl.textContent = curStatus;
-          cached.statusEl.style.color = a.isRTB ? '#00f5a0' : (a.activeManeuverTimer > 0 ? '#ff3366' : '#38bdf8');
+          cached.statusEl.style.color = a.isRTB ? '#7cdca6' : (a.activeManeuverTimer > 0 ? '#f26d7d' : '#a8c7fa');
         }
       }
     });

@@ -161,7 +161,8 @@ class SettingsManager {
       'PAUSE_TIME': 'Pause / Resume Simulation [P]', 'TIME_WARP_1X': 'Simulation Speed 1X',
       'TIME_WARP_2X': 'Simulation Speed 2X', 'TIME_WARP_4X': 'Simulation Speed 4X',
       'CAMERA_TRACK': 'Center & Track Active Aircraft', 'CAMERA_RESET': 'Reset Panoramic Radar View',
-      'OPEN_SETTINGS': 'Open Settings Modal', 'OPEN_MANUAL': 'Open Flight Manual'
+      'OPEN_SETTINGS': 'Open Settings Modal', 'TOGGLE_FLEET_PANEL': 'Collapse / Expand Fleet & Log Sidebar [H]',
+      'OPEN_MANUAL': 'Open Flight Manual'
     };
 
     const table = document.createElement('table');
@@ -248,7 +249,7 @@ class SettingsManager {
       </div>
       <div class="settings-form-row">
         <div class="settings-label-group"><label>VIEWPORT ZOOM</label><span class="settings-hint">Current radar magnification scale</span></div>
-        <span class="slider-num" style="color:#38bdf8;">${curZoom}x</span>
+        <span class="slider-num" style="color:#a8c7fa;">${curZoom}x</span>
       </div>
       <div class="settings-form-row">
         <div class="settings-label-group"><label>CENTER ACTIVE AIRCRAFT</label><span class="settings-hint">Lock camera tracking directly onto selected fighter</span></div>

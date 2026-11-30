@@ -9,44 +9,23 @@
 .stat-badge-tier {
   font-size: 0.58rem;
   font-family: var(--font-dotdigital);
-  padding: 2px 6px;
-  border-radius: var(--radius-badge);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
   font-weight: 700;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   margin-left: 6px;
   display: inline-block;
-  backdrop-filter: blur(8px);
 }
 
-.stat-badge-tier.tier-1 {
-  background: rgba(0, 240, 255, 0.14);
-  border: 1px solid rgba(0, 240, 255, 0.45);
-  color: var(--stat-tier-1);
-}
+.stat-badge-tier.tier-1 { background: #1b2a44; border: none; color: var(--stat-tier-1); }
 
-.stat-badge-tier.tier-2 {
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.45);
-  color: var(--stat-tier-2);
-}
+.stat-badge-tier.tier-2 { background: #11281d; border: none; color: var(--stat-tier-2); }
 
-.stat-badge-tier.tier-3 {
-  background: rgba(251, 191, 36, 0.14);
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  color: var(--stat-tier-3);
-}
+.stat-badge-tier.tier-3 { background: #2b210e; border: none; color: var(--stat-tier-3); }
 
-.stat-badge-tier.tier-4 {
-  background: rgba(249, 115, 22, 0.14);
-  border: 1px solid rgba(249, 115, 22, 0.45);
-  color: var(--stat-tier-4);
-}
+.stat-badge-tier.tier-4 { background: #2d1b10; border: none; color: var(--stat-tier-4); }
 
-.stat-badge-tier.tier-5 {
-  background: rgba(244, 63, 94, 0.14);
-  border: 1px solid rgba(244, 63, 94, 0.45);
-  color: var(--stat-tier-5);
-}
+.stat-badge-tier.tier-5 { background: #31141c; border: none; color: var(--stat-tier-5); }
 
 .dual-val {
   display: inline-flex;
@@ -73,10 +52,10 @@
 .inspect-spectrum-legend {
   display: flex;
   flex-direction: column;
-  background: rgba(0, 0, 0, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: var(--radius-btn);
-  padding: 7px 11px;
+  background: var(--md-well);
+  border: none;
+  border-radius: 14px;
+  padding: 8px 12px;
   gap: 5px;
   font-size: 0.58rem;
   font-family: var(--font-dotdigital);
@@ -123,48 +102,28 @@
   display: inline-block;
 }
 
-.legend-chip.tier-1 {
-  background: rgba(0, 240, 255, 0.12);
-  border: 1px solid rgba(0, 240, 255, 0.45);
-  color: var(--stat-tier-1);
-}
+.legend-chip.tier-1 { background: #1b2a44; border: none; color: var(--stat-tier-1); }
 
-.legend-chip.tier-2 {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.45);
-  color: var(--stat-tier-2);
-}
+.legend-chip.tier-2 { background: #11281d; border: none; color: var(--stat-tier-2); }
 
-.legend-chip.tier-3 {
-  background: rgba(251, 191, 36, 0.12);
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  color: var(--stat-tier-3);
-}
+.legend-chip.tier-3 { background: #2b210e; border: none; color: var(--stat-tier-3); }
 
-.legend-chip.tier-4 {
-  background: rgba(249, 115, 22, 0.12);
-  border: 1px solid rgba(249, 115, 22, 0.45);
-  color: var(--stat-tier-4);
-}
+.legend-chip.tier-4 { background: #2d1b10; border: none; color: var(--stat-tier-4); }
 
-.legend-chip.tier-5 {
-  background: rgba(244, 63, 94, 0.12);
-  border: 1px solid rgba(244, 63, 94, 0.45);
-  color: var(--stat-tier-5);
-}
+.legend-chip.tier-5 { background: #31141c; border: none; color: var(--stat-tier-5); }
 
 /* Concise colored special behavior summary inside armory & preset cards without clipping */
 .card-special-line {
   display: block;
-  background: rgba(0, 0, 0, 0.74);
-  border: 1px solid rgba(0, 229, 255, 0.24);
-  border-left: 2px solid var(--color-cyan);
-  border-radius: var(--radius-badge);
-  padding: 4px 7px;
+  background: var(--md-well);
+  border: none;
+  border-left: 3px solid var(--md-primary);
+  border-radius: 10px;
+  padding: 6px 9px;
   font-size: 0.61rem;
   font-weight: 600;
   line-height: 1.35;
-  color: #e2e8f0;
+  color: var(--color-frost-glow);
   white-space: normal;
   word-break: break-word;
 }
@@ -184,11 +143,10 @@
 
 /* Top special behaviors dossier inside Specs modal */
 .inspect-special-box {
-  background: var(--jewel-cyan-bg);
-  border: 1px solid rgba(0, 229, 255, 0.36);
-  border-left: 2px solid var(--color-cyan);
-  border-radius: var(--radius-card);
-  padding: 9px 12px;
+  background: var(--md-primary-container);
+  border: none;
+  border-radius: 16px;
+  padding: 11px 14px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -213,11 +171,11 @@
 .inspect-special-row {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: 4px 7px;
-  background: rgba(0, 0, 0, 0.45);
-  border-radius: var(--radius-badge);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 2px;
+  padding: 5px 9px;
+  background: rgba(0, 0, 0, 0.36);
+  border-radius: 10px;
+  border: none;
 }
 
 .inspect-special-head {

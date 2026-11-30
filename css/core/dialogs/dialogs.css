@@ -65,7 +65,6 @@
   min-width: 0;
   font-size: 0.95rem;
   font-weight: 700;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 .dialog-actions,
@@ -81,62 +80,55 @@
 
 .dialog-btn,
 .tactical-dialog-btn {
-  height: 34px;
+  height: 36px;
   min-width: 100px;
-  padding: 0 16px;
+  padding: 0 18px;
   font-size: 0.76rem;
   font-family: var(--font-untitled-sans);
   font-weight: 600;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.2px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-btn);
+  border: none;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   box-sizing: border-box;
-  transition: all 0.16s ease;
+  transition: background 0.14s var(--ease-m3), transform 0.10s var(--ease-m3);
   flex-shrink: 0;
 }
 
 .dialog-btn.highlight,
 .tactical-dialog-btn.highlight {
-  background: var(--jewel-cyan-bg);
-  border: 1px solid rgba(0, 229, 255, 0.52);
-  border-top: 1px solid rgba(205, 248, 255, 0.52);
-  color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 4px 14px rgba(0, 229, 255, 0.16);
+  background: var(--md-primary);
+  border: none;
+  color: var(--md-on-primary);
+  font-weight: 700;
+  box-shadow: none;
 }
 
 .dialog-btn.highlight:hover,
 .tactical-dialog-btn.highlight:hover {
-  background: var(--jewel-cyan-hover);
-  border-color: var(--color-cyan);
-  transform: translateY(-1px);
+  background: #bed6fc;
 }
 
 .dialog-btn.alert,
 .tactical-dialog-btn.alert {
   background: var(--jewel-red-bg);
-  border: 1px solid rgba(255, 56, 100, 0.52);
-  border-top: 1px solid rgba(255, 195, 210, 0.50);
-  color: #ffe4ec;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 4px 14px rgba(255, 56, 100, 0.14);
+  border: none;
+  color: #ffd8de;
+  box-shadow: none;
 }
 
 .dialog-btn.alert:hover,
 .tactical-dialog-btn.alert:hover {
   background: var(--jewel-red-hover);
-  border-color: var(--color-red);
   color: #ffffff;
-  transform: translateY(-1px);
 }
 
 .inspect-window {
-  background: var(--glass-bg-modal);
-  -webkit-backdrop-filter: var(--glass-filter);
-  backdrop-filter: var(--glass-filter);
-  border: 1px solid var(--glass-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
+  background: var(--md-modal-bg);
+  border: 1px solid var(--md-outline);
   border-radius: var(--radius-modal);
   width: 95%;
   max-width: 860px;
@@ -144,7 +136,7 @@
   max-height: 90dvh;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--glass-shadow);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.90);
   overflow: hidden;
   font-family: var(--font-untitled-sans);
   box-sizing: border-box;
@@ -154,10 +146,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--glass-3d-card-bg);
-  padding: 12px 18px;
-  border-bottom: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: var(--md-modal-bg);
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--md-outline-subtle);
   flex-shrink: 0;
   gap: 8px;
   min-width: 0;
@@ -192,9 +183,9 @@
   justify-content: flex-end;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
-  background: rgba(8, 10, 14, 0.94);
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 11px 20px;
+  background: var(--md-modal-bg);
+  border-top: 1px solid var(--md-outline-subtle);
 }
 
 .inspect-footer .dialog-actions {

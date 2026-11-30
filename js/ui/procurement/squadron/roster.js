@@ -136,13 +136,13 @@ class ProcurementRoster {
       budgetCounterEl.innerHTML = `
         <span class="spent-val ${isOver ? 'overbudget' : ''}">$${spent.toFixed(1)}M</span>
         <span style="color:#64748b;">/ $${budgetMax.toFixed(1)}M</span>
-        <span class="rem-val" style="color:${isOver ? '#ff3366' : '#00f5a0'};">(${remStatus})</span>`;
+        <span class="rem-val" style="color:${isOver ? '#f26d7d' : '#7cdca6'};">(${remStatus})</span>`;
       budgetCounterEl.classList.toggle('overbudget', isOver);
     }
 
     if (fleetCountEl) {
       fleetCountEl.textContent = `${count} / ${maxUnits} AIRCRAFT`;
-      fleetCountEl.style.color = isOverCount ? '#ff3366' : '';
+      fleetCountEl.style.color = isOverCount ? '#f26d7d' : '';
       fleetCountEl.style.borderColor = isOverCount ? 'rgba(244, 63, 94, 0.55)' : '';
     }
     const mobRosterCount = document.getElementById('mob-roster-count');
@@ -150,7 +150,7 @@ class ProcurementRoster {
     const quickStatEl = document.getElementById('roster-quick-stat');
     if (quickStatEl) {
       quickStatEl.textContent = `${count} / ${maxUnits} AIRCRAFT ASSIGNED`;
-      quickStatEl.style.color = isOverCount ? '#ff3366' : '';
+      quickStatEl.style.color = isOverCount ? '#f26d7d' : '';
     }
 
     if (scrambleBtnEl) {
@@ -174,7 +174,7 @@ class ProcurementRoster {
     if (squadron.length === 0) {
       this.lastRenderKey = 'EMPTY';
       container.innerHTML = `
-        <div class="empty-roster-prompt" style="text-align:center;padding:32px 14px;color:#8494ab;font-family:var(--font-mono);font-size:0.72rem;">
+        <div class="empty-roster-prompt" style="text-align:center;padding:32px 14px;color:#9aa0ad;font-family:var(--font-mono);font-size:0.72rem;">
           <div style="color:var(--theme-accent);font-weight:800;font-size:0.88rem;margin-bottom:6px;">NO AIRCRAFT IN SQUADRON</div>
           <p>Select aircraft from the catalog or choose a preset configuration above.</p>
         </div>`;

@@ -4,28 +4,28 @@
   height: 100%;
   min-height: 0;
   max-height: 100%;
-  background: rgba(5, 7, 10, 0.94);
-  border-left: 1px solid rgba(255, 255, 255, 0.10);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline-subtle);
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
-  padding: 6px;
-  gap: 6px;
+  padding: 7px;
+  gap: 7px;
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
 }
 
 .unit-flight-box {
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: var(--radius-card);
-  padding: 7px 9px;
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-card-border);
+  border-radius: 14px;
+  padding: 9px 10px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   flex-shrink: 0;
-  box-shadow: var(--glass-3d-card-shadow);
+  box-shadow: var(--md-card-shadow);
 }
 
 .unit-title {
@@ -91,14 +91,13 @@
 .ace-indicator.hidden { display: none !important; }
 
 .throttle-quadrant {
-  background: var(--glass-3d-well-bg);
-  border: 1px solid var(--glass-3d-well-border);
-  border-radius: var(--radius-btn);
-  padding: 7px 10px;
+  background: var(--md-well);
+  border: none;
+  border-radius: 12px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
   gap: 3px;
-  box-shadow: var(--glass-3d-well-shadow);
 }
 
 .throttle-meta-row {
@@ -140,9 +139,9 @@
   appearance: none;
   width: 100%;
   height: 6px;
-  background: linear-gradient(90deg, #0ea5e9 0%, #00e5ff 38%, #00f5a0 62%, #fbbf24 82%, #ff3864 100%);
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(90deg, #8ab4f8 0%, #7cdca6 45%, #f3c874 78%, #f26d7d 100%);
+  border-radius: var(--radius-pill);
+  border: none;
   outline: none;
   cursor: pointer;
 }
@@ -150,14 +149,14 @@
 .military-throttle-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
-  background: #ffffff;
-  border: none;
+  width: 15px;
+  height: 15px;
+  background: #f3f6fa;
+  border: 2px solid #090b0f;
   border-radius: 50%;
-  box-shadow: 0 0 8px 1px rgba(56, 189, 248, 0.7), 0 2px 4px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
   cursor: pointer;
-  transition: transform 0.1s ease;
+  transition: transform 0.1s var(--ease-m3);
 }
 
 .military-throttle-slider::-webkit-slider-thumb:hover {
@@ -165,14 +164,14 @@
 }
 
 .military-throttle-slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  background: #ffffff;
-  border: none;
+  width: 15px;
+  height: 15px;
+  background: #f3f6fa;
+  border: 2px solid #090b0f;
   border-radius: 50%;
-  box-shadow: 0 0 8px 1px rgba(56, 189, 248, 0.7), 0 2px 4px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
   cursor: pointer;
-  transition: transform 0.1s ease;
+  transition: transform 0.1s var(--ease-m3);
 }
 
 .throttle-detents {
@@ -210,14 +209,7 @@
   font-weight: 600;
 }
 
-.stress-bar-frame {
-  height: 6px;
-  background: var(--glass-3d-well-bg);
-  border: 1px solid var(--glass-3d-well-border);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--glass-3d-well-shadow);
-  overflow: hidden;
-}
+.stress-bar-frame { height: 6px; background: var(--md-well); border: none; border-radius: var(--radius-pill); overflow: hidden; }
 
 .stress-bar-fill {
   height: 100%;
@@ -276,17 +268,7 @@
   border-radius: var(--radius-btn);
 }
 
-.rtb-toggle-btn {
-  width: 100%;
-  padding: 4px;
-  font-size: 0.62rem;
-  background: var(--jewel-green-bg);
-  border-color: rgba(0, 245, 160, 0.50);
-  border-top-color: rgba(185, 255, 228, 0.48);
-  color: #d1fae5;
-  border-radius: var(--radius-btn);
-  box-shadow: var(--glass-3d-btn-shadow);
-}
+.rtb-toggle-btn { width: 100%; padding: 5px 10px; font-size: 0.62rem; background: var(--jewel-green-bg); border: none; color: #c4eed0; border-radius: var(--radius-pill); }
 
 .rtb-toggle-btn:hover:not(:disabled) {
   background: var(--jewel-green-hover);
@@ -301,4 +283,4 @@
   border-color: var(--color-red);
   color: #ffffff;
 }
-.rtb-toggle-btn.is-rtb { background: var(--jewel-red-bg) !important; border-color: rgba(255, 56, 100, 0.55) !important; border-top-color: rgba(255, 195, 210, 0.50) !important; color: #ffe4ec !important; }
+.rtb-toggle-btn.is-rtb { background: var(--jewel-red-bg) !important; border: none !important; color: #ffd8de !important; }

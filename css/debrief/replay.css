@@ -4,13 +4,11 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-bottom: 1px solid var(--liquid-glass-border-bottom);
-  border-radius: var(--radius-card);
-  padding: 8px 12px;
-  box-shadow: var(--glass-3d-card-shadow);
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-card-border);
+  border-radius: 16px;
+  padding: 12px 15px;
+  box-shadow: var(--md-card-shadow);
 }
 
 .aar-replay-heading,
@@ -33,8 +31,8 @@
   display: block;
   width: 100%;
   height: clamp(170px, 27vh, 270px);
-  border: 1px solid rgba(0, 229, 255, 0.30);
-  border-radius: var(--radius-btn);
+  border: 1px solid var(--md-outline);
+  border-radius: 12px;
   background: #000000;
 }
 
@@ -104,15 +102,14 @@
 }
 
 .aar-report-card {
-  background: var(--glass-3d-card-bg);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-card);
-  padding: 10px 14px;
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-card-border);
+  border-radius: 16px;
+  padding: 12px 15px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  box-shadow: var(--glass-3d-card-shadow);
+  box-shadow: var(--md-card-shadow);
 }
 
 .aar-card-head {
@@ -182,14 +179,14 @@
   justify-content: space-between;
   align-items: center;
   background: var(--jewel-green-bg);
-  border: 1px solid rgba(0, 245, 160, 0.55);
-  border-radius: var(--radius-card);
-  padding: 12px 18px;
+  border: none;
+  border-radius: 18px;
+  padding: 14px 20px;
 }
 
-.aar-score-banner.defeat { background: var(--jewel-red-bg); border-color: rgba(255, 56, 100, 0.62); }
+.aar-score-banner.defeat { background: var(--jewel-red-bg); }
 
-.aar-score-banner.victory { background: var(--jewel-green-bg); border-color: rgba(0, 245, 160, 0.62); }
+.aar-score-banner.victory { background: var(--jewel-green-bg); }
 
 .aar-banner-lead {
   display: flex;
@@ -200,9 +197,9 @@
 .aar-banner-status {
   font-size: 0.88rem;
   font-weight: 800;
-  color: #00f5a0;
+  color: var(--color-green);
   font-family: var(--font-aeonikpro), var(--font-untitled-sans);
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
 }
 
 .aar-score-banner.defeat .aar-banner-status {
@@ -231,20 +228,9 @@
 }
 
 @media (max-width: 768px) {
-  .aar-report-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .aar-replay-controls {
-    flex-wrap: wrap;
-  }
-
-  .aar-replay-slider {
-    order: 2;
-    flex-basis: 100%;
-  }
-
-  .aar-replay-clock {
-    margin-left: auto;
-  }
+  .after-action-body { grid-template-columns: 1fr; }
+  .aar-report-grid { grid-template-columns: 1fr; }
+  .aar-replay-controls { flex-wrap: wrap; }
+  .aar-replay-slider { order: 2; flex-basis: 100%; }
+  .aar-replay-clock { margin-left: auto; }
 }

@@ -181,6 +181,7 @@
     </div>
     <div class="top-quick-actions">
       <button id="btn-fullscreen-toggle" class="hud-btn small" title="Toggle Fullscreen"><img src="icons/fullscreen.svg" class="btn-vector-ico" width="11" height="11" alt="Fullscreen"><span>FULLSCREEN</span></button>
+      <button type="button" id="btn-toggle-fleet-pane" class="hud-btn small highlight" title="Collapse or expand Squadron &amp; Event Log sidebar [H]">FLEET: ON</button>
       <button type="button" id="btn-inspection-mode" class="hud-btn small hidden" title="Open live mission analysis">INSPECTION</button>
       <button type="button" id="inspection-time-stop" class="hud-btn small alert hidden" aria-pressed="false" title="Stop or resume time in this sortie">STOP TIME</button>
       <button id="btn-audio-toggle" class="hud-btn small" title="Toggle Audio">AUDIO: ON</button>
@@ -193,6 +194,7 @@
     <aside class="squadron-flight-data pane-item" id="pane-fleet">
       <div class="strip-header" id="fleet-strip-header">
         <span id="header-squadron-name">7TH TACTICAL SQUADRON</span>
+        <button type="button" id="btn-collapse-fleet-desktop" class="fleet-collapse-btn" title="Collapse Squadron &amp; Log Sidebar [H]" aria-label="Collapse fleet sidebar"><img src="icons/arrowleft.svg" width="10" height="10" alt="Collapse"></button>
         <button type="button" id="btn-close-fleet-drawer" class="hud-btn small alert fleet-drawer-close-btn">CLOSE</button>
       </div>
       <div id="flight-units-list" class="units-list"></div>
@@ -203,6 +205,7 @@
     </aside>
     <main class="radar-viewport pane-item active" id="pane-radar">
       <canvas id="radar-canvas"></canvas>
+      <button type="button" id="btn-expand-fleet-desktop" class="fleet-expand-tab" title="Expand Squadron &amp; Log Sidebar [H]" aria-label="Expand fleet sidebar"><img src="icons/arrowright.svg" width="11" height="11" alt="Expand"><span>FLEET</span></button>
       <div class="radar-flight-hud" id="radar-flight-hud">
         <div class="rfh-panel rfh-alt" title="Flight Level Altitude &amp; Vertical Speed Indicator">
           <span class="rfh-label">ALTITUDE</span>

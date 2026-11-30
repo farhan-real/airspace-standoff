@@ -17,22 +17,32 @@
   min-height: 0;
   height: 0;
   display: grid;
-  grid-template-columns: 215px 1fr 310px;
-  background-color: var(--color-pitch-black);
+  grid-template-columns: 220px 1fr 315px;
+  gap: 8px;
+  padding: 8px;
+  background-color: #000000;
   overflow: hidden;
   position: relative;
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: none;
+}
+
+.cockpit-workspace.fleet-collapsed {
+  grid-template-columns: 1fr 315px;
+}
+
+.cockpit-workspace.fleet-collapsed #pane-fleet {
+  display: none !important;
 }
 
 .strip-header {
-  background: rgba(255, 255, 255, 0.035);
-  padding: 6px 10px;
-  font-size: 0.66rem;
+  background: transparent;
+  padding: 6px 10px 7px 10px;
+  font-size: 0.65rem;
   font-weight: 700;
   font-family: var(--font-untitled-sans);
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  border-left: 2px solid var(--color-cyan);
+  color: var(--md-primary);
+  border-bottom: 1px solid var(--md-outline-subtle);
+  border-left: none;
   letter-spacing: 0.5px;
   flex-shrink: 0;
 }
@@ -61,6 +71,65 @@
   display: none;
 }
 
+.fleet-collapse-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--md-surface-3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-ice-highlight);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
+}
+
+.fleet-collapse-btn:hover {
+  background: var(--md-primary-container);
+  border-color: rgba(168, 199, 250, 0.35);
+}
+
+.fleet-expand-tab {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  z-index: 11;
+  background: #111319;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-pill);
+  color: var(--md-on-primary-container);
+  font-family: var(--font-dotdigital);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 7px 11px 7px 9px;
+  gap: 5px;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
+}
+
+.fleet-expand-tab:hover {
+  background: var(--md-primary-container);
+  border-color: rgba(168, 199, 250, 0.40);
+  color: #ffffff;
+}
+
+.cockpit-workspace.fleet-collapsed .fleet-expand-tab {
+  display: inline-flex;
+}
+
+html.safe-zone-on .cockpit-workspace.fleet-collapsed .fleet-expand-tab,
+body.safe-zone-on .cockpit-workspace.fleet-collapsed .fleet-expand-tab {
+  left: max(8px, var(--safe-left, 0px));
+}
+
 .mobile-steering-overlay {
   display: none;
   position: absolute;
@@ -78,15 +147,13 @@ body.has-touch .mobile-steering-overlay,
 }
 
 @media (max-width: 1440px) and (min-width: 1201px) {
-  .cockpit-workspace {
-    grid-template-columns: 200px 1fr 295px;
-  }
+  .cockpit-workspace { grid-template-columns: 200px 1fr 295px; }
+  .cockpit-workspace.fleet-collapsed { grid-template-columns: 1fr 295px; }
 }
 
 @media (min-width: 1025px) and (max-width: 1366px) {
-  .cockpit-workspace {
-    grid-template-columns: 190px 1fr 280px;
-  }
+  .cockpit-workspace { grid-template-columns: 190px 1fr 280px; }
+  .cockpit-workspace.fleet-collapsed { grid-template-columns: 1fr 280px; }
 }
 
 
@@ -122,10 +189,10 @@ body.has-touch .mobile-steering-overlay,
     width: 280px !important;
     max-height: 100% !important;
     height: 100% !important;
-    border-left: 1px solid rgba(255, 255, 255, 0.10) !important;
-    border-top: none !important;
-    background: #000000 !important;
-    padding: 4px 6px !important;
+    background: var(--md-surface-1) !important;
+    border: 1px solid var(--md-outline-subtle) !important;
+    border-radius: 16px !important;
+    padding: 6px !important;
     gap: 4px !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
@@ -162,6 +229,11 @@ body.has-touch .mobile-steering-overlay,
     align-items: center !important;
     padding: 8px 10px !important;
     width: 100% !important;
+  }
+
+  .fleet-collapse-btn,
+  .fleet-expand-tab {
+    display: none !important;
   }
 
   .fleet-drawer-close-btn {

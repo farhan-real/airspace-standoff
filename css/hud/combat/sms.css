@@ -15,20 +15,9 @@
   box-shadow: var(--glass-3d-card-shadow);
 }
 
-.target-solution-box.no-target {
-  background: #000000;
-  border: 1px dashed rgba(255, 255, 255, 0.16);
-  color: var(--color-fog-veil);
-  font-size: 0.58rem;
-  text-align: center;
-}
+.target-solution-box.no-target { background: var(--md-surface-2); border: 1px dashed #252936; color: var(--color-fog-veil); font-size: 0.58rem; text-align: center; }
 
-.target-solution-box.active-target {
-  background: var(--jewel-cyan-bg);
-  border: 1px solid rgba(0, 229, 255, 0.52);
-  border-top: 1px solid rgba(205, 248, 255, 0.52);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-}
+.target-solution-box.active-target { background: var(--md-primary-container); border: none; }
 
 .tsb-header {
   display: flex;
@@ -64,16 +53,15 @@
 }
 
 .autocannon-status-card {
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: var(--radius-card);
-  padding: 6px 9px;
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-card-border);
+  border-radius: 14px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   flex-shrink: 0;
-  box-shadow: var(--glass-3d-card-shadow);
+  box-shadow: var(--md-card-shadow);
 }
 
 .autocannon-status-card .pylon-top-row span#gun-ui-name {
@@ -96,16 +84,15 @@
 .armed-indicator { color: var(--color-green); font-weight: 700; }
 
 .pylon-item-card {
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: var(--radius-card);
-  padding: 6px 9px;
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-card-border);
+  border-radius: 14px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  transition: all 0.14s ease;
-  box-shadow: var(--glass-3d-card-shadow);
+  gap: 4px;
+  box-shadow: var(--md-card-shadow);
+  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
 }
 
 .pylon-item-card.empty,
@@ -196,36 +183,23 @@
   white-space: nowrap;
 }
 
-.pk-progress-bar-bg {
-  height: 5px;
-  background: var(--glass-3d-well-bg);
-  border: 1px solid var(--glass-3d-well-border);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--glass-3d-well-shadow);
-  overflow: hidden;
-}
+.pk-progress-bar-bg { height: 5px; background: var(--md-well); border: none; border-radius: var(--radius-pill); overflow: hidden; }
 
-.pk-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #0ea5e9 0%, #00e5ff 55%, #00f5a0 100%);
-  transition: width 0.14s ease;
-}
+.pk-progress-fill { height: 100%; background: linear-gradient(90deg, var(--theme-primary) 0%, var(--color-cyan) 55%, var(--color-green) 100%); transition: width 0.14s var(--ease-m3); }
 
 .btn-fire-pylon {
-  background: var(--jewel-cyan-bg);
-  border: 1px solid rgba(0, 229, 255, 0.45);
-  border-top: 1px solid rgba(205, 248, 255, 0.45);
-  color: #ffffff;
+  background: var(--md-primary-container);
+  border: none;
+  color: var(--md-on-primary-container);
   font-size: 0.64rem;
   font-weight: 700;
   font-family: var(--font-untitled-sans);
-  padding: 4px 10px;
+  padding: 5px 12px;
   text-align: center;
   margin-top: 2px;
   cursor: pointer;
-  border-radius: var(--radius-btn);
-  box-shadow: var(--glass-3d-btn-shadow);
-  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  border-radius: var(--radius-pill);
+  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3);
 }
 
 .btn-fire-pylon.cannon-burst-btn {
@@ -259,15 +233,13 @@
 
 .mob-compact-cannon {
   grid-column: 1 / -1;
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: var(--radius-card);
-  padding: 5px 8px;
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-card-border);
+  border-radius: 14px;
+  padding: 6px 9px;
   margin-bottom: 3px;
   font-family: var(--font-untitled-sans);
   box-sizing: border-box;
-  box-shadow: var(--glass-3d-card-shadow);
 }
 
 .mob-cannon-row {
@@ -278,11 +250,10 @@
 }
 
 .mob-compact-pylon {
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: var(--radius-card);
-  padding: 5px 7px;
+  background: var(--md-surface-2);
+  border: 1px solid var(--md-card-border);
+  border-radius: 14px;
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -290,7 +261,6 @@
   font-family: var(--font-untitled-sans);
   box-sizing: border-box;
   min-height: 72px;
-  box-shadow: var(--glass-3d-card-shadow);
 }
 
 .mob-compact-pylon.empty {

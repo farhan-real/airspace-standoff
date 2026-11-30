@@ -108,7 +108,7 @@ class ModalDialogTemplates {
       container.insertAdjacentHTML('beforeend', `
         <div id="abort-confirm-modal" class="modal-backdrop">
           <div class="inspect-window" style="max-width: 440px; text-align: center;">
-            <div class="inspect-header" style="background: rgba(244, 63, 94, 0.12);"><h2 style="color: #fca5a5;">ABORT MISSION?</h2></div>
+            <div class="inspect-header" style="background: rgba(242, 109, 125, 0.13); border-bottom-color: rgba(242, 109, 125, 0.28);"><h2 style="color: #ffd8de;">ABORT MISSION?</h2></div>
             <div class="inspect-body" style="gap:12px; padding: 18px;">
               <p style="font-size:0.76rem; color: var(--color-moon-mist);">Abort current mission and review the debriefing report?</p>
             </div>

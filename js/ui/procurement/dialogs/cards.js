@@ -72,7 +72,7 @@ class PreconfigCardsRenderer {
         <span class="pc-role-badge">${tpl.roleCategory}</span>
         ${isCustom ? '<span class="adc-badge" style="background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.45);color:#fef08a;">USER PRESET</span>' : ''}
         <span class="adc-badge badge-cat-${category.toLowerCase()}">${category}</span>
-        <span class="adc-badge" style="background:#091e36;border:1px solid #0284c7;color:#7dd3fc;">${tvcLabel}</span>
+        <span class="adc-badge" style="background:rgba(168,199,250,0.12);border:1px solid rgba(168,199,250,0.28);color:var(--color-cyan);">${tvcLabel}</span>
         <span class="adc-badge" style="background:${weightBg};border:1px solid ${weightBorder};color:${weightColor};" data-tag-title="PAYLOAD STATUS" data-tag-tooltip="Equipped Carriage: ${metrics ? metrics.totalMass : 0}kg / ${metrics ? metrics.maxMass : 5000}kg (${wrPercent}%). Weight tier: ${weightCategory}.">LOAD: ${metrics ? metrics.totalMass : 0}kg / ${metrics ? metrics.maxMass : 5000}kg (${wrPercent}% ${weightCategory})</span>
       </div>
       <div class="pc-stats-strip">

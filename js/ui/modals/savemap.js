@@ -25,7 +25,7 @@ class SaveMapRenderer {
 
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = '#030814';
+    ctx.fillStyle = '#05070a';
     ctx.fillRect(pad, pad, mapW * scaleX, mapH * scaleY);
 
     ctx.strokeStyle = 'rgba(56, 189, 248, 0.10)';

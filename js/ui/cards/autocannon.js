@@ -27,7 +27,7 @@ class AutocannonBayRenderer {
         <div class="mob-cannon-row">
           <div style="display:flex;align-items:center;gap:4px;overflow:hidden;min-width:0;flex:1;">
             <span class="mob-pylon-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0;">${shortGunName}${podTag}</span>
-            <span class="mob-pylon-cap" style="color:#00f0ff;flex-shrink:0;">${gunRangeKm}km</span>
+            <span class="mob-pylon-cap" style="color:#a8c7fa;flex-shrink:0;">${gunRangeKm}km</span>
             <span id="gun-ui-ammo" class="mob-pylon-cap" style="flex-shrink:0;">${activeUnit.gunAmmo} RDS</span>
           </div>
           <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
@@ -51,11 +51,11 @@ class AutocannonBayRenderer {
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
             <button type="button" class="gun-inspect-btn small" data-inspect-type="gun" data-inspect-id="${gun.id}">SPECS</button>
-            <span id="gun-ui-ammo" class="gun-ammo-tag" style="color:#00f5a0;font-family:var(--font-dotdigital);font-weight:700;">${activeUnit.gunAmmo} RDS</span>
+            <span id="gun-ui-ammo" class="gun-ammo-tag" style="color:#7cdca6;font-family:var(--font-dotdigital);font-weight:700;">${activeUnit.gunAmmo} RDS</span>
           </div>
         </div>
         <div class="autocannon-auto-badge">
-          <span id="gun-ui-stats"><b style="color:#00f0ff;">${gunRangeKm}km</b> &bull; ${coneText} &bull; <b style="color:#ffb830;">${dmgDisplay}</b></span>
+          <span id="gun-ui-stats"><b style="color:#a8c7fa;">${gunRangeKm}km</b> &bull; ${coneText} &bull; <b style="color:#ffb830;">${dmgDisplay}</b></span>
           <span id="gun-ui-indicator" class="armed-indicator">ARMED</span>
         </div>
         <button type="button" id="btn-fire-cannon-manual" class="btn-fire-pylon cannon-burst-btn">BURST</button>
@@ -102,17 +102,17 @@ class AutocannonBayRenderer {
       if (validTarget) {
         if (inCone) {
           indicatorEl.textContent = 'TARGET IN CONE';
-          indicatorEl.style.color = '#00f5a0';
+          indicatorEl.style.color = '#7cdca6';
         } else if (inGunRange) {
           indicatorEl.textContent = 'OFF BORESIGHT';
-          indicatorEl.style.color = '#f97316';
+          indicatorEl.style.color = '#f2a66e';
         } else {
           indicatorEl.textContent = 'OUT OF RANGE';
           indicatorEl.style.color = '#ef4444';
         }
       } else {
         indicatorEl.textContent = 'ARMED';
-        indicatorEl.style.color = '#00f0ff';
+        indicatorEl.style.color = '#a8c7fa';
       }
     }
 

@@ -1,17 +1,6 @@
 /* AIRSPACE STANDOFF: Inspection Graphs Workspace Stylesheet */
 
-.inspection-graph-card {
-  padding: 8px 10px;
-  background: var(--liquid-glass-bg);
-  border: 1px solid var(--glass-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: var(--radius-card);
-  box-shadow: var(--glass-shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  position: relative;
-}
+.inspection-graph-card { padding: 10px 12px; background: var(--md-surface-2); border: 1px solid var(--md-card-border); border-radius: 16px; display: flex; flex-direction: column; gap: 6px; position: relative; }
 
 .inspection-graph-header {
   display: flex;
@@ -53,15 +42,7 @@
   color: #ffffff;
 }
 
-.inspection-graph-canvas-wrap {
-  width: 100%;
-  position: relative;
-  background: #01040a;
-  border: 1px solid rgba(56, 189, 248, 0.20);
-  border-radius: var(--radius-input);
-  overflow: hidden;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85);
-}
+.inspection-graph-canvas-wrap { width: 100%; position: relative; background: #000000; border: 1px solid var(--md-outline-subtle); border-radius: 12px; overflow: hidden; }
 
 .inspection-graph-canvas {
   display: block;

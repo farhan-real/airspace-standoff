@@ -33,11 +33,10 @@
   display: flex !important;
   flex-direction: column;
   overflow: hidden;
-  background: rgba(6, 8, 12, 0.90);
-  -webkit-backdrop-filter: var(--glass-filter);
-  backdrop-filter: var(--glass-filter);
-  border-left: 1px solid rgba(255, 255, 255, 0.11);
-  color: #ffffff;
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline-subtle);
+  border-radius: 16px;
+  color: var(--color-ice-highlight);
   font-family: var(--font-untitled-sans);
   z-index: 4;
 }
@@ -52,11 +51,9 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 6px 10px;
-  background: var(--glass-bg);
-  border-bottom: 1px solid var(--glass-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  box-shadow: var(--glass-highlight);
+  padding: 8px 11px;
+  background: transparent;
+  border-bottom: 1px solid var(--md-outline-subtle);
   position: relative;
   z-index: 50;
 }
@@ -78,15 +75,7 @@
   gap: 4px;
 }
 
-.insp-ping-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: var(--radius-pill);
-  background: var(--stat-tier-2);
-  box-shadow: 0 0 5px var(--stat-tier-2);
-  display: inline-block;
-  animation: inspPing 1.8s infinite ease-in-out;
-}
+.insp-ping-dot { width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--stat-tier-2); display: inline-block; animation: inspPing 2s infinite ease-in-out; }
 
 @keyframes inspPing {
   0%, 100% { opacity: 0.4; transform: scale(0.85); }
@@ -157,24 +146,24 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: auto auto;
-  background: rgba(0, 0, 0, 0.55);
-  border-bottom: 1px solid var(--glass-border);
-  padding: 4px 6px;
-  gap: 3px;
+  background: transparent;
+  border-bottom: 1px solid var(--md-outline-subtle);
+  padding: 6px 8px;
+  gap: 5px;
   box-sizing: border-box;
 }
 
 .inspection-tabs button {
   width: 100%;
-  padding: 6px 3px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-btn);
+  padding: 6px 4px;
+  background: #141720;
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: var(--radius-pill);
   color: var(--color-moon-mist);
   font: 700 0.58rem var(--font-dotdigital);
   cursor: pointer;
   letter-spacing: 0.3px;
-  transition: all 0.12s ease;
+  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -182,18 +171,9 @@
   box-sizing: border-box;
 }
 
-.inspection-tabs button:hover {
-  background: var(--glass-bg-hover);
-  color: #ffffff;
-  border-color: var(--theme-accent);
-}
+.inspection-tabs button:hover { background: var(--md-surface-3); color: #ffffff; }
 
-.inspection-tabs button.active {
-  background: var(--jewel-cyan-bg);
-  color: #ffffff;
-  border-color: rgba(0, 229, 255, 0.58);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
+.inspection-tabs button.active { background: var(--md-primary); color: var(--md-on-primary); }
 
 .inspection-content {
   flex: 1 1 auto;
@@ -254,11 +234,7 @@
 }
 
 @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
-  .inspection-pane {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    background: #06080c !important;
-  }
+  .inspection-pane { background: var(--md-surface-1) !important; }
 }
 @media (max-width: 1024px) and (orientation: landscape), (max-height: 550px) {
   .inspection-layout .cockpit-workspace {

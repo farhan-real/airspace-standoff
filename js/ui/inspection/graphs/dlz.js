@@ -28,7 +28,7 @@ class DLZGraphRenderer {
     const padL = 36, padR = 14, padT = 16, padB = 22;
     const plotW = w - padL - padR, plotH = h - padT - padB;
 
-    ctx.fillStyle = '#01040a';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
     if (!weapon || !shooter) {

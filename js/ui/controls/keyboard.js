@@ -180,6 +180,12 @@ class KeyboardControlsHandler {
       if (key === binds.CAMERA_TRACK || key === 'KeyC') { e.preventDefault(); if (this.game.radar) this.game.radar.trackActiveCraft(); return; }
       if (key === binds.CAMERA_RESET || key === 'Digit0' || key === 'Backspace') { e.preventDefault(); if (this.game.radar) this.game.radar.resetCamera(); return; }
 
+      const fleetBind = binds.TOGGLE_FLEET_PANEL || 'KeyH';
+      if (key === fleetBind) {
+        e.preventDefault();
+        if (typeof this.sys.toggleFleetPanel === 'function') this.sys.toggleFleetPanel();
+        return;
+      }
       if (key === binds.OPEN_SETTINGS || key === 'KeyO') {
         e.preventDefault();
         const sm = document.getElementById('settings-modal');

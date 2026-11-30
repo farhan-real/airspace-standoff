@@ -102,11 +102,11 @@ class LoadoutMetrics {
     if (isLead && spec.category === 'STRIKE') effectiveWr = Math.max(0, effectiveWr - 0.40);
 
     const wrPercent = Math.round(effectiveWr * 100);
-    let weightCategory = 'NORMAL', weightColor = '#34d399', weightBg = 'rgba(52, 211, 153, 0.12)', weightBorder = '#10b981';
-    if (wrPercent <= 35) { weightCategory = 'LIGHT'; weightColor = '#38bdf8'; weightBg = 'rgba(56, 189, 248, 0.12)'; weightBorder = '#0284c7'; }
+    let weightCategory = 'NORMAL', weightColor = '#7cdca6', weightBg = 'rgba(52, 211, 153, 0.12)', weightBorder = '#10b981';
+    if (wrPercent <= 35) { weightCategory = 'LIGHT'; weightColor = '#a8c7fa'; weightBg = 'rgba(56, 189, 248, 0.12)'; weightBorder = '#0284c7'; }
     else if (wrPercent <= 60) { weightCategory = 'NORMAL'; }
-    else if (wrPercent <= 80) { weightCategory = 'HEAVY'; weightColor = '#fbbf24'; weightBg = 'rgba(251, 191, 36, 0.12)'; weightBorder = '#f59e0b'; }
-    else { weightCategory = 'OVERLOAD'; weightColor = '#f43f5e'; weightBg = 'rgba(244, 63, 94, 0.14)'; weightBorder = '#ef4444'; }
+    else if (wrPercent <= 80) { weightCategory = 'HEAVY'; weightColor = '#f3c874'; weightBg = 'rgba(251, 191, 36, 0.12)'; weightBorder = '#f59e0b'; }
+    else { weightCategory = 'OVERLOAD'; weightColor = '#f26d7d'; weightBg = 'rgba(244, 63, 94, 0.14)'; weightBorder = '#ef4444'; }
 
     const totalCost = spec.cost + weaponsCost + upgradesCost;
 

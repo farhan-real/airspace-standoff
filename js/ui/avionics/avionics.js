@@ -98,7 +98,7 @@ class AvionicsUI {
           const isReturning = this.game.activeUnit.toggleRTB();
           if (this.game.radar) {
             const msg = isReturning ? 'RETURN TO BASE ORDERED' : 'ENGAGING TARGETS';
-            const col = isReturning ? '#00f5a0' : '#38bdf8';
+            const col = isReturning ? '#7cdca6' : '#a8c7fa';
             this.game.radar.spawnCombatText(this.game.activeUnit.x, this.game.activeUnit.y, msg, col);
           }
           if (typeof AudioSys !== 'undefined') AudioSys.playClick();
@@ -109,25 +109,25 @@ class AvionicsUI {
   }
 
   getSpeedColor(speed, sOpt, sMax) {
-    if (speed < 0.35) return '#ff3864';
-    if (speed >= sMax * 0.98) return '#00e5ff';
-    if (Math.abs(speed - sOpt) < 0.12) return '#00f5a0';
-    return speed < sOpt ? '#fb923c' : '#38bdf8';
+    if (speed < 0.35) return '#f26d7d';
+    if (speed >= sMax * 0.98) return '#a8c7fa';
+    if (Math.abs(speed - sOpt) < 0.12) return '#7cdca6';
+    return speed < sOpt ? '#f2a66e' : '#a8c7fa';
   }
 
   getAltColor(altFt) {
-    if (altFt >= 40000) return '#00e5ff';
-    if (altFt >= 20000) return '#00f5a0';
-    return altFt >= 10000 ? '#38bdf8' : '#ff3864';
+    if (altFt >= 40000) return '#a8c7fa';
+    if (altFt >= 20000) return '#7cdca6';
+    return altFt >= 10000 ? '#a8c7fa' : '#f26d7d';
   }
 
   getTurnColor(et, isCoffin = false) {
     if (isCoffin) return '#c7d2fe';
-    return et >= 0.88 ? '#00e5ff' : (et >= 0.75 ? '#00f5a0' : (et >= 0.60 ? '#38bdf8' : '#ff3864'));
+    return et >= 0.88 ? '#a8c7fa' : (et >= 0.75 ? '#7cdca6' : (et >= 0.60 ? '#a8c7fa' : '#f26d7d'));
   }
 
-  getLoadColor(wr) { return wr <= 0.35 ? '#00e5ff' : (wr <= 0.60 ? '#00f5a0' : (wr <= 0.80 ? '#fb923c' : '#ff3864')); }
-  getStressColor(s) { return s <= 0.30 ? '#00f5a0' : (s <= 0.65 ? '#fb923c' : '#ff3864'); }
+  getLoadColor(wr) { return wr <= 0.35 ? '#a8c7fa' : (wr <= 0.60 ? '#7cdca6' : (wr <= 0.80 ? '#f2a66e' : '#f26d7d')); }
+  getStressColor(s) { return s <= 0.30 ? '#7cdca6' : (s <= 0.65 ? '#f2a66e' : '#f26d7d'); }
 
   updateActiveUnitMFD() {
     const u = this.game.activeUnit;
@@ -142,12 +142,12 @@ class AvionicsUI {
     if (!u || u.hp <= 0.05) {
       this.setFastText(nameEl, 'name', 'NO CRAFT SELECTED');
       this.setFastText(callsignValEl, 'cs', '--');
-      if (callsignValEl) callsignValEl.style.color = '#8494ab';
+      if (callsignValEl) callsignValEl.style.color = '#9aa0ad';
       if (coffinTag) coffinTag.classList.add('hidden');
       if (leadTag) leadTag.classList.add('hidden');
       if (aceTag) aceTag.classList.add('hidden');
       this.setFastText(stressValEl, 'stress', '0.00');
-      if (stressValEl) stressValEl.style.color = '#8494ab';
+      if (stressValEl) stressValEl.style.color = '#9aa0ad';
       if (stressFillEl) stressFillEl.style.width = '0%';
       if (glocEl) glocEl.classList.add('hidden');
       if (stressWarnEl) stressWarnEl.classList.add('hidden');
@@ -166,7 +166,7 @@ class AvionicsUI {
 
     this.setFastText(nameEl, 'name', modelName);
     this.setFastText(callsignValEl, 'cs', displayName);
-    if (callsignValEl) callsignValEl.style.color = isFriendly ? '#00e5ff' : '#ff3864';
+    if (callsignValEl) callsignValEl.style.color = isFriendly ? '#a8c7fa' : '#f26d7d';
 
     if (coffinTag) coffinTag.classList.toggle('hidden', !u.isCoffin);
     if (leadTag) leadTag.classList.toggle('hidden', !(u.isFlightLead && !u.isAce));
@@ -199,10 +199,10 @@ class AvionicsUI {
     this.setFastText(hudAltArrow, 'altA', u.altTrend || '--');
     const vsiStr = (fpm > 0 ? '+' : '') + fpm + ' fpm ' + (fpm > 300 ? 'CLIMB' : (fpm < -300 ? 'DIVE' : 'LVL'));
     this.setFastText(hudVsi, 'vsi', vsiStr);
-    if (hudVsi) hudVsi.style.color = fpm > 300 ? '#00f5a0' : (fpm < -300 ? '#ff3864' : '#8494ab');
+    if (hudVsi) hudVsi.style.color = fpm > 300 ? '#7cdca6' : (fpm < -300 ? '#f26d7d' : '#9aa0ad');
 
     this.setFastText(hudCallsign, 'hCs', `${callsignText.toUpperCase()}${u.isAce ? ' [ACE]' : (u.isFlightLead ? ' [LEAD]' : '')}`);
-    if (hudCallsign) hudCallsign.style.color = u.isAce ? '#ffd700' : (u.isFlightLead ? '#38bdf8' : (isFriendly ? '#00e5ff' : '#ff3864'));
+    if (hudCallsign) hudCallsign.style.color = u.isAce ? '#f5d376' : (u.isFlightLead ? '#a8c7fa' : (isFriendly ? '#a8c7fa' : '#f26d7d'));
     this.setFastText(hudModel, 'hMod', `${modelName.toUpperCase()} - ${u.spec ? u.spec.role.toUpperCase() : 'AIRCRAFT'}`);
     this.setFastText(hudCardinal, 'hCard', cardStr);
     this.setFastText(hudDeg, 'hDeg', String(deg).padStart(3, '0') + '\u00B0');
@@ -233,7 +233,7 @@ class AvionicsUI {
     if (alphaLabel) {
       const modeText = pct > 85 ? 'AFTERBURNER' : (pct > 75 ? 'MIL POWER' : (pct > 35 ? 'CRUISE' : 'IDLE'));
       this.setFastText(alphaLabel, 'alphaLbl', `${pct}% ${modeText} [M ${targetMach.toFixed(2)}]`);
-      alphaLabel.style.color = pct > 85 ? '#fb923c' : '#38bdf8';
+      alphaLabel.style.color = pct > 85 ? '#f2a66e' : '#a8c7fa';
       alphaLabel.classList.toggle('burner', pct > 85);
     }
 

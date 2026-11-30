@@ -102,8 +102,8 @@ class ShelfAirframesRenderer {
         <div class="adc-badges-row">
           <span class="adc-badge badge-cat-${category.toLowerCase()}" data-tag-title="${category} DOCTRINE" data-tag-tooltip="${catDescriptions[category]}">${category}</span>
           <span class="adc-badge adc-feat" data-tag-title="AIRFRAME TRAIT" data-tag-tooltip="${spec.desc}">${spec.badge}</span>
-          <span class="adc-badge" style="background:#091e36;border:1px solid #0284c7;color:#7dd3fc;" data-tag-title="FLIGHT DYNAMICS" data-tag-tooltip="${tvcDesc}">${tvcLabel}</span>
-          <span class="adc-badge" style="background:#051424;border:1px solid #162a42;color:#94a3b8;" data-tag-title="CLUTTER SUPPRESSION" data-tag-tooltip="Look-down clutter filter (+${Math.round(spec.lookDownBonus * 100)}%) allows radar tracking of deck-skimming targets.">CLUTTER: +${Math.round(spec.lookDownBonus * 100)}%</span>
+          <span class="adc-badge" style="background:rgba(168,199,250,0.12);border:1px solid rgba(168,199,250,0.28);color:var(--color-cyan);" data-tag-title="FLIGHT DYNAMICS" data-tag-tooltip="${tvcDesc}">${tvcLabel}</span>
+          <span class="adc-badge" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);color:var(--color-moon-mist);" data-tag-title="CLUTTER SUPPRESSION" data-tag-tooltip="Look-down clutter filter (+${Math.round(spec.lookDownBonus * 100)}%) allows radar tracking of deck-skimming targets.">CLUTTER: +${Math.round(spec.lookDownBonus * 100)}%</span>
         </div>
         <div class="adc-metrics-grid">
           <div class="adc-metric-cell" data-tag-title="SPRINT AIRSPEED" data-tag-tooltip="Maximum clean sprint speed: Mach ${spec.S_0.toFixed(2)} (~${Math.round(spec.S_0 * 1225)} km/h)."><span>SPEED:</span><b class="${rSpeed.colorClass}">M ${spec.S_0.toFixed(2)}</b></div>

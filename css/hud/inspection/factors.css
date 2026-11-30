@@ -1,15 +1,6 @@
 /* AIRSPACE STANDOFF: Inspection Accordions, Factor Breakdowns & Reason Callouts */
 
-.inspection-accordion {
-  display: block;
-  background: var(--liquid-glass-bg);
-  border: 1px solid var(--glass-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: var(--radius-card);
-  box-shadow: var(--glass-shadow);
-  margin-top: 4px;
-  overflow: hidden;
-}
+.inspection-accordion { display: block; background: var(--md-surface-2); border: 1px solid var(--md-card-border); border-radius: 16px; margin-top: 4px; overflow: hidden; }
 
 .inspection-accordion:hover {
   border-color: var(--glass-border-hover);
@@ -19,18 +10,7 @@
   border-color: var(--theme-accent);
 }
 
-.inspection-accordion-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 6px 9px;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  background: var(--glass-bg);
-  list-style: none;
-}
+.inspection-accordion-summary { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 11px; cursor: pointer; user-select: none; -webkit-user-select: none; background: transparent; list-style: none; }
 
 .inspection-accordion-summary::-webkit-details-marker {
   display: none;
@@ -77,14 +57,7 @@
   transform: rotate(180deg);
 }
 
-.inspection-accordion-body {
-  padding: 8px 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  background: rgba(0, 0, 0, 0.45);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
+.inspection-accordion-body { padding: 8px 10px; border-top: 1px solid var(--md-outline-subtle); background: var(--md-well); display: flex; flex-direction: column; gap: 5px; }
 
 .inspection-factors-table {
   display: flex;
@@ -222,15 +195,7 @@
   border: 1px solid var(--glass-border);
 }
 
-.inspection-reason-box {
-  padding: 6px 8px;
-  border-radius: var(--radius-badge);
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  color: var(--color-ice-highlight);
-  font-size: 0.62rem;
-  line-height: 1.35;
-}
+.inspection-reason-box { padding: 7px 10px; border-radius: 12px; background: var(--md-primary-container); border: none; color: var(--md-on-primary-container); font-size: 0.62rem; line-height: 1.35; }
 
 .inspection-reason-box.warning {
   background: rgba(244, 63, 94, 0.10);

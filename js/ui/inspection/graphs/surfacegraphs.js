@@ -16,7 +16,7 @@ class InspectionSurfaceGraphs {
       canvas.height = Math.round(h * dpr);
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#01040a';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
     const cx = w / 2;
@@ -111,7 +111,7 @@ class InspectionSurfaceGraphs {
       canvas.height = Math.round(h * dpr);
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#01040a';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
     const cx = w / 2, cy = h * 0.54;
@@ -177,7 +177,7 @@ class InspectionSurfaceGraphs {
       canvas.height = Math.round(h * dpr);
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#01040a';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
     const mods = (typeof SurfaceCombatSystem !== 'undefined') ? SurfaceCombatSystem.getAttackModifiers(s) : null;

@@ -22,19 +22,16 @@ body.safe-zone-on .radar-flight-hud {
 }
 
 .rfh-panel {
-  background: var(--glass-bg-modal);
-  -webkit-backdrop-filter: var(--glass-filter);
-  backdrop-filter: var(--glass-filter);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: var(--radius-card);
-  padding: 5px 11px;
+  background: rgba(14, 16, 22, 0.94);
+  border: 1px solid var(--md-card-border);
+  border-radius: 16px;
+  padding: 5px 12px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  box-shadow: var(--glass-shadow);
+  box-shadow: var(--md-card-shadow);
   white-space: nowrap;
   overflow: hidden;
 }
@@ -69,8 +66,7 @@ body.safe-zone-on .radar-flight-hud {
   min-width: 215px;
   max-width: 265px;
   padding: 5px 12px;
-  border-color: rgba(0, 229, 255, 0.36);
-  border-top-color: rgba(205, 248, 255, 0.45);
+  border-color: rgba(168, 199, 250, 0.36);
 }
 
 .rfh-center-top {
@@ -118,15 +114,7 @@ body.safe-zone-on .radar-flight-hud {
   margin-left: 2px;
 }
 
-.rfh-pill {
-  font-size: 0.52rem;
-  padding: 1px 6px;
-  border-radius: var(--radius-badge);
-  background: rgba(0, 0, 0, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--color-cyan);
-  font-weight: 700;
-}
+.rfh-pill { font-size: 0.52rem; padding: 2px 7px; border-radius: var(--radius-pill); background: var(--md-surface-3); border: none; color: var(--color-cyan); font-weight: 700; }
 
 .rfh-pill.coffin-turn {
   background: var(--jewel-cyan-bg) !important;

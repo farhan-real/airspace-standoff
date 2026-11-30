@@ -103,9 +103,9 @@ class ShelfCardBuilders {
 
     let typeBadge = '';
     if (wpn.grantsESM) typeBadge = '<span class="badge-category" style="color:#fbbf24;border-color:#d97706;">ELINT / ESM</span>';
-    else if (wpn.podGroup === 'AIR_COMBAT' || (wpn.grantsIRST && wpn.a2aPkBonus > 0)) typeBadge = '<span class="badge-category" style="color:#00f0ff;border-color:#0284c7;">A2A SENSOR POD</span>';
-    else if (wpn.grantsIRST && wpn.a2gPkBonus <= 0) typeBadge = '<span class="badge-category" style="color:#00f0ff;border-color:#0284c7;">PASSIVE IRST</span>';
-    else if (wpn.isTargetingPod) typeBadge = '<span class="badge-category" style="color:#00f5a0;border-color:#10b981;">TARGETING POD</span>';
+    else if (wpn.podGroup === 'AIR_COMBAT' || (wpn.grantsIRST && wpn.a2aPkBonus > 0)) typeBadge = '<span class="badge-category" style="color:var(--color-cyan);border-color:#0284c7;">A2A SENSOR POD</span>';
+    else if (wpn.grantsIRST && wpn.a2gPkBonus <= 0) typeBadge = '<span class="badge-category" style="color:var(--color-cyan);border-color:#0284c7;">PASSIVE IRST</span>';
+    else if (wpn.isTargetingPod) typeBadge = '<span class="badge-category" style="color:var(--color-green);border-color:#10b981;">TARGETING POD</span>';
     else if (wpn.isJammerPod) typeBadge = '<span class="badge-category" style="color:#38bdf8;border-color:#0284c7;">ECM JAMMER</span>';
     else if (wpn.isDecoy || wpn.isDecoyDrone) typeBadge = '<span class="badge-category" style="color:#c084fc;border-color:#9333ea;">DECOY</span>';
     else if (wpn.isGunpod) typeBadge = '<span class="badge-category" style="color:#fde047;border-color:#ca8a04;">GUN POD</span>';
@@ -115,9 +115,9 @@ class ShelfCardBuilders {
     else if (wpn.isRocketPod) typeBadge = '<span class="badge-category" style="color:#f97316;">ROCKET POD</span>';
 
     const slotType = wpn.slotType;
-    let stationBadge = '<span class="badge-slots" style="background:#082f49;border-color:#0284c7;color:#38bdf8;">EXT ONLY</span>';
-    if (slotType === 'INTERNAL') stationBadge = '<span class="badge-slots" style="background:#042f2e;border-color:#0d9488;color:#2dd4bf;">INT / EXT</span>';
-    else if (slotType === 'CENTERLINE') stationBadge = '<span class="badge-slots" style="background:#451a03;border-color:#d97706;color:#fbbf24;">CENTERLINE</span>';
+    let stationBadge = '<span class="badge-slots" style="background:rgba(168,199,250,0.12);border-color:rgba(168,199,250,0.28);color:var(--color-cyan);">EXT ONLY</span>';
+    if (slotType === 'INTERNAL') stationBadge = '<span class="badge-slots" style="background:rgba(124,220,166,0.13);border-color:rgba(124,220,166,0.32);color:#2dd4bf;">INT / EXT</span>';
+    else if (slotType === 'CENTERLINE') stationBadge = '<span class="badge-slots" style="background:rgba(243,200,116,0.13);border-color:rgba(243,200,116,0.32);color:#fbbf24;">CENTERLINE</span>';
 
     card.setAttribute('draggable', isRestricted ? 'false' : 'true');
     card.dataset.dragType = 'weapon'; card.dataset.dragId = wpn.id; card.dataset.dragName = wpn.name;
@@ -175,7 +175,7 @@ class ShelfCardBuilders {
         ${stationBadge}
         <span class="badge-mass ${rMass.colorClass}">+${wpn.mass} kg</span>
         ${typeBadge}
-        <span class="badge-category" style="color:#00f0ff;">${seekerLabel}</span>
+        <span class="badge-category" style="color:var(--color-cyan);">${seekerLabel}</span>
       </div>
       <div class="cic-specs">${specsRow}</div>
       ${specialLineHtml}

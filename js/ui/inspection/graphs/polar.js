@@ -86,7 +86,7 @@ class PolarRCSRenderer {
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    ctx.fillStyle = '#01040a';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
     const cx = w / 2, cy = h / 2 + 6;

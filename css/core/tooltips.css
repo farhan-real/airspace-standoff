@@ -3,17 +3,14 @@
 .hud-tooltip-box {
   position: fixed;
   pointer-events: none;
-  background: var(--glass-bg-modal);
-  -webkit-backdrop-filter: var(--glass-filter);
-  backdrop-filter: var(--glass-filter);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-top: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: var(--radius-card);
-  padding: 10px 12px;
-  color: var(--color-pure-white);
+  background: #0e1016;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 18px;
+  padding: 12px 14px;
+  color: var(--color-ice-highlight);
   font-family: var(--font-untitled-sans);
   font-size: 0.66rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 18px 44px rgba(0, 0, 0, 0.96);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.90);
   width: 280px;
   min-width: 240px;
   max-width: min(310px, 90vw);
@@ -48,13 +45,13 @@ body.has-touch .tt-touch-close-bar { display: flex; }
 
 .tt-touch-close-btn {
   background: var(--jewel-red-bg);
-  border: 1px solid rgba(255, 56, 100, 0.50);
-  color: #ffe4ec;
+  border: none;
+  color: #ffd8de;
   font-family: var(--font-untitled-sans);
   font-size: 0.58rem;
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: var(--radius-btn);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -81,9 +78,9 @@ body.has-touch .tt-touch-close-bar { display: flex; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  padding-bottom: 5px;
-  margin-bottom: 7px;
+  border-bottom: 1px solid var(--md-outline-subtle);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
   font-size: 0.60rem;
 }
 
@@ -115,10 +112,10 @@ body.has-touch .tt-touch-close-bar { display: flex; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px 8px;
-  background: rgba(0, 0, 0, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-input);
-  padding: 7px 9px;
+  background: var(--md-well);
+  border: none;
+  border-radius: 12px;
+  padding: 8px 10px;
   margin-bottom: 6px;
 }
 
@@ -126,24 +123,23 @@ body.has-touch .tt-touch-close-bar { display: flex; }
 .tt-cell b { font-family: var(--font-dotdigital); font-weight: 700; color: #ffffff; }
 
 .tt-trait-pill {
-  background: rgba(0, 229, 255, 0.09);
-  border: 1px solid rgba(0, 229, 255, 0.28);
-  border-left: 2px solid var(--color-cyan);
-  border-radius: var(--radius-badge);
-  padding: 5px 8px;
+  background: var(--md-primary-container);
+  border: none;
+  border-radius: 10px;
+  padding: 6px 9px;
   font-size: 0.62rem;
+  color: var(--md-on-primary-container);
   margin-bottom: 4px;
   line-height: 1.4;
 }
 
 .tt-counter-pill {
-  background: rgba(255, 56, 100, 0.12);
-  border: 1px solid rgba(255, 56, 100, 0.34);
-  border-left: 2px solid var(--color-red);
-  border-radius: var(--radius-badge);
-  padding: 5px 8px;
+  background: var(--jewel-red-bg);
+  border: none;
+  border-radius: 10px;
+  padding: 6px 9px;
   font-size: 0.62rem;
-  color: #ffe4ec;
+  color: #ffd8de;
   margin-bottom: 4px;
   line-height: 1.4;
 }

@@ -6,17 +6,17 @@
   min-width: 0;
   max-width: 100%;
   gap: 5px;
-  background: rgba(0, 0, 0, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-btn);
-  padding: 7px 9px;
+  background: var(--md-well);
+  border: none;
+  border-radius: 12px;
+  padding: 8px 10px;
   box-sizing: border-box;
 }
 
-.stats-section-box { border-left: 2px solid var(--color-cyan); }
-.gun-section-box { border-left: 2px solid var(--color-amber); position: relative; z-index: 20; }
+.stats-section-box { border-left: none; }
+.gun-section-box { border-left: none; position: relative; z-index: 20; }
 .gun-section-box:has(.custom-dropdown.open) { z-index: 5500; }
-.systems-section-box { border-left: 2px solid var(--color-purple); }
+.systems-section-box { border-left: none; }
 
 .su-gun-selector-row {
   display: flex;
@@ -174,17 +174,16 @@
 }
 
 .upgrade-socket {
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-border);
-  padding: 4px 8px;
-  border-radius: var(--radius-badge);
+  background: var(--md-surface-3);
+  border: none;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 0.62rem;
   font-family: var(--font-dotdigital);
   color: #ffffff;
-  box-shadow: var(--glass-3d-btn-shadow);
 }
 
 .upgrade-socket span {
@@ -195,12 +194,7 @@
   white-space: nowrap;
 }
 
-.upgrade-socket.filled {
-  background: var(--jewel-purple-bg);
-  border-color: rgba(167, 139, 250, 0.48);
-  border-top: 1px solid rgba(230, 220, 255, 0.40);
-  color: #ffffff;
-}
+.upgrade-socket.filled { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
 
 .upgrade-socket.empty {
   cursor: pointer;
@@ -217,23 +211,22 @@
 }
 
 .btn-socket-dismount {
-  background: var(--jewel-red-bg);
-  border: 1px solid rgba(255, 56, 100, 0.45);
-  color: #ffe4ec;
+  background: rgba(242, 109, 125, 0.16);
+  border: none;
+  color: #ffd8de;
   cursor: pointer;
-  padding: 2px 5px;
-  border-radius: var(--radius-badge);
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  flex-shrink: 0;
+  transition: background 0.14s var(--ease-m3);
 }
 
-.btn-socket-dismount:hover {
-  background: var(--jewel-red-hover);
-  border-color: var(--color-red);
-  color: #ffffff;
-}
+.btn-socket-dismount:hover { background: rgba(242, 109, 125, 0.34); color: #ffffff; }
 
 @media (max-width: 1024px), (max-height: 550px) {
   .roster-section-box { padding: 6px 7px; }

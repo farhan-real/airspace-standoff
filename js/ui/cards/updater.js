@@ -32,24 +32,24 @@ class PylonCardUpdater {
 
       if (pkTag) {
         let expectedTag = '';
-        let expectedColor = '#7dd3fc';
+        let expectedColor = '#c2d9fc';
 
         if (w.isJammerPod) {
           expectedTag = isMobile ? '[ECM]' : 'ACTIVE: [ECM]';
-          expectedColor = '#00f0ff';
+          expectedColor = '#a8c7fa';
         } else if (w.isTargetingPod) {
           if (w.grantsESM) {
             expectedTag = isMobile ? '[ESM]' : 'ACTIVE: [ESM / ELINT]';
-            expectedColor = '#fbbf24';
+            expectedColor = '#f3c874';
           } else if (w.grantsIRST && w.a2aPkBonus > 0) {
             expectedTag = isMobile ? '[A2A IRST]' : `ACTIVE: [IRST +${Math.round(w.a2aPkBonus * 100)}% A2A]`;
-            expectedColor = '#00f0ff';
+            expectedColor = '#a8c7fa';
           } else if (w.grantsIRST && w.a2gPkBonus <= 0) {
             expectedTag = isMobile ? '[IRST]' : 'ACTIVE: [PASSIVE IRST]';
-            expectedColor = '#00f0ff';
+            expectedColor = '#a8c7fa';
           } else {
             expectedTag = isMobile ? '[TGP]' : `ACTIVE: [TGP +${Math.round((w.a2gPkBonus || 0) * 100)}%]`;
-            expectedColor = '#00f5a0';
+            expectedColor = '#7cdca6';
           }
         } else if (w.isDecoy || w.isDecoyDrone) {
           expectedTag = isMobile ? '[DECOY]' : 'DEFENSE: [DECOY]';
@@ -59,17 +59,17 @@ class PylonCardUpdater {
           expectedColor = '#fde047';
         } else if (w.isLaser) {
           expectedTag = isMobile ? '[DEW]' : 'DIRECT: [DEW]';
-          expectedColor = '#00f0ff';
+          expectedColor = '#a8c7fa';
         } else {
           const seeker = w.seeker;
           const mixedTag = pkResult.hasMixedSeekers ? ' [MIXED +25%]' : '';
           expectedTag = isMobile ? `[${seeker}]${mixedTag}` : `HOMING: [${seeker}]${mixedTag}`;
           const seekerColors = {
-            'ARH': '#00f0ff', 'IIR': '#00f5a0', 'EO': '#38bdf8', 'OPT': '#38bdf8',
-            'PASSIVE_RADAR': '#ffb830', 'GPS_INS': '#94a3b8', 'INS': '#ffd700', 'LASER': '#00f5a0',
-            'MMW': '#c084fc', 'MMW_IIR': '#c084fc', 'UNGUIDED': '#f97316', 'DIRECT_FIRE': '#fbbf24'
+            'ARH': '#a8c7fa', 'IIR': '#7cdca6', 'EO': '#a8c7fa', 'OPT': '#a8c7fa',
+            'PASSIVE_RADAR': '#ffb830', 'GPS_INS': '#94a3b8', 'INS': '#f5d376', 'LASER': '#7cdca6',
+            'MMW': '#c084fc', 'MMW_IIR': '#c084fc', 'UNGUIDED': '#f2a66e', 'DIRECT_FIRE': '#f3c874'
           };
-          expectedColor = pkResult.hasMixedSeekers ? '#00f5a0' : (seekerColors[seeker] || '#7dd3fc');
+          expectedColor = pkResult.hasMixedSeekers ? '#7cdca6' : (seekerColors[seeker] || '#c2d9fc');
         }
 
         if (pkTag.textContent !== expectedTag) pkTag.textContent = expectedTag;
@@ -83,7 +83,7 @@ class PylonCardUpdater {
       }
 
       if (w.isTargetingPod) {
-        if (pkFill) { pkFill.style.width = '100%'; pkFill.style.background = w.grantsESM ? '#fbbf24' : (w.grantsIRST && w.a2aPkBonus > 0 ? '#00f0ff' : '#00f5a0'); }
+        if (pkFill) { pkFill.style.width = '100%'; pkFill.style.background = w.grantsESM ? '#f3c874' : (w.grantsIRST && w.a2aPkBonus > 0 ? '#a8c7fa' : '#7cdca6'); }
         if (fireBtn && !fireBtn.disabled) {
           fireBtn.disabled = true;
           fireBtn.textContent = w.grantsESM
@@ -159,7 +159,7 @@ class PylonCardUpdater {
 
       if (pkFill) {
         const nextW = `${currentPk}%`;
-        const nextBg = pkResult.color || '#00f0ff';
+        const nextBg = pkResult.color || '#a8c7fa';
         if (pkFill._lastW !== nextW) { pkFill._lastW = nextW; pkFill.style.width = nextW; }
         if (pkFill._lastBg !== nextBg) { pkFill._lastBg = nextBg; pkFill.style.background = nextBg; }
       }
@@ -195,15 +195,15 @@ class PylonCardUpdater {
           }
         } else if (curTokens < tokenCost) {
           expectedBtnText = 'NEED TOK';
-          expectedBtnColor = '#fbbf24';
+          expectedBtnColor = '#f3c874';
           expectedBtnBorder = 'rgba(251, 191, 36, 0.35)';
         } else if (validTarget.isCivilian) {
           expectedBtnText = 'CIVILIAN ROE (-2000 VP)';
-          expectedBtnColor = '#f43f5e';
+          expectedBtnColor = '#f26d7d';
           expectedBtnBorder = 'rgba(244, 63, 94, 0.5)';
         } else if (!isKnown) {
           expectedBtnText = `ENGAGE BOGEY [? (${currentPk}%)]`;
-          expectedBtnColor = '#f97316';
+          expectedBtnColor = '#f2a66e';
           expectedBtnBorder = 'rgba(249, 115, 22, 0.5)';
         } else if (pkResult.hasMixedSeekers) {
           expectedBtnText = `ENGAGE (EST. ${currentPk}% MIXED +25%)`;

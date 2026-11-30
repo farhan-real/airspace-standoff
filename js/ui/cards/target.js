@@ -87,18 +87,18 @@ class PylonTargetSolution {
       targetBox.className = 'target-solution-box active-target';
       if (nameSpan) {
         nameSpan.textContent = `TARGET: ${tgtName}`;
-        nameSpan.style.color = isStale ? '#fb7185' : (!isKnown ? '#f97316' : (validTarget.isPrimaryObjective ? '#ffd700' : (showAceColor ? '#ffd700' : (validTarget.isGhost ? '#94a3b8' : (isHostile ? '#ff3366' : (isCiv ? '#7dd3fc' : '#00f0ff'))))));
+        nameSpan.style.color = isStale ? '#fb7185' : (!isKnown ? '#f2a66e' : (validTarget.isPrimaryObjective ? '#f5d376' : (showAceColor ? '#f5d376' : (validTarget.isGhost ? '#94a3b8' : (isHostile ? '#f26d7d' : (isCiv ? '#c2d9fc' : '#a8c7fa'))))));
       }
       if (distSpan) {
         if (inGunRange && inBoresight) {
           distSpan.textContent = `${dist.toFixed(1)} km [IN BORESIGHT]`;
-          distSpan.style.color = '#00f5a0';
+          distSpan.style.color = '#7cdca6';
         } else if (inGunRange) {
           distSpan.textContent = `${dist.toFixed(1)} km [OFF BORESIGHT]`;
-          distSpan.style.color = '#f97316';
+          distSpan.style.color = '#f2a66e';
         } else {
           distSpan.textContent = `${dist.toFixed(1)} km`;
-          distSpan.style.color = '#38bdf8';
+          distSpan.style.color = '#a8c7fa';
         }
       }
       if (altB) altB.textContent = tgtAlt;
@@ -107,7 +107,7 @@ class PylonTargetSolution {
 
       if (typeB) {
         typeB.textContent = classification;
-        typeB.style.color = isStale ? '#fb7185' : (isKnown ? (isHostile ? '#ff3366' : (isCiv ? '#7dd3fc' : '#f8fafc')) : '#f97316');
+        typeB.style.color = isStale ? '#fb7185' : (isKnown ? (isHostile ? '#f26d7d' : (isCiv ? '#c2d9fc' : '#f8fafc')) : '#f2a66e');
       }
 
       if (specsBtn) {
@@ -132,8 +132,8 @@ class PylonTargetSolution {
       if (emptyPrompt) emptyPrompt.classList.add('hidden');
     } else {
       targetBox.className = 'target-solution-box no-target';
-      if (nameSpan) { nameSpan.textContent = 'TARGET: NONE'; nameSpan.style.color = '#8494ab'; }
-      if (distSpan) { distSpan.textContent = '-- km'; distSpan.style.color = '#38bdf8'; }
+      if (nameSpan) { nameSpan.textContent = 'TARGET: NONE'; nameSpan.style.color = '#9aa0ad'; }
+      if (distSpan) { distSpan.textContent = '-- km'; distSpan.style.color = '#a8c7fa'; }
       if (specsBtn) specsBtn.classList.add('hidden');
       if (gridDiv) gridDiv.classList.add('hidden');
       if (emptyPrompt) emptyPrompt.classList.remove('hidden');

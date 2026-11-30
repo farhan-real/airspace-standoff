@@ -34,7 +34,7 @@ class FleetPowerRenderer {
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    ctx.fillStyle = '#01040a';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
     if (!history || history.length < 2) {

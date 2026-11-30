@@ -9,29 +9,21 @@
 }
 
 .cat-pill-btn {
-  background: var(--glass-3d-btn-bg);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-top: 1px solid var(--liquid-glass-border-top);
+  background: #141720;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   color: var(--color-moon-mist);
   font-family: var(--font-untitled-sans);
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: var(--radius-btn);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
-  box-shadow: var(--glass-3d-btn-shadow);
+  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
 }
 
 .cat-pill-btn:hover { border-color: rgba(0, 229, 255, 0.48); color: #ffffff; }
 
-.cat-pill-btn.active {
-  background: var(--jewel-cyan-bg);
-  color: #ffffff;
-  border-color: rgba(0, 229, 255, 0.62);
-  border-top-color: rgba(205, 248, 255, 0.56);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
+.cat-pill-btn.active { background: var(--md-primary-container); color: var(--md-on-primary-container); font-weight: 700; }
 
 .airframes-dense-grid {
   display: grid;
@@ -41,16 +33,15 @@
 
 .airframe-dense-card {
   min-width: 0;
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-card);
-  padding: 10px 11px;
+  background: var(--md-surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 11px 13px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-  box-shadow: var(--glass-3d-card-shadow);
+  box-shadow: var(--md-card-shadow);
+  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
   contain: layout style;
   content-visibility: auto;
   contain-intrinsic-size: auto 158px;
@@ -87,10 +78,10 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 3px 8px;
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-badge);
-  padding: 6px 8px;
+  background: var(--md-well);
+  border: none;
+  border-radius: 12px;
+  padding: 7px 9px;
   font-size: 0.61rem;
   font-family: var(--font-dotdigital);
 }
@@ -110,8 +101,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 7px;
+  border-top: none;
+  padding-top: 2px;
   margin-top: 0;
   flex-shrink: 0;
 }
@@ -128,36 +119,27 @@
 
 .adc-btn-add {
   flex: 1 1 auto;
-  height: 26px;
-  background: linear-gradient(175deg, rgba(14, 165, 233, 0.86) 0%, rgba(2, 132, 199, 0.80) 56%, rgba(3, 105, 161, 0.88) 100%), #06283d;
-  border: 1px solid rgba(56, 220, 255, 0.82);
-  border-top: 1px solid rgba(224, 249, 255, 0.85);
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 12, 24, 0.72);
+  height: 29px;
+  background: var(--md-primary-container);
+  border: none;
+  color: var(--md-on-primary-container);
   font-family: var(--font-untitled-sans);
   font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.4px;
-  padding: 0 12px;
-  border-radius: var(--radius-btn);
+  letter-spacing: 0.2px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   touch-action: manipulation;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 3px 12px rgba(0, 229, 255, 0.24);
-  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3);
   white-space: nowrap;
 }
 
-.adc-btn-add:hover:not(:disabled) {
-  background: linear-gradient(175deg, rgba(56, 189, 248, 0.94) 0%, rgba(14, 165, 233, 0.88) 56%, rgba(2, 132, 199, 0.94) 100%), #08344f;
-  border-color: #67e8f9;
-  border-top-color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.60), 0 5px 18px rgba(0, 229, 255, 0.36);
-}
+.adc-btn-add:hover:not(:disabled) { background: var(--md-primary); color: var(--md-on-primary); }
 
 .adc-btn-add:active:not(:disabled) { transform: translateY(1px); box-shadow: var(--glass-3d-btn-active-shadow); }
 

@@ -40,7 +40,7 @@ class ControlsSystem {
       } catch (e) {}
       try { window.close(); } catch (e) {}
       document.body.innerHTML = `
-        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;background:#03070d;color:#00f0ff;font-family:ui-monospace,monospace;text-align:center;padding:20px;">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;background:#000000;color:#00f0ff;font-family:ui-monospace,monospace;text-align:center;padding:20px;">
           <h1 style="letter-spacing:1px;margin-bottom:12px;">SIMULATION ENDED</h1>
           <p style="color:#8494ab;font-size:0.9rem;">You may now close this application window or browser tab.</p>
         </div>`;
@@ -149,6 +149,12 @@ class ControlsSystem {
   initHUDButtons() {
     const audioBtn = document.getElementById('btn-audio-toggle');
     if (audioBtn) audioBtn.onclick = () => { audioBtn.textContent = AudioSys.toggle() ? 'AUDIO: ON' : 'AUDIO: OFF'; };
+    const fleetToggleBtn = document.getElementById('btn-toggle-fleet-pane');
+    if (fleetToggleBtn) fleetToggleBtn.onclick = () => this.toggleFleetPanel();
+    const fleetCollapseBtn = document.getElementById('btn-collapse-fleet-desktop');
+    if (fleetCollapseBtn) fleetCollapseBtn.onclick = () => this.toggleFleetPanel();
+    const fleetExpandBtn = document.getElementById('btn-expand-fleet-desktop');
+    if (fleetExpandBtn) fleetExpandBtn.onclick = () => this.toggleFleetPanel();
 
     const inspectCraftBtn = document.getElementById('btn-inspect-active-unit');
     if (inspectCraftBtn) {
@@ -281,6 +287,30 @@ class ControlsSystem {
       }
     }
     this.game.firePylon(u, pIdx, this.game.selectedTarget);
+  }
+
+  toggleFleetPanel() {
+    const workspace = document.getElementById('cockpit-workspace');
+    const fleetPane = document.getElementById('pane-fleet');
+    const btn = document.getElementById('btn-toggle-fleet-pane');
+    if (window.innerWidth <= 1024 && fleetPane) {
+      const opening = !fleetPane.classList.contains('drawer-open');
+      fleetPane.classList.toggle('drawer-open', opening);
+      if (opening && this.game.avionics) this.game.avionics.renderFlightRoster();
+      if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      return;
+    }
+    if (!workspace) return;
+    const collapsed = workspace.classList.toggle('fleet-collapsed');
+    if (btn) {
+      btn.textContent = collapsed ? 'FLEET: OFF' : 'FLEET: ON';
+      btn.classList.toggle('highlight', !collapsed);
+    }
+    if (!collapsed && this.game.avionics) this.game.avionics.renderFlightRoster();
+    if (this.game.radar && typeof this.game.radar.resize === 'function') {
+      requestAnimationFrame(() => this.game.radar.resize());
+    }
+    if (typeof AudioSys !== 'undefined') AudioSys.playClick();
   }
 
   initModeSelectors() {

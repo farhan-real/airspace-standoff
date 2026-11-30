@@ -98,12 +98,12 @@ class LeaderboardUI {
 
     if (list.length === 0) {
       tableContainer.innerHTML = `
-        <div style="text-align:center;padding:40px 10px;color:#8494ab;font-size:0.72rem;">
-          <b style="color:#00f0ff;">NO ARCHIVED SORTIES LOGGED YET</b>
+        <div style="text-align:center;padding:40px 10px;color:#9aa0ad;font-size:0.72rem;">
+          <b style="color:#a8c7fa;">NO ARCHIVED SORTIES LOGGED YET</b>
           <p style="margin-top:6px;">Complete missions to set high scores on the leaderboard.</p>
         </div>`;
       detailContainer.innerHTML = `
-        <div style="text-align:center;padding:40px 10px;color:#8494ab;font-size:0.72rem;">
+        <div style="text-align:center;padding:40px 10px;color:#9aa0ad;font-size:0.72rem;">
           Select a recorded sortie from the left pane to view classified flight debrief details.
         </div>`;
       return;
@@ -116,10 +116,10 @@ class LeaderboardUI {
       return `
         <tr class="leaderboard-row ${idx === 0 ? 'selected' : ''}" data-idx="${idx}">
           <td><span class="leaderboard-rank-tag ${rankClass}">#${idx + 1}</span></td>
-          <td><b>${item.squadronName || 'Squadron'}</b><br><span style="color:#8494ab;font-size:0.56rem;">${item.date || ''}</span></td>
-          <td style="color:#7dd3fc;">${difficultyDisplay}</td>
-          <td style="color:#00f0ff;">${item.timeStr || '00:00'}</td>
-          <td style="text-align:right;"><b style="color:#00f5a0;font-size:0.74rem;">${(item.totalScore || 0).toLocaleString()}</b></td>
+          <td><b>${item.squadronName || 'Squadron'}</b><br><span style="color:#9aa0ad;font-size:0.56rem;">${item.date || ''}</span></td>
+          <td style="color:#c2d9fc;">${difficultyDisplay}</td>
+          <td style="color:#a8c7fa;">${item.timeStr || '00:00'}</td>
+          <td style="text-align:right;"><b style="color:#7cdca6;font-size:0.74rem;">${(item.totalScore || 0).toLocaleString()}</b></td>
         </tr>`;
     }).join('');
 

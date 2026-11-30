@@ -1,42 +1,23 @@
 /* css/procurement/catalog/armory.css - Armory Catalog Shelf & Crystal Cards */
 
-.shelf-tabs {
-  flex-shrink: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 6px;
-}
+.shelf-tabs { flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
 
 .shelf-tab-btn {
-  background: var(--glass-3d-btn-bg);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-top: 1px solid var(--liquid-glass-border-top);
+  background: #141720;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   color: var(--color-moon-mist);
   font-family: var(--font-untitled-sans);
   font-size: 0.66rem;
   font-weight: 600;
-  padding: 5px 11px;
-  border-radius: var(--radius-btn);
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
-  box-shadow: var(--glass-3d-btn-shadow);
+  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
 }
 
-.shelf-tab-btn:hover {
-  background: var(--glass-3d-btn-bg-hover);
-  color: #ffffff;
-  border-color: rgba(0, 229, 255, 0.50);
-  transform: translateY(-1px);
-}
+.shelf-tab-btn:hover { background: var(--md-surface-3); border-color: rgba(255, 255, 255, 0.12); color: #ffffff; }
 
-.shelf-tab-btn.active {
-  background: var(--jewel-cyan-bg);
-  color: #ffffff;
-  border-color: rgba(0, 229, 255, 0.64);
-  border-top-color: rgba(205, 248, 255, 0.58);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 3px 12px rgba(0, 229, 255, 0.16);
-}
+.shelf-tab-btn.active { background: var(--md-primary); color: var(--md-on-primary); font-weight: 700; }
 
 .catalog-search-row {
   display: flex;
@@ -50,25 +31,21 @@
   flex: 1 1 auto;
   min-width: 0;
   width: 100%;
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: var(--md-surface-2);
+  border: 1.5px solid transparent;
   color: #ffffff;
   font-family: var(--font-untitled-sans);
-  font-size: 0.70rem;
-  padding: 7px 11px;
-  border-radius: var(--radius-input);
+  font-size: 0.72rem;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
   outline: none;
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.95);
-  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  transition: border-color 0.14s var(--ease-m3), background 0.14s var(--ease-m3);
   user-select: text !important;
   -webkit-user-select: text !important;
   touch-action: auto !important;
 }
 
-.hud-search-input:focus {
-  border-color: rgba(0, 229, 255, 0.62);
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 0 2px rgba(0, 229, 255, 0.14);
-}
+.hud-search-input:focus { border-color: var(--md-primary); background: var(--md-surface-3); }
 
 .catalog-search-clear {
   background: var(--jewel-red-bg);
@@ -91,13 +68,13 @@
 
 .shelf-helper-bar {
   flex-shrink: 0;
-  background: rgba(0, 0, 0, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 5px 10px;
+  background: var(--md-well);
+  border: none;
+  padding: 6px 11px;
   font-size: 0.62rem;
   color: var(--color-moon-mist);
   margin-bottom: 6px;
-  border-radius: var(--radius-badge);
+  border-radius: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -145,16 +122,15 @@
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-card);
-  padding: 9px 11px;
+  background: var(--md-surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 11px 13px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-  box-shadow: var(--glass-3d-card-shadow);
+  gap: 6px;
+  box-shadow: var(--md-card-shadow);
+  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
   contain: layout style;
   content-visibility: auto;
   contain-intrinsic-size: auto 120px;
@@ -214,10 +190,10 @@
   font-size: 0.61rem;
   font-family: var(--font-dotdigital);
   color: var(--color-moon-mist);
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 6px 8px;
-  border-radius: var(--radius-badge);
+  background: var(--md-well);
+  border: none;
+  padding: 6px 9px;
+  border-radius: 12px;
 }
 
 .cic-specs > div {
@@ -262,23 +238,21 @@
 }
 
 .btn-quick-equip {
-  background: var(--jewel-cyan-bg);
-  border: 1px solid rgba(0, 229, 255, 0.44);
-  border-top: 1px solid rgba(205, 248, 255, 0.45);
-  color: #ffffff;
+  background: var(--md-primary-container);
+  border: none;
+  color: var(--md-on-primary-container);
   font-family: var(--font-untitled-sans);
-  font-size: 0.64rem;
-  font-weight: 600;
-  padding: 0 12px;
-  height: 26px;
-  border-radius: var(--radius-btn);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0 14px;
+  height: 29px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   touch-action: manipulation;
-  box-shadow: var(--glass-3d-btn-shadow);
-  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3);
   white-space: nowrap;
 }
 

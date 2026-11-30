@@ -5,15 +5,14 @@
   min-height: 120px;
   max-height: 120px;
   flex-shrink: 0;
-  background: rgba(6, 8, 12, 0.88);
-  -webkit-backdrop-filter: var(--glass-filter);
-  backdrop-filter: var(--glass-filter);
-  border-top: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 -6px 20px rgba(0, 0, 0, 0.90);
+  background: var(--md-surface-1);
+  border: 1px solid var(--md-outline-subtle);
+  border-radius: 16px;
+  margin: 0 8px 8px 8px;
   display: flex;
   flex-direction: column;
-  padding: 4px 10px 5px 10px;
-  gap: 3px;
+  padding: 6px 10px 6px 10px;
+  gap: 4px;
   box-sizing: border-box;
 }
 
@@ -51,38 +50,27 @@ body.safe-zone-on .maneuver-deck-bay {
   width: 205px;
   min-width: 205px;
   max-width: 205px;
-  height: 94px;
-  min-height: 94px;
-  max-height: 94px;
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: var(--radius-card);
+  height: 92px;
+  min-height: 92px;
+  max-height: 92px;
+  background: var(--md-surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 5px 8px;
+  padding: 6px 9px;
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.12s ease;
+  box-shadow: var(--md-card-shadow);
+  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
   box-sizing: border-box;
   flex-shrink: 0;
-  box-shadow: var(--glass-3d-card-shadow);
   overflow: hidden;
 }
 
-.maneuver-card:hover:not(.locked) {
-  border-color: rgba(0, 229, 255, 0.55);
-  background: var(--liquid-glass-bg-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--glass-3d-card-hover-shadow);
-}
+.maneuver-card:hover:not(.locked) { background: var(--md-surface-3); border-color: rgba(168, 199, 250, 0.34); }
 
-.maneuver-card.recommended-card {
-  border-color: rgba(0, 229, 255, 0.62);
-  border-top-color: rgba(205, 248, 255, 0.58);
-  background: var(--jewel-cyan-bg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
+.maneuver-card.recommended-card { border-color: var(--md-primary); background: var(--md-primary-container); }
 
 .maneuver-card.locked {
   opacity: 0.30;
@@ -127,9 +115,9 @@ body.safe-zone-on .maneuver-deck-bay {
 }
 
 .mcard-hint-box {
-  background: var(--glass-3d-well-bg);
-  border: 1px solid var(--glass-3d-well-border);
-  border-radius: var(--radius-badge);
+  background: var(--md-well);
+  border: none;
+  border-radius: 10px;
   padding: 3px 6px;
   font-size: 0.52rem;
   font-family: var(--font-untitled-sans);
@@ -140,7 +128,6 @@ body.safe-zone-on .maneuver-deck-bay {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
-  box-shadow: var(--glass-3d-well-shadow);
 }
 
 .mcard-when {

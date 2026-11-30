@@ -19,7 +19,7 @@ class HistoryGraphRenderer {
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    ctx.fillStyle = '#01040a';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
     const padL = 36, padR = 42, padT = 16, padB = 22;

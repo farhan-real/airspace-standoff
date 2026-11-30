@@ -153,6 +153,7 @@ window.DEFAULT_KEYBINDS = {
   'CAMERA_RESET': 'Digit0',
   'CAMERA_TRACK': 'KeyC',
   'OPEN_SETTINGS': 'KeyO',
+  'TOGGLE_FLEET_PANEL': 'KeyH',
   'OPEN_MANUAL': 'KeyM'
 };
 
