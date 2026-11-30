@@ -24,6 +24,7 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 
 .after-action-header h2 {
@@ -42,13 +43,21 @@
 .after-action-body {
   flex: 1 1 auto;
   min-height: 0;
+  min-width: 0;
+  width: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 14px 18px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-content: start;
   gap: 12px;
   box-sizing: border-box;
+}
+
+.after-action-body > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 #game-over-stats {
@@ -58,6 +67,7 @@
 
 .after-action-footer {
   flex-shrink: 0;
+  min-width: 0;
   background: var(--md-modal-bg);
   border-top: 1px solid var(--md-outline-subtle);
   padding: 11px 20px;
@@ -68,6 +78,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background: var(--md-surface-2);
   border: 1px solid var(--md-card-border);
   border-radius: 16px;
@@ -79,10 +92,23 @@
   grid-column: 1 / -1;
 }
 
+.aar-fleet-power-box .inspection-graph-canvas-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.aar-fleet-power-box canvas {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+}
+
 .ace-podium-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
   gap: 8px;
+  min-width: 0;
 }
 
 .ace-card {
@@ -94,6 +120,7 @@
   flex-direction: column;
   gap: 4px;
   position: relative;
+  min-width: 0;
 }
 
 .ace-card.team-blue { background: #131c2b !important; border: none !important; }

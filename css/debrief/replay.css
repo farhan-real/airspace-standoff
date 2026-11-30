@@ -4,6 +4,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background: var(--md-surface-2);
   border: 1px solid var(--md-card-border);
   border-radius: 16px;
@@ -16,6 +19,8 @@
   display: flex;
   align-items: center;
   gap: 7px;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .aar-replay-heading {
@@ -25,11 +30,18 @@
 .aar-replay-status {
   color: var(--color-moon-mist);
   font: 700 0.58rem var(--font-dotdigital);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .aar-replay-canvas {
   display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: clamp(170px, 27vh, 270px);
   border: 1px solid var(--md-outline);
   border-radius: 12px;
@@ -41,8 +53,8 @@
 }
 
 .aar-replay-slider {
-  flex: 1 1 auto;
-  min-width: 70px;
+  flex: 1 1 90px;
+  min-width: 60px;
   accent-color: var(--theme-accent);
 }
 
@@ -55,6 +67,9 @@
 .aar-replay-events {
   display: flex;
   gap: 5px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   padding: 1px 0 3px;
 }
@@ -92,13 +107,15 @@
   flex-direction: column;
   gap: 10px;
   width: 100%;
+  min-width: 0;
 }
 
 .aar-report-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
   width: 100%;
+  min-width: 0;
 }
 
 .aar-report-card {
@@ -109,6 +126,8 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+  overflow: hidden;
   box-shadow: var(--md-card-shadow);
 }
 
@@ -157,6 +176,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
+  min-width: 0;
   font-size: 0.65rem;
   font-family: var(--font-dotdigital);
   padding: 2px 0;
@@ -178,6 +199,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
   background: var(--jewel-green-bg);
   border: none;
   border-radius: 18px;
@@ -192,6 +216,7 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 
 .aar-banner-status {

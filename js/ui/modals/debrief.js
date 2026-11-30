@@ -56,7 +56,7 @@ class ModalDebriefTemplate {
                 <span class="strip-subhead" style="color: var(--color-ice-highlight); margin:0; border-bottom: none;">PARTICIPATING AIRCRAFT &bull; STATUS REPORT</span>
                 <button type="button" id="btn-toggle-aar-roster" class="hud-btn small">COLLAPSE</button>
               </div>
-              <div id="aar-full-roster-content" class="aar-roster-content" style="max-height: 180px; overflow-y: auto;"></div>
+              <div id="aar-full-roster-content" class="aar-roster-content"></div>
             </div>
 
             <div class="aar-timeline-container">
