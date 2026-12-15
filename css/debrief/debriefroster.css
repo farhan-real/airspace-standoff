@@ -31,6 +31,7 @@
   max-height: 180px;
   overflow-y: auto;
   overflow-x: auto;
+  overscroll-behavior: contain;
 }
 
 .aar-roster-content.hidden {
@@ -92,4 +93,29 @@
 .debrief-table tbody tr.team-red:hover td,
 .debrief-table tr.team-red:hover td {
   background: rgba(244, 63, 94, 0.22) !important;
+}
+
+@media (max-width: 1024px), (max-height: 550px), (hover: none) and (pointer: coarse) {
+  .aar-full-roster-box {
+    padding: 8px 10px;
+    border-radius: 12px;
+    gap: 6px;
+  }
+
+  .aar-roster-content {
+    max-height: 150px;
+  }
+
+  .debrief-table {
+    font-size: 0.58rem;
+  }
+
+  .debrief-table th {
+    padding: 4px 6px;
+    font-size: 0.52rem;
+  }
+
+  .debrief-table td {
+    padding: 4px 6px;
+  }
 }

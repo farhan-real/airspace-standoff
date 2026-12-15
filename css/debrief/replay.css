@@ -43,6 +43,7 @@
   max-width: 100%;
   min-width: 0;
   height: clamp(170px, 27vh, 270px);
+  height: clamp(170px, 27dvh, 270px);
   border: 1px solid var(--md-outline);
   border-radius: 12px;
   background: #000000;
@@ -176,7 +177,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 2px 8px;
   min-width: 0;
   font-size: 0.65rem;
   font-family: var(--font-dotdigital);
@@ -187,12 +189,16 @@
   color: #94a3b8;
   font-weight: 600;
   letter-spacing: 0.3px;
+  min-width: 0;
 }
 
 .aar-metric-row b {
   font-weight: 700;
   font-family: var(--font-dotdigital);
   letter-spacing: 0.3px;
+  min-width: 0;
+  text-align: right;
+  margin-left: auto;
 }
 
 .aar-score-banner {
@@ -252,9 +258,107 @@
   color: #ffffff;
 }
 
-@media (max-width: 768px) {
-  .after-action-body { grid-template-columns: 1fr; }
-  .aar-report-grid { grid-template-columns: 1fr; }
+@media (max-width: 1024px), (max-height: 550px), (hover: none) and (pointer: coarse) {
+  .aar-replay-container {
+    grid-column: 1 / -1;
+    padding: 8px 10px;
+    border-radius: 12px;
+    gap: 6px;
+  }
+
+  .aar-replay-heading,
+  .aar-replay-controls {
+    gap: 5px;
+  }
+
+  .aar-replay-status {
+    font-size: 0.52rem;
+  }
+
+  .aar-replay-canvas {
+    height: clamp(135px, 34vh, 200px);
+    height: clamp(135px, 34dvh, 200px);
+    border-radius: 10px;
+  }
+
+  .aar-replay-clock {
+    font-size: 0.54rem;
+  }
+
+  .aar-replay-event {
+    padding: 3px 6px;
+    font-size: 0.52rem;
+  }
+
+  .aar-report-section {
+    gap: 6px;
+  }
+
+  .aar-report-grid {
+    gap: 6px;
+  }
+
+  .aar-report-card {
+    padding: 8px 10px;
+    border-radius: 12px;
+    gap: 4px;
+  }
+
+  .aar-card-head {
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+  }
+
+  .aar-card-title {
+    font-size: 0.64rem;
+  }
+
+  .aar-card-badge {
+    font-size: 0.50rem;
+    padding: 1px 5px;
+  }
+
+  .aar-metrics-table {
+    gap: 2px;
+  }
+
+  .aar-metric-row {
+    font-size: 0.57rem;
+    padding: 1px 0;
+  }
+
+  .aar-score-banner {
+    padding: 8px 12px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+
+  .aar-banner-status {
+    font-size: 0.74rem;
+  }
+
+  .aar-banner-sub {
+    font-size: 0.54rem;
+  }
+
+  .aar-score-num {
+    font-size: 1.15rem;
+  }
+
+  .aar-score-unit {
+    font-size: 0.60rem;
+  }
+}
+
+@media (max-height: 550px) {
+  .aar-replay-canvas {
+    height: clamp(120px, 36vh, 165px);
+    height: clamp(120px, 36dvh, 165px);
+  }
+}
+
+@media (max-width: 640px) {
+  .aar-report-grid { grid-template-columns: minmax(0, 1fr); }
   .aar-replay-controls { flex-wrap: wrap; }
   .aar-replay-slider { order: 2; flex-basis: 100%; }
   .aar-replay-clock { margin-left: auto; }

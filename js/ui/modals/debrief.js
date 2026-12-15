@@ -31,7 +31,7 @@ class ModalDebriefTemplate {
                 <span class="aar-replay-status">NET COMBAT POWER ADVANTAGE</span>
               </div>
               <div class="inspection-graph-canvas-wrap">
-                <canvas id="aar-fleet-power-canvas" class="inspection-graph-canvas" style="height: 185px;" aria-label="Fleet strength over time graph"></canvas>
+                <canvas id="aar-fleet-power-canvas" class="inspection-graph-canvas" aria-label="Fleet strength over time graph"></canvas>
               </div>
             </div>
 
@@ -56,7 +56,7 @@ class ModalDebriefTemplate {
                 <span class="strip-subhead" style="color: var(--color-ice-highlight); margin:0; border-bottom: none;">PARTICIPATING AIRCRAFT &bull; STATUS REPORT</span>
                 <button type="button" id="btn-toggle-aar-roster" class="hud-btn small">COLLAPSE</button>
               </div>
-              <div id="aar-full-roster-content" class="aar-roster-content"></div>
+              <div id="aar-full-roster-content" class="aar-roster-content" tabindex="0" role="region" aria-label="Participating aircraft status table"></div>
             </div>
 
             <div class="aar-timeline-container">

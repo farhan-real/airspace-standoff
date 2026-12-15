@@ -247,9 +247,17 @@ class DebriefReportSystem {
 
     const powerCanvas = document.getElementById('aar-fleet-power-canvas');
     if (powerCanvas && typeof FleetPowerRenderer !== 'undefined') {
-      requestAnimationFrame(() => {
-        FleetPowerRenderer.renderCanvas(powerCanvas, game);
-      });
+      const redrawPower = () => {
+        if (modal.classList.contains('active')) {
+          FleetPowerRenderer.renderCanvas(powerCanvas, game);
+        }
+      };
+      if (this._powerResizeHandler) {
+        window.removeEventListener('resize', this._powerResizeHandler);
+      }
+      this._powerResizeHandler = redrawPower;
+      window.addEventListener('resize', this._powerResizeHandler);
+      requestAnimationFrame(redrawPower);
     }
 
     if (window.AfterActionReplay && typeof window.AfterActionReplay.show === 'function') {
