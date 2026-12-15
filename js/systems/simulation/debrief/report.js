@@ -244,6 +244,8 @@ class DebriefReportSystem {
     }
 
     modal.classList.add('active');
+    const bodyEl = modal.querySelector('.after-action-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
 
     const powerCanvas = document.getElementById('aar-fleet-power-canvas');
     if (powerCanvas && typeof FleetPowerRenderer !== 'undefined') {

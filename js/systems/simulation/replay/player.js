@@ -5,7 +5,12 @@
 
 class AfterActionReplay {
   static show(game) {
-    if (!this.instance) this.instance = new AfterActionReplay(document.getElementById('game-over-modal') || document);
+    const modal = document.getElementById('game-over-modal');
+    const replayRoot = (modal && modal.querySelector('.aar-replay-container')) || modal || document;
+    if (!this.instance || this.instance.root !== replayRoot) {
+      if (this.instance) this.instance.destroy();
+      this.instance = new AfterActionReplay(replayRoot);
+    }
     this.instance.open(game);
   }
 
@@ -108,7 +113,10 @@ class AfterActionReplay {
     const restartButton = root.querySelector('.aar-replay-restart');
     if (restartButton) restartButton.onclick = () => { this.pause(); this.seek(this.startTime, true); };
 
-    this.onWindowResize = () => this.resizeCanvas();
+    this.onWindowResize = () => {
+      this.resizeCanvas();
+      if (this.frames.length > 0) this.drawAt(this.currentTime, false);
+    };
     window.addEventListener('resize', this.onWindowResize);
   }
 
@@ -262,7 +270,7 @@ class AfterActionReplay {
   drawAt(time, syncSlider = false) {
     if (!this.ctx || !this.canvas || this.frames.length === 0) return;
 
-    if (this.canvas.clientWidth > 0 && Math.abs(this.canvas.clientWidth - this.viewWidth) > 2) {
+    if (this.canvas.clientWidth > 0 && (Math.abs(this.canvas.clientWidth - this.viewWidth) > 2 || Math.abs(this.canvas.clientHeight - this.viewHeight) > 2)) {
       this.resizeCanvas();
     }
 
