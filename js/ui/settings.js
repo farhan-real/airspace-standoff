@@ -137,7 +137,7 @@ class SettingsManager {
     this.ensureModal();
     const container = document.getElementById('settings-tab-content');
     if (!container) return;
-    container.innerHTML = '';
+    container.replaceChildren();
     if (this.currentTab === 'keybinds') this.renderKeybindsTab(container);
     else if (this.currentTab === 'audio') this.renderAudioTab(container);
     else if (this.currentTab === 'radar') this.renderRadarTab(container);

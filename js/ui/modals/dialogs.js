@@ -12,9 +12,9 @@ class ModalDialogTemplates {
 
     if (modalId === 'pause-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="pause-modal" class="modal-backdrop">
+        <div id="pause-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-modal-title">
           <div class="inspect-window" style="max-width: 440px; text-align: center;">
-            <div class="inspect-header"><h2 style="color: var(--color-ice-highlight);">SIMULATION PAUSED</h2></div>
+            <div class="inspect-header"><h2 id="pause-modal-title" style="color: var(--color-ice-highlight);">SIMULATION PAUSED</h2></div>
             <div class="inspect-body" style="padding: 20px; gap: 14px;">
               <p style="font-size: 0.76rem; color: var(--color-moon-mist); line-height: 1.5;">Simulation paused. Select an option to proceed.</p>
               <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -32,11 +32,11 @@ class ModalDialogTemplates {
         </div>`);
     } else if (modalId === 'dialog-modal' || modalId === 'tactical-dialog-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="dialog-modal" class="modal-backdrop" style="z-index: 4500 !important;">
+        <div id="dialog-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialog-title" style="z-index: 4500 !important;">
           <div class="inspect-window" style="max-width: 500px;">
             <div class="inspect-header">
               <div class="modal-title-row"><h2 id="dialog-title">CONFIRMATION</h2></div>
-              <button id="btn-dialog-close" class="hud-btn small"><img src="icons/close.svg" width="10" height="10" alt="Close"></button>
+              <button id="btn-dialog-close" class="hud-btn small" aria-label="Close dialog"><img src="icons/close.svg" width="10" height="10" alt=""></button>
             </div>
             <div class="inspect-body" style="padding: 16px 18px; gap: 12px;">
               <p id="dialog-msg" style="font-size: 0.80rem; color: var(--color-moon-mist); line-height: 1.5;"></p>
@@ -53,7 +53,7 @@ class ModalDialogTemplates {
         </div>`);
     } else if (modalId === 'system-inspect-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="system-inspect-modal" class="modal-backdrop">
+        <div id="system-inspect-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inspect-modal-title">
           <div class="inspect-window" style="max-width: 940px;">
             <div class="inspect-header">
               <div class="modal-title-row"><h2 id="inspect-modal-title">SYSTEM SPECIFICATIONS</h2></div>
@@ -65,10 +65,10 @@ class ModalDialogTemplates {
         </div>`);
     } else if (modalId === 'rwr-briefing-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="rwr-briefing-modal" class="modal-backdrop">
+        <div id="rwr-briefing-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rwr-briefing-title">
           <div class="inspect-window" style="max-width: 660px;">
             <div class="inspect-header">
-              <div class="modal-title-row"><h2>RWR THREAT REFERENCE &amp; PROCEDURES</h2></div>
+              <div class="modal-title-row"><h2 id="rwr-briefing-title">RWR THREAT REFERENCE &amp; PROCEDURES</h2></div>
               <button id="btn-close-rwr-modal" class="hud-btn small">CLOSE</button>
             </div>
             <div class="inspect-body">
@@ -85,11 +85,11 @@ class ModalDialogTemplates {
         </div>`);
     } else if (modalId === 'preset-conflict-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="preset-conflict-modal" class="modal-backdrop" style="z-index: 4600 !important;">
+        <div id="preset-conflict-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="preset-conflict-title" style="z-index: 4600 !important;">
           <div class="inspect-window conflict-window">
             <div class="inspect-header">
               <div class="modal-title-row"><h2 id="preset-conflict-title">DUPLICATE PRESET</h2></div>
-              <button id="btn-close-preset-conflict" class="hud-btn small"><img src="icons/close.svg" width="10" height="10" alt="Close"></button>
+              <button id="btn-close-preset-conflict" class="hud-btn small" aria-label="Close duplicate preset dialog"><img src="icons/close.svg" width="10" height="10" alt=""></button>
             </div>
             <div class="conflict-summary-bar" id="preset-conflict-summary"></div>
             <div class="inspect-body conflict-body">
@@ -106,9 +106,9 @@ class ModalDialogTemplates {
         </div>`);
     } else if (modalId === 'abort-confirm-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="abort-confirm-modal" class="modal-backdrop">
+        <div id="abort-confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="abort-confirm-title">
           <div class="inspect-window" style="max-width: 440px; text-align: center;">
-            <div class="inspect-header" style="background: rgba(242, 109, 125, 0.13); border-bottom-color: rgba(242, 109, 125, 0.28);"><h2 style="color: #ffd8de;">ABORT MISSION?</h2></div>
+            <div class="inspect-header" style="background: rgba(242, 109, 125, 0.13); border-bottom-color: rgba(242, 109, 125, 0.28);"><h2 id="abort-confirm-title" style="color: #ffd8de;">ABORT MISSION?</h2></div>
             <div class="inspect-body" style="gap:12px; padding: 18px;">
               <p style="font-size:0.76rem; color: var(--color-moon-mist);">Abort current mission and review the debriefing report?</p>
             </div>

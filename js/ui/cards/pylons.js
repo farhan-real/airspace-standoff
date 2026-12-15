@@ -51,7 +51,7 @@ class PylonBayRenderer {
       this.currentPylonUnitId = activeUnit.id;
       this.lastRenderWasMobile = isMobile;
       this.lastFingerprint = fingerprint;
-      targetContainer.innerHTML = '';
+      targetContainer.replaceChildren();
 
       if (!isMobile) {
         const targetCard = document.createElement('div');

@@ -82,9 +82,9 @@ class SortieSpawner {
       game.simulation.initWeatherClouds();
     }
     const scoreLogEl = document.getElementById('combat-score-log-list');
-    if (scoreLogEl) scoreLogEl.innerHTML = '';
+    if (scoreLogEl) scoreLogEl.replaceChildren();
     const aarTimelineEl = document.getElementById('aar-timeline-list');
-    if (aarTimelineEl) aarTimelineEl.innerHTML = '';
+    if (aarTimelineEl) aarTimelineEl.replaceChildren();
 
     const mapW = window.CONFIG.THEATER_WIDTH_KM;
     const mapH = window.CONFIG.THEATER_HEIGHT_KM;

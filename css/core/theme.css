@@ -1,6 +1,10 @@
 /* AIRSPACE STANDOFF: Master Theme Tokens - AMOLED Black & Crystal Jewel Glass */
 
 :root {
+  color-scheme: dark;
+  accent-color: var(--md-primary);
+  interpolate-size: allow-keywords;
+
   /* True AMOLED Black Base & Material 3 Neutral Surface Hierarchy */
   --color-pitch-black: #000000;
   --color-canvas: #000000;

@@ -75,7 +75,19 @@
   gap: 4px;
 }
 
-.insp-ping-dot { width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--stat-tier-2); display: inline-block; animation: inspPing 2s infinite ease-in-out; }
+.insp-ping-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--stat-tier-2);
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .insp-ping-dot {
+    animation: inspPing 2s infinite ease-in-out;
+  }
+}
 
 @keyframes inspPing {
   0%, 100% { opacity: 0.4; transform: scale(0.85); }

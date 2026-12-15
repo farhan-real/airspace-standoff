@@ -91,7 +91,9 @@
   width: max-content;
   max-width: min(320px, calc(100vw - 20px));
   max-height: min(280px, 52vh);
+  max-height: min(280px, 52dvh);
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -113,6 +115,24 @@
 
 .custom-dropdown.open .custom-dropdown-menu {
   display: flex;
+  transform-origin: top left;
+}
+
+.custom-dropdown.open .custom-dropdown-menu[data-placement="top"] {
+  transform-origin: bottom left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .custom-dropdown.open .custom-dropdown-menu {
+    animation: cddMenuReveal 0.14s var(--ease-m3) both;
+  }
+}
+
+@keyframes cddMenuReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 
 .custom-dropdown-opt {
@@ -214,5 +234,6 @@
 @media (max-height: 550px) {
   .custom-dropdown-menu {
     max-height: min(180px, 46vh);
+    max-height: min(180px, 46dvh);
   }
 }

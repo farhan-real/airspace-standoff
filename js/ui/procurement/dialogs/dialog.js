@@ -46,8 +46,14 @@ class DialogModal {
     }
     if (dialogInput) {
       dialogInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); dialogConfirmBtn.click(); }
-        else if (e.key === 'Escape') { e.preventDefault(); this.close(); }
+        if (e.key === 'Enter') {
+          if (e.isComposing || e.keyCode === 229) return;
+          e.preventDefault();
+          dialogConfirmBtn.click();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          this.close();
+        }
       });
     }
   }
@@ -172,7 +178,7 @@ class DialogModal {
 
     if (dialogOptionsWrap) {
       dialogOptionsWrap.style.display = 'flex';
-      dialogOptionsWrap.innerHTML = '';
+      dialogOptionsWrap.replaceChildren();
       const pool = window.CALLSIGN_POOL || ['Viper', 'Ghost', 'Talon', 'Reaper', 'Bandit'];
       pool.slice(0, 14).forEach(cs => {
         const chip = document.createElement('button');

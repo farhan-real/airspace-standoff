@@ -6,14 +6,14 @@ class SaveLoadModal {
   static ensureModal() {
     if (document.getElementById('save-load-modal')) return;
     const html = `
-      <div id="save-load-modal" class="modal-backdrop">
+      <div id="save-load-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="saveload-modal-title">
         <div class="saveload-window">
           <div class="inspect-header">
             <div class="modal-title-row">
-              <h2>SAVED SORTIE</h2>
+              <h2 id="saveload-modal-title">SAVED SORTIE</h2>
               <span class="subtext" style="color:var(--color-frost-glow);font-family:var(--font-dotdigital);font-size:0.62rem;">SINGLE SAVE OVERVIEW</span>
             </div>
-            <button type="button" id="btn-close-saveload" class="hud-btn small"><img src="icons/close.svg" width="10" height="10" alt="Close"></button>
+            <button type="button" id="btn-close-saveload" class="hud-btn small" aria-label="Close saved sortie dialog"><img src="icons/close.svg" width="10" height="10" alt=""></button>
           </div>
           <div id="saveload-list" class="saveload-body"></div>
           <div id="saveload-footer" class="saveload-footer"></div>

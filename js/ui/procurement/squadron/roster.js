@@ -255,7 +255,7 @@ class ProcurementRoster {
       });
       container.replaceChildren(fragment);
     } else {
-      container.innerHTML = '';
+      container.replaceChildren();
     }
 
     container.scrollTop = prevScroll;

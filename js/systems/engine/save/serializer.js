@@ -5,7 +5,7 @@
 class SaveGameSerializer {
   static clonePlain(obj) {
     if (obj === null || obj === undefined) return obj;
-    return JSON.parse(JSON.stringify(obj));
+    return structuredClone(obj);
   }
 
   static serialize(game, slotId) {

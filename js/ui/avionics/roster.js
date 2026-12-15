@@ -30,7 +30,7 @@ class AvionicsRosterDisplay {
 
     if (this.cachedRosterIds !== currentIds || listEl.children.length !== roster.length) {
       this.cachedRosterIds = currentIds;
-      listEl.innerHTML = '';
+      listEl.replaceChildren();
       this.cardElementsMap.clear();
 
       roster.forEach((a) => {

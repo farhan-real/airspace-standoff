@@ -169,7 +169,7 @@ class DataExchange {
             data[key] = parsed;
           }
         } catch (err) {
-          throw new Error(`Cannot export corrupted storage key "${key}": ${err.message}`);
+          throw new Error(`Cannot export corrupted storage key "${key}": ${err.message}`, { cause: err });
         }
       }
     }
@@ -190,7 +190,7 @@ class DataExchange {
     try {
       parsed = JSON.parse(rawText);
     } catch (err) {
-      throw new Error(`Invalid JSON file: ${err.message}`);
+      throw new Error(`Invalid JSON file: ${err.message}`, { cause: err });
     }
 
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || parsed.format !== 'AIRSPACE_STANDOFF_GAMEDATA') {

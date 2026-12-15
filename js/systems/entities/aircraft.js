@@ -28,7 +28,7 @@ class Aircraft {
     if (!squadronName || !squadronName.trim()) throw new Error(`Aircraft "${specId}" requires an assigned squadron name.`);
 
     this.id = 'AC_' + Math.random().toString(36).substr(2, 6);
-    this.spec = JSON.parse(JSON.stringify(baseSpec));
+    this.spec = structuredClone(baseSpec);
     this.team = team;
     this.x = spawnX;
     this.y = spawnY;
