@@ -1,6 +1,6 @@
 /* sw.js - AIRSPACE STANDOFF Automatic Network-First Service Worker with Offline Cache Fallback */
 
-const CACHE_NAME = 'airspace-standoff-app-v13';
+const CACHE_NAME = 'airspace-standoff-app-v14';
 const FONT_CACHE = 'airspace-standoff-fonts-v1';
 
 const CORE_ASSETS = [
@@ -317,13 +317,7 @@ self.addEventListener('install', (event) => {
           await cache.put('./index.html', navRes);
         }
       } catch (_) {}
-      try {
-        const manRes = await fetch(new Request('./asset-manifest.json', { cache: 'no-cache' }));
-        if (manRes && manRes.ok) {
-          await cache.put('./asset-manifest.json', manRes.clone());
-          await cache.put(MANIFEST_CACHE_KEY, manRes);
-        }
-      } catch (_) {}
+      await syncManifestCache(cache);
     }).then(() => self.skipWaiting())
   );
 });
@@ -347,7 +341,14 @@ function isIgnoredLocalPath(pathname) {
     pathname.endsWith('/inspect_output.txt');
 }
 
-const IS_LOCAL_DEV = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
+const HOST = self.location.hostname;
+const IS_LOCAL_DEV = HOST === 'localhost' ||
+  HOST === '127.0.0.1' ||
+  HOST === '[::1]' ||
+  HOST.endsWith('.local') ||
+  /^10\./.test(HOST) ||
+  /^192\.168\./.test(HOST) ||
+  /^172\.(1[6-9]|2\d|3[0-1])\./.test(HOST);
 const MAX_CONCURRENT_FETCHES = 8;
 let activeFetchCount = 0;
 const fetchWaitQueue = [];
@@ -430,9 +431,10 @@ async function syncManifestCache(cache) {
     if (prevRes && prevRes.ok) {
       try {
         const prevManifest = await prevRes.json();
+        const allPaths = new Set([...Object.keys(prevManifest), ...Object.keys(nextManifest)]);
         const deletions = [];
-        for (const [assetPath, prevHash] of Object.entries(prevManifest)) {
-          if (nextManifest[assetPath] !== prevHash) {
+        for (const assetPath of allPaths) {
+          if (nextManifest[assetPath] !== prevManifest[assetPath]) {
             const absUrl = new URL(assetPath, self.location.href).href;
             deletions.push(cache.delete(absUrl));
             deletions.push(cache.delete(assetPath));
@@ -440,6 +442,14 @@ async function syncManifestCache(cache) {
         }
         await Promise.all(deletions);
       } catch (_) {}
+    } else {
+      const existing = await cache.keys();
+      const rootUrl = new URL('./', self.location.href).href;
+      const indexUrl = new URL('./index.html', self.location.href).href;
+      const deletions = existing
+        .filter((req) => req.url !== rootUrl && req.url !== indexUrl)
+        .map((req) => cache.delete(req));
+      if (deletions.length > 0) await Promise.all(deletions);
     }
     await cache.put('./asset-manifest.json', res.clone());
     await cache.put(MANIFEST_CACHE_KEY, res);
