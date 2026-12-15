@@ -29,6 +29,7 @@
   min-width: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -111,4 +112,26 @@
 .timeline-entry.victory-entry {
   background: rgba(56, 189, 248, 0.16);
   border-left: 3px solid #38bdf8;
+}
+
+@media (max-width: 1024px), (max-height: 550px), (hover: none) and (pointer: coarse) {
+  .aar-timeline-container {
+    padding: 8px 10px;
+    border-radius: 12px;
+    gap: 6px;
+  }
+
+  .aar-timeline-content {
+    max-height: 160px;
+  }
+
+  .timeline-entry {
+    font-size: 0.57rem;
+    padding: 4px 6px;
+    gap: 6px;
+  }
+
+  .timeline-main-info {
+    flex: 1 1 160px;
+  }
 }

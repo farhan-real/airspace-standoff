@@ -47,6 +47,7 @@
   width: 100%;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
   padding: 14px 18px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -104,6 +105,10 @@
   max-width: 100%;
 }
 
+.aar-fleet-power-box .inspection-graph-canvas {
+  height: 185px;
+}
+
 .ace-podium-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
@@ -149,6 +154,8 @@
   align-items: center;
   gap: 3px;
   letter-spacing: 0.4px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .ace-team-badge.blue { background: var(--md-primary-container); border: none; color: var(--md-on-primary-container); }
@@ -161,11 +168,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .ace-callsign {
   font-size: 0.88rem;
   font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ace-card.team-blue .ace-callsign { color: var(--color-cyan); }
@@ -175,11 +187,16 @@
 .ace-sub {
   font-size: 0.62rem;
   color: var(--color-moon-mist);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ace-stats {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 8px;
   font-size: 0.65rem;
   border-top: 1px solid var(--glass-border);
   padding-top: 4px;
@@ -197,12 +214,149 @@
   color: #bae6fd;
 }
 
-@media (max-width: 1024px) {
+html.safe-zone-on #game-over-modal,
+body.safe-zone-on #game-over-modal {
+  padding-top: max(6px, var(--safe-top, 0px));
+  padding-right: max(6px, var(--safe-right, 0px));
+  padding-bottom: max(6px, var(--safe-bottom, 0px));
+  padding-left: max(6px, var(--safe-left, 0px));
+}
+
+@media (max-width: 1024px), (max-height: 550px), (hover: none) and (pointer: coarse) {
+  #game-over-modal {
+    padding: 4px;
+  }
+
   .game-over-dialog {
-    width: 98vw;
-    height: 96vh;
-    height: 96dvh;
-    max-height: 96dvh;
-    border-radius: var(--radius-card);
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+  }
+
+  .after-action-header {
+    padding: 6px 12px;
+    gap: 2px;
+  }
+
+  .after-action-header h2 {
+    font-size: 0.82rem;
+  }
+
+  .after-action-subtitle {
+    font-size: 0.56rem;
+  }
+
+  .after-action-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .ace-podium-section,
+  .aar-fleet-power-box {
+    grid-column: 1 / -1;
+    padding: 8px 10px;
+    border-radius: 12px;
+    gap: 6px;
+  }
+
+  .aar-fleet-power-box .inspection-graph-canvas {
+    height: 145px;
+  }
+
+  .game-over-dialog .strip-subhead {
+    font-size: 0.54rem;
+    padding: 2px 0;
+  }
+
+  .game-over-dialog .hud-btn.small {
+    height: 26px;
+    min-height: 26px;
+    padding: 2px 8px;
+    font-size: 0.58rem;
+  }
+
+  .ace-podium-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+    gap: 6px;
+  }
+
+  .ace-card {
+    padding: 6px 8px;
+    border-radius: 10px;
+    gap: 2px;
+  }
+
+  .ace-rank-title {
+    font-size: 0.54rem;
+  }
+
+  .ace-team-badge {
+    font-size: 0.48rem;
+    padding: 1px 5px;
+  }
+
+  .ace-callsign {
+    font-size: 0.74rem;
+  }
+
+  .ace-sub {
+    font-size: 0.54rem;
+  }
+
+  .ace-stats {
+    font-size: 0.56rem;
+    padding-top: 3px;
+    margin-top: 1px;
+  }
+
+  .after-action-footer {
+    padding: 6px 10px;
+  }
+
+  .after-action-footer .scramble-btn {
+    height: 32px;
+    padding: 4px 12px;
+    font-size: 0.70rem;
+  }
+}
+
+@media (max-height: 550px) {
+  .after-action-header {
+    padding: 5px 10px;
+    gap: 1px;
+  }
+
+  .after-action-header h2 {
+    font-size: 0.78rem;
+  }
+
+  .after-action-subtitle {
+    font-size: 0.54rem;
+  }
+
+  .after-action-body {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .aar-fleet-power-box .inspection-graph-canvas {
+    height: 125px;
+  }
+
+  .after-action-footer {
+    padding: 5px 10px;
+  }
+
+  .after-action-footer .scramble-btn {
+    height: 30px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .ace-podium-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
