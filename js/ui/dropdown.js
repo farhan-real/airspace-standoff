@@ -42,7 +42,7 @@ class CustomDropdown {
     const initialValue = config.value !== undefined ? config.value : (options[0] ? options[0].value : '');
     const onChange = config.onChange || null;
 
-    container.innerHTML = '';
+    container.replaceChildren();
     const wrapper = document.createElement('div');
     wrapper.className = 'custom-dropdown';
     wrapper.id = `dropdown-wrap-${id}`;
@@ -50,6 +50,8 @@ class CustomDropdown {
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'custom-dropdown-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
 
     const labelHtml = label ? `<span class="cdd-label">${label}:</span>` : '';
     const initialOpt = options.find(o => String(o.value) === String(initialValue)) || options[0] || { text: initialValue };
@@ -63,6 +65,8 @@ class CustomDropdown {
 
     const menu = document.createElement('div');
     menu.className = 'custom-dropdown-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.setAttribute('tabindex', '-1');
 
     const instance = {
       id: id,
@@ -97,6 +101,7 @@ class CustomDropdown {
       close() {
         if (!this.isOpen()) return;
         this.wrapper.classList.remove('open');
+        this.trigger.setAttribute('aria-expanded', 'false');
         this.updateParentOpenClasses(false);
         if (this._pendingOptions) {
           const { newOptions, selectedVal } = this._pendingOptions;
@@ -109,6 +114,7 @@ class CustomDropdown {
         if (this.disabled || this.trigger.disabled) return;
         CustomDropdown.closeAll(this.wrapper);
         this.wrapper.classList.add('open');
+        this.trigger.setAttribute('aria-expanded', 'true');
         this.updateParentOpenClasses(true);
         this.positionMenu();
       },
@@ -161,11 +167,13 @@ class CustomDropdown {
         const menuContentHeight = this.menu.scrollHeight || 200;
 
         if (spaceBelow < menuContentHeight && spaceAbove > spaceBelow) {
+          this.menu.dataset.placement = 'top';
           this.menu.style.top = 'auto';
           this.menu.style.bottom = 'calc(100% + 5px)';
           const maxAllowed = Math.max(120, spaceAbove - 10);
           this.menu.style.maxHeight = `${Math.min(menuContentHeight, maxAllowed)}px`;
         } else {
+          this.menu.dataset.placement = 'bottom';
           this.menu.style.top = 'calc(100% + 5px)';
           this.menu.style.bottom = 'auto';
           const maxAllowed = Math.max(120, spaceBelow - 10);
@@ -187,7 +195,9 @@ class CustomDropdown {
           }
 
           this.menu.querySelectorAll('.custom-dropdown-opt').forEach(b => {
-            b.classList.toggle('active', String(b.dataset.val) === String(newVal));
+            const selected = String(b.dataset.val) === String(newVal);
+            b.classList.toggle('active', selected);
+            b.setAttribute('aria-selected', selected ? 'true' : 'false');
           });
 
           if (triggerChange && onChange) onChange(newVal);
@@ -222,7 +232,7 @@ class CustomDropdown {
 
         this.options = nextOpts;
         this.currentValue = curVal;
-        this.menu.innerHTML = '';
+        this.menu.replaceChildren();
 
         const optData = this.options.find(o => String(o.value) === String(curVal)) || this.options[0] || { text: curVal };
         const valSpan = this.trigger.querySelector('.cdd-val');
@@ -231,8 +241,10 @@ class CustomDropdown {
         this.options.forEach(opt => {
           const btn = document.createElement('button');
           btn.type = 'button';
+          btn.setAttribute('role', 'option');
           const isSelected = String(opt.value) === String(curVal);
           btn.className = `custom-dropdown-opt ${isSelected ? 'active' : ''}`;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
           btn.textContent = opt.text;
           btn.dataset.val = opt.value;
           if (opt.disabled) btn.disabled = true;
@@ -241,8 +253,12 @@ class CustomDropdown {
             e.stopPropagation();
             if (btn.disabled) return;
 
-            this.menu.querySelectorAll('.custom-dropdown-opt').forEach(b => b.classList.remove('active'));
+            this.menu.querySelectorAll('.custom-dropdown-opt').forEach(b => {
+              b.classList.remove('active');
+              b.setAttribute('aria-selected', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
 
             const vSpan = this.trigger.querySelector('.cdd-val');
             if (vSpan) vSpan.textContent = opt.text;
@@ -264,6 +280,50 @@ class CustomDropdown {
       instance.toggle();
       if (typeof AudioSys !== 'undefined') AudioSys.playClick();
     };
+
+    const getEnabledOptions = () => Array.from(menu.querySelectorAll('.custom-dropdown-opt:not(:disabled)'));
+
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!instance.isOpen()) instance.open();
+        const opts = getEnabledOptions();
+        if (!opts.length) return;
+        const active = opts.find(b => b.classList.contains('active'));
+        const targetOpt = active || (e.key === 'ArrowUp' ? opts[opts.length - 1] : opts[0]);
+        targetOpt.focus();
+      } else if (e.key === 'Escape' && instance.isOpen()) {
+        e.preventDefault();
+        e.stopPropagation();
+        instance.close();
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const opts = getEnabledOptions();
+      if (!opts.length) return;
+      const idx = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        opts[(idx + 1) % opts.length].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        opts[(idx - 1 + opts.length) % opts.length].focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        opts[0].focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        opts[opts.length - 1].focus();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        instance.close();
+        trigger.focus();
+      } else if (e.key === 'Tab') {
+        instance.close();
+      }
+    });
 
     instance.setOptions(options, initialValue);
 

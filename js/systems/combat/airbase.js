@@ -68,7 +68,7 @@ class AirbaseSystem {
   }
 
   static getContiguousRuns(segments) {
-    const sorted = [...segments].sort((a, b) => a.segmentIndex - b.segmentIndex);
+    const sorted = segments.toSorted((a, b) => a.segmentIndex - b.segmentIndex);
     const runs = [];
     let cur = [];
     for (const seg of sorted) {

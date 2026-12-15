@@ -95,7 +95,7 @@ class ProcurementShelf {
     this.updateSearchPlaceholder(tab);
     if (this.pm) this.pm._suppressHeaderScroll = true;
     try {
-      catalogEl.innerHTML = '';
+      catalogEl.replaceChildren();
       this.updateInstructionHeader(tab);
 
       if (tab === 'airframes') {

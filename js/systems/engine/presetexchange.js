@@ -286,7 +286,7 @@ class PresetExchange {
     try {
       parsed = JSON.parse(rawText);
     } catch (err) {
-      throw new Error(`Invalid JSON file: ${err.message}`);
+      throw new Error(`Invalid JSON file: ${err.message}`, { cause: err });
     }
 
     let rawMap = null;
@@ -347,7 +347,7 @@ class PresetExchange {
     try {
       parsed = JSON.parse(rawText);
     } catch (err) {
-      throw new Error(`Invalid JSON file: ${err.message}`);
+      throw new Error(`Invalid JSON file: ${err.message}`, { cause: err });
     }
 
     let rawMap = null;

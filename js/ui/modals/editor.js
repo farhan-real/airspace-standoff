@@ -10,13 +10,13 @@ class ModalEditorTemplate {
       document.body.appendChild(container);
     }
     container.innerHTML = `
-      <div id="mission-editor-modal" class="modal-backdrop">
+      <div id="mission-editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mission-editor-title">
         <div class="mission-editor-window">
           <div class="inspect-header mission-editor-header">
             <div class="modal-title-row">
-              <img src="icons/edit.svg" class="modal-title-ico" width="18" height="18" alt="Mission Editor">
+              <img src="icons/edit.svg" class="modal-title-ico" width="18" height="18" alt="">
               <div>
-                <h2>MISSION EDITOR</h2>
+                <h2 id="mission-editor-title">MISSION EDITOR</h2>
                 <span class="mission-editor-kicker">CUSTOM SORTIE GENERATOR &bull; UNRANKED</span>
               </div>
             </div>

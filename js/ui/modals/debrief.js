@@ -10,7 +10,7 @@ class ModalDebriefTemplate {
       document.body.appendChild(container);
     }
     container.innerHTML = `
-      <div id="game-over-modal" class="modal-backdrop">
+      <div id="game-over-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
         <div class="game-over-dialog">
           <div class="after-action-header">
             <h2 id="game-over-title">MISSION DEBRIEF</h2>

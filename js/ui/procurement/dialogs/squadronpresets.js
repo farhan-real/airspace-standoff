@@ -254,7 +254,7 @@ class SquadronPresetsModalController {
     this.ensureModal();
     const grid = document.getElementById('squadron-presets-grid');
     if (!grid) return;
-    grid.innerHTML = '';
+    grid.replaceChildren();
 
     let entries = this.buildPresetEntries();
     if (this.category !== 'ALL') entries = entries.filter(e => e.source === this.category);

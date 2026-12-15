@@ -14,14 +14,14 @@ class ModalPanelsTemplates {
 
     if (panelId === 'preconfig-aircraft-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="preconfig-aircraft-modal" class="modal-backdrop">
+        <div id="preconfig-aircraft-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="preconfig-modal-title">
           <div class="inspect-window preconfig-window">
             <div class="inspect-header">
               <div class="modal-title-row">
-                <h2>AIRCRAFT LOADOUT PRESETS</h2>
+                <h2 id="preconfig-modal-title">AIRCRAFT LOADOUT PRESETS</h2>
                 <span class="subtext" style="color: var(--color-frost-glow); font-family: var(--font-dotdigital); font-size: 0.64rem; margin-left: 8px;">STANDARD &amp; CUSTOM CONFIGURATIONS</span>
               </div>
-              <button id="btn-close-preconfig" class="hud-btn small"><img src="icons/close.svg" width="10" height="10" alt="Close"></button>
+              <button id="btn-close-preconfig" class="hud-btn small" aria-label="Close aircraft presets"><img src="icons/close.svg" width="10" height="10" alt=""></button>
             </div>
             <div class="preconfig-toolbar">
               <div class="preconfig-search-row">
@@ -49,14 +49,14 @@ class ModalPanelsTemplates {
         </div>`);
     } else if (panelId === 'squadron-presets-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="squadron-presets-modal" class="modal-backdrop">
+        <div id="squadron-presets-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sq-presets-modal-title">
           <div class="inspect-window preconfig-window">
             <div class="inspect-header">
               <div class="modal-title-row">
-                <h2>SQUADRON PRESETS</h2>
+                <h2 id="sq-presets-modal-title">SQUADRON PRESETS</h2>
                 <span class="subtext" style="color: var(--color-frost-glow); font-family: var(--font-dotdigital); font-size: 0.64rem; margin-left: 8px;">DOCTRINE FLEETS &amp; SAVED SQUADRONS</span>
               </div>
-              <button id="btn-close-sq-presets" class="hud-btn small"><img src="icons/close.svg" width="10" height="10" alt="Close"></button>
+              <button id="btn-close-sq-presets" class="hud-btn small" aria-label="Close squadron presets"><img src="icons/close.svg" width="10" height="10" alt=""></button>
             </div>
             <div class="preconfig-toolbar">
               <div class="preconfig-search-row">
@@ -76,12 +76,12 @@ class ModalPanelsTemplates {
         </div>`);
     } else if (panelId === 'leaderboard-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="leaderboard-modal" class="modal-backdrop">
+        <div id="leaderboard-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="leaderboard-modal-title">
           <div class="inspect-window leaderboard-window">
             <div class="inspect-header">
               <div class="modal-title-row">
-                <img src="icons/leaderboard.svg" class="modal-title-ico" width="16" height="16" alt="Leaderboard">
-                <h2>SQUADRON LEADERBOARD</h2>
+                <img src="icons/leaderboard.svg" class="modal-title-ico" width="16" height="16" alt="">
+                <h2 id="leaderboard-modal-title">SQUADRON LEADERBOARD</h2>
                 <span class="subtext" style="color: var(--color-frost-glow); font-family: var(--font-dotdigital); font-size: 0.64rem; margin-left: 8px;">TOP 10 HISTORICAL SORTIES</span>
               </div>
               <button id="btn-close-leaderboard" class="hud-btn small">CLOSE</button>
@@ -94,42 +94,42 @@ class ModalPanelsTemplates {
         </div>`);
     } else if (panelId === 'glossary-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="glossary-modal" class="modal-backdrop">
+        <div id="glossary-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
           <div class="glossary-window">
             <div class="glossary-header">
               <div class="modal-title-row">
-                <img src="icons/manual.svg" class="modal-title-ico" width="16" height="16" alt="Manual">
-                <h2>FLIGHT MANUAL &amp; OPERATIONAL REFERENCE</h2>
+                <img src="icons/manual.svg" class="modal-title-ico" width="16" height="16" alt="">
+                <h2 id="glossary-modal-title">FLIGHT MANUAL &amp; OPERATIONAL REFERENCE</h2>
               </div>
               <button id="btn-close-glossary" class="hud-btn small">CLOSE</button>
             </div>
             <div class="manual-toolbar">
-              <div class="manual-search-row">
-                <input type="text" id="manual-search-filter" class="manual-search-input" placeholder="Search manual (e.g. EMCON, Clutter, RCS, Notch, Mission Editor, Inspection)...">
+              <search class="manual-search-row">
+                <input type="text" id="manual-search-filter" class="manual-search-input" placeholder="Search manual (e.g. EMCON, Clutter, RCS, Notch, Mission Editor, Inspection)..." aria-label="Search flight manual">
                 <div id="manual-search-actions" class="manual-search-actions">
                   <span id="manual-search-count" class="manual-search-count"></span>
-                  <button type="button" id="btn-manual-search-prev" class="manual-search-nav-btn" title="Previous Match">&lt;</button>
-                  <button type="button" id="btn-manual-search-next" class="manual-search-nav-btn" title="Next Match">&gt;</button>
-                  <button type="button" id="btn-manual-search-clear" class="manual-search-clear-btn" title="Clear Search">&times;</button>
+                  <button type="button" id="btn-manual-search-prev" class="manual-search-nav-btn" title="Previous Match" aria-label="Previous Match">&lt;</button>
+                  <button type="button" id="btn-manual-search-next" class="manual-search-nav-btn" title="Next Match" aria-label="Next Match">&gt;</button>
+                  <button type="button" id="btn-manual-search-clear" class="manual-search-clear-btn" title="Clear Search" aria-label="Clear Search">&times;</button>
                 </div>
-              </div>
+              </search>
               <div class="manual-nav-wrapper">
-                <button type="button" id="btn-manual-nav-prev" class="manual-nav-scroll-btn" title="Scroll left"><img src="icons/arrowleft.svg" width="9" height="9" alt="&lt;"></button>
-                <div class="manual-nav-bar" id="manual-quick-nav-bar"></div>
-                <button type="button" id="btn-manual-nav-next" class="manual-nav-scroll-btn" title="Scroll right"><img src="icons/arrowright.svg" width="9" height="9" alt="&gt;"></button>
+                <button type="button" id="btn-manual-nav-prev" class="manual-nav-scroll-btn" title="Scroll left" aria-label="Scroll chapters left"><img src="icons/arrowleft.svg" width="9" height="9" alt=""></button>
+                <nav class="manual-nav-bar" id="manual-quick-nav-bar" aria-label="Manual chapters"></nav>
+                <button type="button" id="btn-manual-nav-next" class="manual-nav-scroll-btn" title="Scroll right" aria-label="Scroll chapters right"><img src="icons/arrowright.svg" width="9" height="9" alt=""></button>
               </div>
             </div>
-            <div class="glossary-content" id="glossary-modal-content"></div>
+            <div class="glossary-content" id="glossary-modal-content" role="region" aria-label="Flight manual content" tabindex="0"></div>
           </div>
         </div>`);
     } else if (panelId === 'settings-modal') {
       container.insertAdjacentHTML('beforeend', `
-        <div id="settings-modal" class="modal-backdrop">
+        <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
           <div class="settings-window">
             <div class="settings-header">
               <div class="modal-title-row">
-                <img src="icons/settings.svg" class="modal-title-ico" width="16" height="16" alt="Settings">
-                <h2>SETTINGS &amp; CONTROLS</h2>
+                <img src="icons/settings.svg" class="modal-title-ico" width="16" height="16" alt="">
+                <h2 id="settings-modal-title">SETTINGS &amp; CONTROLS</h2>
               </div>
               <button id="btn-close-settings" class="hud-btn small">CLOSE</button>
             </div>

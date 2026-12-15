@@ -57,14 +57,14 @@ class CustomLoadoutsManager {
   save(name, squadron) {
     if (!name || !squadron || squadron.length === 0) return false;
     const all = this.getAll();
-    all[name.trim()] = JSON.parse(JSON.stringify(squadron));
+    all[name.trim()] = structuredClone(squadron);
     this.storage.setItem(this.fleetKey, JSON.stringify(all));
     return true;
   }
 
   load(name) {
     const all = this.getAll();
-    return all[name] ? JSON.parse(JSON.stringify(all[name])) : null;
+    return all[name] ? structuredClone(all[name]) : null;
   }
 
   delete(name) {
@@ -127,7 +127,7 @@ class CustomLoadoutsManager {
     if (!templateName || !aircraftConfig) return false;
     this._templatesCache = null;
     const custom = this.getCustomTemplates();
-    const clean = JSON.parse(JSON.stringify(aircraftConfig));
+    const clean = structuredClone(aircraftConfig);
     clean.roleCategory = 'CUSTOM';
     custom[templateName.trim()] = clean;
     this.storage.setItem(this.aircraftTemplateKey, JSON.stringify(custom));

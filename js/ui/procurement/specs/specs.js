@@ -39,7 +39,10 @@ class ProcurementSpecs {
       tooltip = document.createElement('div');
       tooltip.id = 'hud-floating-tooltip';
       tooltip.className = 'hud-tooltip-box';
+      tooltip.setAttribute('role', 'tooltip');
       document.body.appendChild(tooltip);
+    } else if (tooltip && !tooltip.hasAttribute('role')) {
+      tooltip.setAttribute('role', 'tooltip');
     }
     this.tooltipEl = tooltip;
 
@@ -96,6 +99,34 @@ class ProcurementSpecs {
         this.hideTooltip();
       }
     });
+
+    document.addEventListener('focusin', (e) => {
+      if (document.body.classList.contains('has-touch') && this.tooltipEl && this.tooltipEl.classList.contains('touch-pinned')) return;
+      const tagTarget = e.target.closest && e.target.closest('[data-tag-tooltip]');
+      if (tagTarget) {
+        const title = tagTarget.getAttribute('data-tag-title') || 'SYSTEM SPECIFICATION';
+        const desc = tagTarget.getAttribute('data-tag-tooltip');
+        if (desc) {
+          const html = `<div class="tt-header-row"><span class="tt-title">${title}</span></div><div class="tt-footer-desc">${desc}</div>`;
+          this.showTooltip(html, e, false);
+        }
+      }
+    });
+
+    document.addEventListener('focusout', (e) => {
+      if (this.tooltipEl && this.tooltipEl.classList.contains('touch-pinned')) return;
+      if (e.target.closest && e.target.closest('[data-tag-tooltip]')) {
+        this.hideTooltip();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.tooltipEl && this.tooltipEl.style.display === 'block') {
+        e.preventDefault();
+        e.stopPropagation();
+        this.hideTooltip();
+      }
+    });
   }
 
   showTooltip(html, e, isTouch = false) {
@@ -122,10 +153,19 @@ class ProcurementSpecs {
     const pad = 16;
     const tipW = this.tooltipEl.offsetWidth || 340;
     const tipH = this.tooltipEl.offsetHeight || 220;
-    let x = (e.clientX || 100) + pad;
-    let y = (e.clientY || 100) + pad;
-    if (x + tipW > window.innerWidth - 12) x = (e.clientX || 100) - tipW - pad;
-    if (y + tipH > window.innerHeight - 12) y = (e.clientY || 100) - tipH - pad;
+    let anchorX = (e && typeof e.clientX === 'number') ? e.clientX : null;
+    let anchorY = (e && typeof e.clientY === 'number') ? e.clientY : null;
+    if ((anchorX === null || anchorY === null) && e && e.target && typeof e.target.getBoundingClientRect === 'function') {
+      const r = e.target.getBoundingClientRect();
+      anchorX = r.left;
+      anchorY = r.bottom;
+    }
+    const cx = anchorX !== null ? anchorX : 100;
+    const cy = anchorY !== null ? anchorY : 100;
+    let x = cx + pad;
+    let y = cy + pad;
+    if (x + tipW > window.innerWidth - 12) x = cx - tipW - pad;
+    if (y + tipH > window.innerHeight - 12) y = cy - tipH - pad;
     this.tooltipEl.style.left = `${Math.round(Math.max(8, Math.min(x, window.innerWidth - tipW - 8)))}px`;
     this.tooltipEl.style.top = `${Math.round(Math.max(8, Math.min(y, window.innerHeight - tipH - 8)))}px`;
   }
@@ -230,7 +270,7 @@ class ProcurementSpecs {
     const footerEl = document.getElementById('inspect-modal-footer');
     if (bodyEl) bodyEl.scrollTop = 0;
     if (!footerEl) return;
-    footerEl.innerHTML = '';
+    footerEl.replaceChildren();
     const bar = bodyEl ? bodyEl.querySelector('.inspect-action-bar') : null;
     if (bar) {
       footerEl.appendChild(bar);

@@ -27,7 +27,7 @@ class ManeuverDeckRenderer {
     if (this.currentUnitId !== activeUnit.id || this._cardNodes.length !== cardsList.length) {
       this.currentUnitId = activeUnit.id;
       this._cardNodes = [];
-      container.innerHTML = '';
+      container.replaceChildren();
       const frag = document.createDocumentFragment();
 
       cardsList.forEach(card => {

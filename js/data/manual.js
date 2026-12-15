@@ -81,13 +81,67 @@ window.initFlightManual = function() {
     c.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
   };
 
+  const syncActiveNavLink = (activeId) => {
+    const nav = document.getElementById('manual-quick-nav-bar');
+    if (!nav) return;
+    nav.querySelectorAll('.manual-nav-btn').forEach(link => {
+      const targetId = link.getAttribute('data-target');
+      const isActive = Boolean(activeId && targetId === activeId);
+      link.classList.toggle('active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  let tocObserver = null;
+  const setupTocScrollspy = () => {
+    const contentEl = document.getElementById('glossary-modal-content');
+    const nav = document.getElementById('manual-quick-nav-bar');
+    if (!contentEl || !nav) return;
+
+    const supportsScrollTargetGroup = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('scroll-target-group: auto');
+    if (supportsScrollTargetGroup) {
+      if (!contentEl._scrollspyAriaBound) {
+        contentEl._scrollspyAriaBound = true;
+        const syncNativeTargetCurrent = () => {
+          const currentLink = nav.querySelector('.manual-nav-btn:target-current');
+          if (currentLink) {
+            syncActiveNavLink(currentLink.getAttribute('data-target'));
+          }
+        };
+        contentEl.addEventListener('scrollend', syncNativeTargetCurrent, { passive: true });
+      }
+      const firstEntry = contentEl.querySelector('.glossary-entry');
+      const currentLink = nav.querySelector('.manual-nav-btn:target-current');
+      if (currentLink) syncActiveNavLink(currentLink.getAttribute('data-target'));
+      else if (firstEntry) syncActiveNavLink(firstEntry.id);
+      return;
+    }
+
+    if (tocObserver) {
+      tocObserver.disconnect();
+      tocObserver = null;
+    }
+    const entries = contentEl.querySelectorAll('.glossary-entry');
+    if (!entries.length || typeof IntersectionObserver === 'undefined') return;
+    tocObserver = new IntersectionObserver((obsEntries) => {
+      for (const entry of obsEntries) {
+        if (entry.isIntersecting && entry.target && entry.target.id) {
+          syncActiveNavLink(entry.target.id);
+        }
+      }
+    }, { root: contentEl, rootMargin: '-15% 0px -75% 0px', threshold: 0 });
+    entries.forEach(entry => tocObserver.observe(entry));
+    syncActiveNavLink(entries[0].id);
+  };
+
   const renderNavButtons = (matchingChapterIds = null) => {
     const nav = document.getElementById('manual-quick-nav-bar');
     if (!nav) return;
     nav.innerHTML = chapters.map(ch => {
       const isMatch = matchingChapterIds ? matchingChapterIds.has(ch.id) : true;
       const matchClass = matchingChapterIds ? (isMatch ? 'has-match' : 'no-match') : '';
-      return `<button type="button" class="manual-nav-btn ${ch.isSpecial ? 'special' : ''} ${matchClass}" data-target="${ch.id}">${ch.label}</button>`;
+      return `<a href="#${ch.id}" class="manual-nav-btn ${ch.isSpecial ? 'special' : ''} ${matchClass}" data-target="${ch.id}">${ch.label}</a>`;
     }).join('');
 
     nav.querySelectorAll('.manual-nav-btn').forEach(btn => {
@@ -97,8 +151,7 @@ window.initFlightManual = function() {
         const el = document.getElementById(targetId);
         if (el) {
           scrollToTarget(el);
-          nav.querySelectorAll('.manual-nav-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+          syncActiveNavLink(targetId);
           if (typeof btn.scrollIntoView === 'function') {
             btn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
           }
@@ -209,7 +262,7 @@ window.initFlightManual = function() {
         ? `<div class="ge-title-main"><span class="ge-sec-pill">${secMatch[1]}</span><span class="ge-title-text">${secMatch[2]}</span></div>`
         : `<div class="ge-title-main"><span class="ge-title-text">${ch.title}</span></div>`;
       return `
-        <div class="glossary-entry" id="${ch.id}">
+        <div class="glossary-entry" id="${ch.id}" tabindex="-1">
           <div class="ge-title">
             ${titleHtml}
             ${badgeHtml}
@@ -217,6 +270,8 @@ window.initFlightManual = function() {
           <div class="ge-content">${descContent}</div>
         </div>`;
     }).join('');
+
+    setupTocScrollspy();
 
     if (q.length >= 2) highlightMatches(q, shouldScrollToMatch);
     else {
@@ -239,34 +294,6 @@ window.initFlightManual = function() {
     if (closeBtn) closeBtn.onclick = closeModal;
     if (mEl) mEl.onclick = (e) => { if (e.target === mEl) closeModal(e); };
 
-    const contentEl = document.getElementById('glossary-modal-content');
-    if (contentEl && !contentEl._tocScrollBound) {
-      contentEl._tocScrollBound = true;
-      let tocTick = false;
-      contentEl.addEventListener('scroll', () => {
-        if (tocTick) return;
-        tocTick = true;
-        requestAnimationFrame(() => {
-          tocTick = false;
-          const entries = contentEl.querySelectorAll('.glossary-entry');
-          const nav = document.getElementById('manual-quick-nav-bar');
-          if (!entries.length || !nav) return;
-          const cTop = contentEl.getBoundingClientRect().top + 40;
-          let activeId = entries[0].id;
-          for (let i = 0; i < entries.length; i++) {
-            if (entries[i].getBoundingClientRect().top <= cTop) {
-              activeId = entries[i].id;
-            } else {
-              break;
-            }
-          }
-          nav.querySelectorAll('.manual-nav-btn').forEach(b => {
-            b.classList.toggle('active', b.getAttribute('data-target') === activeId);
-          });
-        });
-      }, { passive: true });
-    }
-
     if (searchInput) {
       let debounceTimer = null;
       searchInput.oninput = (e) => {
@@ -275,6 +302,7 @@ window.initFlightManual = function() {
       };
       searchInput.onkeydown = (e) => {
         if (e.key === 'Enter') {
+          if (e.isComposing || e.keyCode === 229) return;
           e.preventDefault();
           if (e.shiftKey) jumpToMatch(currentMatchIndex - 1);
           else jumpToMatch(currentMatchIndex + 1);

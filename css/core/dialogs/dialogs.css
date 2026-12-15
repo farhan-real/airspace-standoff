@@ -170,6 +170,7 @@
 .inspect-body {
   padding: 16px 18px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 10px;

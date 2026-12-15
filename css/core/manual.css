@@ -170,6 +170,7 @@ mark.manual-search-hl.current { background: rgba(243, 200, 116, 0.42); color: #f
   scrollbar-width: thin;
   flex: 1 1 auto;
   min-height: 0;
+  scroll-target-group: auto;
 }
 
 .manual-nav-bar::-webkit-scrollbar {
@@ -177,6 +178,8 @@ mark.manual-search-hl.current { background: rgba(243, 200, 116, 0.42); color: #f
 }
 
 .manual-nav-btn {
+  display: block;
+  text-decoration: none;
   background: #141720;
   border: 1px solid rgba(255, 255, 255, 0.055);
   color: var(--color-moon-mist);
@@ -198,7 +201,7 @@ mark.manual-search-hl.current { background: rgba(243, 200, 116, 0.42); color: #f
   border-color: rgba(255, 255, 255, 0.11);
 }
 
-.manual-nav-btn.active {
+.manual-nav-btn:is(:target-current, .active) {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
   border-color: rgba(168, 199, 250, 0.32);
@@ -207,7 +210,7 @@ mark.manual-search-hl.current { background: rgba(243, 200, 116, 0.42); color: #f
 
 .manual-nav-btn.special { border-color: rgba(168, 199, 250, 0.24); color: var(--md-primary); background: rgba(168, 199, 250, 0.09); }
 
-.manual-nav-btn.special.active { background: var(--md-primary); color: var(--md-on-primary); border-color: transparent; }
+.manual-nav-btn.special:is(:target-current, .active) { background: var(--md-primary); color: var(--md-on-primary); border-color: transparent; }
 
 .manual-nav-btn.no-match { opacity: 0.30; }
 .manual-nav-btn.has-match { border-color: rgba(168, 199, 250, 0.36); color: var(--color-ice-highlight); }
@@ -277,6 +280,7 @@ mark.manual-search-hl.current { background: rgba(243, 200, 116, 0.42); color: #f
 
 .ge-title-text {
   color: var(--color-ice-highlight);
+  text-wrap: balance;
 }
 
 .manual-classified-badge, .manual-ref-badge {
@@ -335,6 +339,12 @@ mark.manual-search-hl.current { background: rgba(243, 200, 116, 0.42); color: #f
   font-size: 0.79rem;
   color: #b4bac7;
   line-height: 1.66;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ge-content p, .ge-content li {
+  text-wrap: pretty;
 }
 
 .ge-content b, .ge-desc b {

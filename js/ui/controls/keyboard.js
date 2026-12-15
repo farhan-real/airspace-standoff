@@ -53,6 +53,38 @@ class KeyboardControlsHandler {
 
       if (window.Settings && window.Settings.isRecordingKey) return;
 
+      if (e.key === 'Escape') {
+        if (document.querySelector('.custom-dropdown.open')) return;
+        const tip = document.getElementById('hud-floating-tooltip');
+        if (tip && tip.style.display === 'block') return;
+        const modalCloseOrder = [
+          ['preset-conflict-modal', 'btn-conflict-cancel'],
+          ['dialog-modal', 'btn-dialog-close'],
+          ['mission-editor-modal', 'btn-close-mission-editor'],
+          ['save-load-modal', 'btn-close-saveload'],
+          ['system-inspect-modal', 'btn-close-inspect'],
+          ['leaderboard-modal', 'btn-close-leaderboard'],
+          ['settings-modal', 'btn-close-settings'],
+          ['glossary-modal', 'btn-close-glossary'],
+          ['rwr-briefing-modal', 'btn-close-rwr-modal'],
+          ['abort-confirm-modal', 'btn-cancel-abort'],
+          ['pause-modal', 'btn-resume-sortie'],
+          ['preconfig-aircraft-modal', 'btn-close-preconfig'],
+          ['squadron-presets-modal', 'btn-close-sq-presets']
+        ];
+        for (const [modalId, closeBtnId] of modalCloseOrder) {
+          const modalEl = document.getElementById(modalId);
+          if (modalEl && modalEl.classList.contains('active')) {
+            const closeBtn = document.getElementById(closeBtnId);
+            if (closeBtn) {
+              e.preventDefault();
+              closeBtn.click();
+              return;
+            }
+          }
+        }
+      }
+
       const key = e.code || e.key;
       this.keysHeld[key] = true;
       this.keysHeld[e.key] = true;

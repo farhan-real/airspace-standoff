@@ -249,7 +249,7 @@ class PreconfigModalController {
   renderSubcategoryPills(categoryTemplates, acMap) {
     const bar = document.getElementById('preconfig-subcat-pills');
     if (!bar) return;
-    bar.innerHTML = '';
+    bar.replaceChildren();
 
     const defs = PreconfigModalController.SUBCATEGORIES[this.category];
     if (!defs) throw new Error(`Unknown preconfig category "${this.category}".`);
@@ -291,7 +291,7 @@ class PreconfigModalController {
     this.ensureModal();
     const grid = document.getElementById('preconfig-cards-grid');
     if (!grid) return;
-    grid.innerHTML = '';
+    grid.replaceChildren();
 
     const templates = this.pm.customLoadouts.getTemplates();
     const acMap = window.AIRCRAFT_CATALOG || {};

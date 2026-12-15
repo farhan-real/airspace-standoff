@@ -31,7 +31,7 @@ class ShelfAirframesRenderer {
   static renderFilteredAirframesGrid(shelfInstance, container, catFilter, q) {
     const grid = container.querySelector('#airframe-grid-items');
     if (!grid) return;
-    grid.innerHTML = '';
+    grid.replaceChildren();
 
     if (!window.AIRCRAFT_CATALOG) throw new Error('AIRCRAFT_CATALOG is not loaded.');
     if (!window.BehaviorCodex) throw new Error('BehaviorCodex is not loaded.');

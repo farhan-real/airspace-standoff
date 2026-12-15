@@ -11,7 +11,7 @@ class SimulationAtmosphereSystem {
       : {
           next: () => Math.random(),
           range: (min, max) => min + Math.random() * (max - min),
-          shuffle: (arr) => arr.slice().sort(() => Math.random() - 0.5)
+          shuffle: (arr) => arr.toSorted(() => Math.random() - 0.5)
         };
 
     const mapW = (window.CONFIG && window.CONFIG.THEATER_WIDTH_KM) || 150.0;

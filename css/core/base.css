@@ -55,7 +55,25 @@ html, body {
   height: 100%;
   width: 100%;
   position: fixed;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(168, 199, 250, 0.28);
+  color: #ffffff;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 html.pseudo-fullscreen,
@@ -112,6 +130,7 @@ body.pseudo-fullscreen #procurement-modal,
   justify-content: center;
   opacity: 0;
   pointer-events: none;
+  overscroll-behavior: contain;
   transition: opacity 0.16s var(--ease-m3);
   transform: translateZ(0);
   padding: 10px;
@@ -214,9 +233,26 @@ body.pseudo-fullscreen #procurement-modal,
 }
 
 .hud-btn:focus-visible,
-button:focus-visible {
-  outline: 2px solid rgba(168, 199, 250, 0.65);
-  outline-offset: 1px;
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(168, 199, 250, 0.75);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .hud-btn,
+  .hud-btn .btn-vector-ico {
+    transition-duration: 0.01ms !important;
+  }
+  .hud-btn:hover:not(:disabled) .btn-vector-ico,
+  .hud-btn:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 .is-android #hud-container .hud-banner,
