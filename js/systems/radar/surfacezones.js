@@ -49,7 +49,7 @@ class RadarSurfaceRenderer {
 
       ctx.save();
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-      ctx.lineWidth = Math.max(5, 7 * cam.zoom);
+      ctx.lineWidth = Math.max(5, Math.min(26, 7 * cam.zoom));
       ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(pN.x, pN.y); ctx.stroke();
 
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
@@ -200,7 +200,7 @@ class RadarSurfaceRenderer {
       }
       ctx.restore();
 
-      const vLen = (civ.speed || 0.78) * 18 * cam.zoom;
+      const vLen = Math.min(declutterMode ? 20 : 30, (civ.speed || 0.78) * 18 * Math.min(cam.zoom, 1.35));
       ctx.strokeStyle = isIdentified ? '#38bdf8' : '#f97316'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(civ.heading || 0) * vLen, py + Math.sin(civ.heading || 0) * vLen); ctx.stroke();
 

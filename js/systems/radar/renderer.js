@@ -19,6 +19,7 @@ class RadarRenderer {
     if (typeof RadarEnvironmentRenderer === 'undefined') throw new Error('RadarEnvironmentRenderer is not loaded.');
     if (typeof RadarSurfaceRenderer === 'undefined') throw new Error('RadarSurfaceRenderer is not loaded.');
     if (typeof RadarCombatRenderer === 'undefined') throw new Error('RadarCombatRenderer is not loaded.');
+    if (typeof RadarLabelPlacer === 'undefined') throw new Error('RadarLabelPlacer is not loaded.');
     if (typeof RadarContactsAuxRenderer === 'undefined') throw new Error('RadarContactsAuxRenderer is not loaded.');
     if (typeof RadarContactsRenderer === 'undefined') throw new Error('RadarContactsRenderer is not loaded.');
 
@@ -33,6 +34,7 @@ class RadarRenderer {
 
     this.cam = new RadarCameraController(this.canvas, 800, 500);
     this.fx = new RadarEffectsSystem(this.cam);
+    this.labels = new RadarLabelPlacer();
 
     this.inspectionDetectedSet = new Set();
     this._uplinkBannerEl = document.getElementById('radar-uplink-banner');
@@ -239,6 +241,8 @@ class RadarRenderer {
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
+    this.labels.beginFrame(w, h, this.zoom);
+
     RadarEnvironmentRenderer.drawGrid(ctx, this.cam, w, h);
     RadarEnvironmentRenderer.drawBaseCorridor(ctx, this.cam, w);
     RadarEnvironmentRenderer.drawClouds(ctx, this.cam, clouds, w, h);
@@ -246,15 +250,17 @@ class RadarRenderer {
     RadarSurfaceRenderer.drawSurface(ctx, this.cam, surface, commanderTeam, detectedSet, activeUnit, this.selectedTarget, w, this.declutterMode);
     RadarSurfaceRenderer.drawCivilianTraffic(ctx, this.cam, civilians, detectedSet, activeUnit, this.declutterMode, w);
 
-    RadarCombatRenderer.drawRadarLocks(ctx, this.cam, allied, hostiles, activeUnit, commanderTeam, detectedSet);
-    RadarCombatRenderer.drawSalvoCoordinations(ctx, this.cam, missiles, commanderTeam);
-    RadarCombatRenderer.drawMissiles(ctx, this.cam, missiles, commanderTeam, detectedSet, this.declutterMode);
+    RadarCombatRenderer.drawRadarLocks(ctx, this.cam, allied, hostiles, activeUnit, commanderTeam, detectedSet, this.declutterMode, this.selectedTarget, this.hoveredContact);
+    RadarCombatRenderer.drawMissileTrails(ctx, this.cam, missiles, commanderTeam, detectedSet, this.declutterMode, this.hoveredContact);
+    RadarCombatRenderer.drawSalvoCoordinations(ctx, this.cam, missiles, commanderTeam, this.declutterMode, activeUnit, this.selectedTarget, this.hoveredContact, this.labels);
 
-    RadarContactsAuxRenderer.drawGhostContacts(ctx, this.cam, ghosts, detectedSet, this.selectedTarget, activeUnit, this.zoom);
-    RadarContactsAuxRenderer.drawDecoyDrones(ctx, this.cam, decoys, detectedSet, commanderTeam, activeUnit);
+    RadarContactsAuxRenderer.drawGhostContacts(ctx, this.cam, ghosts, detectedSet, this.selectedTarget, activeUnit, this.zoom, this.declutterMode, this.labels);
+    RadarContactsAuxRenderer.drawDecoyDrones(ctx, this.cam, decoys, detectedSet, commanderTeam, activeUnit, this.declutterMode, this.labels);
 
-    RadarContactsRenderer.drawAircraft(ctx, this.cam, hostiles, 'hostile', activeUnit, this.selectedTarget, commanderTeam, detectedSet, w, this.declutterMode);
-    RadarContactsRenderer.drawAircraft(ctx, this.cam, allied, 'friendly', activeUnit, this.selectedTarget, commanderTeam, detectedSet, w, this.declutterMode);
+    RadarContactsRenderer.drawAircraft(ctx, this.cam, hostiles, 'hostile', activeUnit, this.selectedTarget, commanderTeam, detectedSet, w, this.declutterMode, this.hoveredContact, this.labels);
+    RadarContactsRenderer.drawAircraft(ctx, this.cam, allied, 'friendly', activeUnit, this.selectedTarget, commanderTeam, detectedSet, w, this.declutterMode, this.hoveredContact, this.labels);
+
+    RadarCombatRenderer.drawMissiles(ctx, this.cam, missiles, commanderTeam, detectedSet, this.declutterMode, this.hoveredContact, this.selectedTarget, this.labels);
 
     const isAttackMode = (window.Game.scenarioMode === 'ATTACK');
     const uplinkBannerEl = this._uplinkBannerEl;
@@ -310,6 +316,7 @@ class RadarRenderer {
       }
     }
 
+    this.labels.flush(ctx);
     this.fx.draw(ctx, 0.016);
   }
 }

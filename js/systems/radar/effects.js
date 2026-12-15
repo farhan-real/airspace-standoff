@@ -68,11 +68,12 @@ class RadarEffectsSystem {
       ctx.stroke();
     }
 
+    const zScale = Math.min(this.cam.zoom, 1.5);
     for (var j = this.shockwaves.length - 1; j >= 0; j--) {
       var sw = this.shockwaves[j];
-      sw.radius += 90 * dt * this.cam.zoom;
+      sw.radius += 90 * dt * zScale;
       sw.alpha -= 1.8 * dt;
-      if (sw.alpha <= 0 || sw.radius >= sw.maxRadius * this.cam.zoom) {
+      if (sw.alpha <= 0 || sw.radius >= sw.maxRadius * zScale) {
         this.shockwaves.splice(j, 1); continue;
       }
       var pos = this.cam.toScreen(sw.kmX, sw.kmY);
@@ -99,6 +100,7 @@ class RadarEffectsSystem {
     }
     ctx.globalAlpha = 1.0;
 
+    ctx.lineJoin = 'round';
     for (var m = this.floatingTexts.length - 1; m >= 0; m--) {
       var ft = this.floatingTexts[m];
       ft.life -= dt;
@@ -106,8 +108,11 @@ class RadarEffectsSystem {
       ft.y -= 2.0 * dt;
       var fPos = this.cam.toScreen(ft.x, ft.y);
       ctx.font = '700 11px "JetBrains Mono", ui-monospace, monospace';
-      ctx.fillStyle = ft.color;
       ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
+      ctx.lineWidth = 2.6;
+      ctx.strokeText(ft.text, fPos.x, fPos.y);
+      ctx.fillStyle = ft.color;
       ctx.fillText(ft.text, fPos.x, fPos.y);
     }
     ctx.globalAlpha = 1.0;

@@ -205,6 +205,7 @@ const CORE_ASSETS = [
   "./js/systems/radar/effects.js",
   "./js/systems/radar/engagement.js",
   "./js/systems/radar/environment.js",
+  "./js/systems/radar/labels.js",
   "./js/systems/radar/renderer.js",
   "./js/systems/radar/surfacezones.js",
   "./js/systems/simulation.js",
