@@ -6,7 +6,8 @@
   gap: 8px;
   min-width: 0;
   max-width: 100%;
-  overflow: hidden;
+  flex-shrink: 0;
+  overflow: clip;
   background: var(--md-surface-2);
   border: 1px solid var(--md-card-border);
   border-radius: 16px;
@@ -42,6 +43,7 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  flex-shrink: 0;
   height: clamp(170px, 27vh, 270px);
   height: clamp(170px, 27dvh, 270px);
   border: 1px solid var(--md-outline);
@@ -128,7 +130,7 @@
   flex-direction: column;
   gap: 6px;
   min-width: 0;
-  overflow: hidden;
+  overflow: clip;
   box-shadow: var(--md-card-shadow);
 }
 

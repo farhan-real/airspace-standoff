@@ -7,7 +7,7 @@
   gap: 8px;
   min-width: 0;
   max-width: 100%;
-  overflow: hidden;
+  overflow: clip;
   background: var(--md-surface-2);
   border: 1px solid var(--md-card-border);
   border-radius: 16px;
@@ -31,7 +31,7 @@
   max-height: 180px;
   overflow-y: auto;
   overflow-x: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior-x: contain;
 }
 
 .aar-roster-content.hidden {

@@ -61,15 +61,15 @@ class ModalDebriefTemplate {
 
             <div class="aar-timeline-container">
               <div class="aar-timeline-toggle-row">
-                <span class="strip-subhead" style="margin:0;">ENGAGEMENT TIMELINE</span>
-                <button id="btn-toggle-aar-timeline" class="hud-btn small">EXPAND TIMELINE</button>
+                <span class="strip-subhead" style="color: var(--color-ice-highlight); margin:0; border-bottom: none;">ENGAGEMENT TIMELINE</span>
+                <button type="button" id="btn-toggle-aar-timeline" class="hud-btn small">EXPAND TIMELINE</button>
               </div>
               <div id="aar-timeline-list" class="aar-timeline-content hidden"></div>
             </div>
           </div>
 
           <div class="after-action-footer">
-            <button id="btn-restart" class="scramble-btn" style="width:100%;">RETURN TO HANGAR</button>
+            <button type="button" id="btn-restart" class="scramble-btn" style="width:100%;">RETURN TO HANGAR</button>
           </div>
         </div>
       </div>`;
