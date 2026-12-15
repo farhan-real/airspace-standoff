@@ -17,7 +17,7 @@ class RadarContactsAuxRenderer {
     ctx.restore();
   }
 
-  static drawGhostContacts(ctx, cam, ghosts, detectedSet, selectedTarget, activeUnit, zoom) {
+  static drawGhostContacts(ctx, cam, ghosts, detectedSet, selectedTarget, activeUnit, zoom, declutterMode, labelPlacer) {
     if (!ghosts || ghosts.length === 0) return;
     ctx.save();
     for (const ghost of ghosts) {
@@ -28,12 +28,14 @@ class RadarContactsAuxRenderer {
       const isSelectedTarget = selectedTarget && selectedTarget.id === ghost.id;
       const alpha = (typeof ghost.dissolveAlpha === 'number') ? ghost.dissolveAlpha : 1.0;
 
+      if (labelPlacer) labelPlacer.addIcon(px, py, 9);
+
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
 
-      const vLen = (ghost.speed || 0.8) * 18 * zoom;
+      const vLen = Math.min(declutterMode ? 22 : 30, (ghost.speed || 0.8) * 18 * Math.min(zoom, 1.35));
       ctx.strokeStyle = ghost.isDissolving ? 'rgba(249, 115, 22, 0.4)' : '#f97316';
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
       ctx.moveTo(px, py);
       ctx.lineTo(px + Math.cos(ghost.heading || 0) * vLen, py + Math.sin(ghost.heading || 0) * vLen);
@@ -66,7 +68,26 @@ class RadarContactsAuxRenderer {
       const mch = 'M ' + (ghost.speed || 0.8).toFixed(2);
       const fl = 'FL' + Math.round((ghost.altFt || 28000) / 100);
 
-      if (!ghost.isDissolving) {
+      if (labelPlacer) {
+        if (!ghost.isDissolving) {
+          const l1 = RadarRenderer.cleanText('BOGEY' + distTag);
+          labelPlacer.enqueue(
+            px, py, isSelectedTarget ? 85 : 30, 'side', 'rgba(249, 115, 22, 0.40)', !isSelectedTarget,
+            l1, '700 10.5px "JetBrains Mono", ui-monospace, monospace', isSelectedTarget ? '#ffffff' : '#f97316',
+            declutterMode ? '' : RadarRenderer.cleanText(mch + ' ' + fl), '600 9.5px "JetBrains Mono", ui-monospace, monospace', '#94a3b8',
+            '', '', '',
+            'BOGEY', '', !isSelectedTarget
+          );
+        } else if (!declutterMode) {
+          labelPlacer.enqueue(
+            px, py, 20, 'side', 'rgba(148, 163, 184, 0.35)', true,
+            RadarRenderer.cleanText('FALSE ECHO' + distTag), '700 10px "JetBrains Mono", ui-monospace, monospace', '#94a3b8',
+            RadarRenderer.cleanText(ghost.ghostType || 'CLUTTER'), '600 9px "JetBrains Mono", ui-monospace, monospace', '#64748b',
+            '', '', '',
+            'ECHO', '', true
+          );
+        }
+      } else if (!ghost.isDissolving) {
         ctx.font = '700 11px "JetBrains Mono", ui-monospace, monospace';
         ctx.fillStyle = isSelectedTarget ? '#ffffff' : '#f97316';
         ctx.fillText(RadarRenderer.cleanText('BOGEY' + distTag), px + 13, py - 8);
@@ -86,7 +107,7 @@ class RadarContactsAuxRenderer {
     ctx.restore();
   }
 
-  static drawDecoyDrones(ctx, cam, decoys, detectedSet, commanderTeam, activeUnit) {
+  static drawDecoyDrones(ctx, cam, decoys, detectedSet, commanderTeam, activeUnit, declutterMode, labelPlacer) {
     if (!decoys || decoys.length === 0) return;
     const is2P = Boolean(window.Game && window.Game.playerMode === '2P');
     ctx.save();
@@ -97,6 +118,8 @@ class RadarContactsAuxRenderer {
       const px = pos.x;
       const py = pos.y;
       const isIdentified = is2P || decoy.isIdentifiedBy(commanderTeam);
+
+      if (labelPlacer) labelPlacer.addIcon(px, py, 9);
 
       ctx.save();
       ctx.translate(px, py);
@@ -126,7 +149,33 @@ class RadarContactsAuxRenderer {
       const mch = 'M ' + (decoy.speed || 0.8).toFixed(2);
       const fl = 'FL' + Math.round((decoy.altFt || 30000) / 100);
 
-      if (isFriendly) {
+      if (labelPlacer) {
+        const f1 = '700 10.5px "JetBrains Mono", ui-monospace, monospace';
+        const f2 = '600 9.5px "JetBrains Mono", ui-monospace, monospace';
+        if (isFriendly) {
+          labelPlacer.enqueue(
+            px, py, 30, 'side', 'rgba(192, 132, 252, 0.40)', true,
+            RadarRenderer.cleanText(declutterMode ? 'DECOY' : ('DECOY ' + decoy.mirroredModel + distTag)), f1, '#c084fc',
+            '', '', '', '', '', '',
+            'DECOY', '', true
+          );
+        } else if (!isIdentified) {
+          labelPlacer.enqueue(
+            px, py, 32, 'side', 'rgba(249, 115, 22, 0.40)', true,
+            RadarRenderer.cleanText('BOGEY' + distTag), f1, '#f97316',
+            declutterMode ? '' : RadarRenderer.cleanText(mch + ' ' + fl), f2, '#94a3b8',
+            '', '', '',
+            'BOGEY', '', true
+          );
+        } else {
+          labelPlacer.enqueue(
+            px, py, 30, 'side', 'rgba(244, 63, 94, 0.40)', true,
+            RadarRenderer.cleanText(declutterMode ? 'DECOY' : ('DECOY ' + decoy.mirroredModel + distTag)), f1, '#f43f5e',
+            '', '', '', '', '', '',
+            'DECOY', '', true
+          );
+        }
+      } else if (isFriendly) {
         ctx.font = '700 10.5px "JetBrains Mono", ui-monospace, monospace';
         ctx.fillStyle = '#c084fc';
         ctx.fillText(RadarRenderer.cleanText('DECOY ' + decoy.mirroredModel + distTag), px + 13, py - 3);

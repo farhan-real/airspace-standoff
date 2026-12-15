@@ -14,7 +14,7 @@ class RadarCameraController {
     this.cssHeight = cssHeight;
     this.zoom = 1.0;
     this.minZoom = 0.65;
-    this.maxZoom = 4.0;
+    this.maxZoom = 8.0;
     this.panX = 0;
     this.panY = 0;
     this.trackingUnit = null;

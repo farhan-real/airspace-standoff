@@ -106,7 +106,7 @@ function getManualControlsContent() {
           <tr>
             <td><b>Radar Declutter Mode</b></td>
             <td><span class="manual-key-badge">${kDec}</span></td>
-            <td>Toggles compact radar contact labels on/off to declutter busy engagements.</td>
+            <td>Toggles compact radar labels, distance-first missile tags, and reduced lock/vector clutter for busy engagements.</td>
           </tr>
           <tr>
             <td><b>Ground Target Overlay</b></td>
@@ -198,7 +198,7 @@ function getManualControlsContent() {
     <div class="ge-card">
       <ul style="list-style:none;padding-left:0;font-size:0.74rem;line-height:1.65;">
         <li style="margin-bottom:6px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Direct Pan:</b> Click/touch and drag across the radar scope to freely pan across the theater grid.</li>
-        <li style="margin-bottom:6px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Zoom:</b> Scroll mouse wheel or pinch with two fingers on touchscreen devices to smoothly zoom between 0.65&times; and 4.0&times; magnification.</li>
+        <li style="margin-bottom:6px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Zoom:</b> Scroll mouse wheel or pinch with two fingers on touchscreen devices to smoothly zoom between 0.65&times; and 8.0&times; magnification.</li>
         <li style="margin-bottom:6px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Target Selection:</b> Tap any aircraft or surface installation directly on the radar scope to acquire a target solution.</li>
         <li style="margin-bottom:6px;"><img src="icons/chevron.svg" width="8" height="8" alt=">" class="manual-chevron-ico"> <b>Mobile Steering Overlay:</b> In landscape touch mode, large on-screen steering buttons appear at the lower right corner for continuous high-G banking.</li>
       </ul>
