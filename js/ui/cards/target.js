@@ -9,7 +9,6 @@ class PylonTargetSolution {
 
     const nameSpan = targetBox.querySelector('#tsb-target-name');
     const distSpan = targetBox.querySelector('#tsb-target-dist');
-    const specsBtn = targetBox.querySelector('#tsb-target-specs-btn');
     const gridDiv = targetBox.querySelector('#tsb-target-grid');
     const emptyPrompt = targetBox.querySelector('#tsb-target-empty-prompt');
     const altB = targetBox.querySelector('#tsb-alt');
@@ -110,31 +109,12 @@ class PylonTargetSolution {
         typeB.style.color = isStale ? '#fb7185' : (isKnown ? (isHostile ? '#f26d7d' : (isCiv ? '#c2d9fc' : '#f8fafc')) : '#f2a66e');
       }
 
-      if (specsBtn) {
-        if (!isKnown) specsBtn.classList.add('hidden');
-        else if (validTarget.isCivilian) {
-          specsBtn.classList.remove('hidden');
-          specsBtn.setAttribute('data-inspect-type', 'civilian');
-          specsBtn.setAttribute('data-inspect-id', validTarget.flightCode || 'PACIFIC-412');
-        } else if (validTarget.type) {
-          specsBtn.classList.remove('hidden');
-          specsBtn.setAttribute('data-inspect-type', 'surface');
-          specsBtn.setAttribute('data-inspect-id', validTarget.type);
-        } else if (validTarget.spec && validTarget.spec.id) {
-          specsBtn.classList.remove('hidden');
-          specsBtn.setAttribute('data-inspect-type', 'airframe');
-          specsBtn.setAttribute('data-inspect-id', validTarget.spec.id);
-        } else {
-          specsBtn.classList.add('hidden');
-        }
-      }
       if (gridDiv) gridDiv.classList.remove('hidden');
       if (emptyPrompt) emptyPrompt.classList.add('hidden');
     } else {
       targetBox.className = 'target-solution-box no-target';
       if (nameSpan) { nameSpan.textContent = 'TARGET: NONE'; nameSpan.style.color = '#9aa0ad'; }
       if (distSpan) { distSpan.textContent = '-- km'; distSpan.style.color = '#a8c7fa'; }
-      if (specsBtn) specsBtn.classList.add('hidden');
       if (gridDiv) gridDiv.classList.add('hidden');
       if (emptyPrompt) emptyPrompt.classList.remove('hidden');
     }

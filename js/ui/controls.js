@@ -126,12 +126,13 @@ class ControlsSystem {
   }
 
   initMobileControls() {
-    const openFleetBtn = document.getElementById('btn-mobile-open-fleet');
     const closeFleetBtn = document.getElementById('btn-close-fleet-drawer');
     const fleetPane = document.getElementById('pane-fleet');
 
-    if (openFleetBtn) openFleetBtn.onclick = () => { if (fleetPane) { fleetPane.classList.toggle('drawer-open'); this.game.avionics.renderFlightRoster(); } };
-    if (closeFleetBtn) closeFleetBtn.onclick = () => { if (fleetPane) fleetPane.classList.remove('drawer-open'); };
+    if (closeFleetBtn) closeFleetBtn.onclick = () => {
+      if (fleetPane) fleetPane.classList.remove('drawer-open');
+      this.syncFleetToggleButton();
+    };
 
     const bindSteer = (btn, code) => {
       if (!btn) return;
@@ -150,21 +151,19 @@ class ControlsSystem {
     const audioBtn = document.getElementById('btn-audio-toggle');
     if (audioBtn) audioBtn.onclick = () => { audioBtn.textContent = AudioSys.toggle() ? 'AUDIO: ON' : 'AUDIO: OFF'; };
     const fleetToggleBtn = document.getElementById('btn-toggle-fleet-pane');
-    if (fleetToggleBtn) fleetToggleBtn.onclick = () => this.toggleFleetPanel();
-    const fleetCollapseBtn = document.getElementById('btn-collapse-fleet-desktop');
-    if (fleetCollapseBtn) fleetCollapseBtn.onclick = () => this.toggleFleetPanel();
-    const fleetExpandBtn = document.getElementById('btn-expand-fleet-desktop');
-    if (fleetExpandBtn) fleetExpandBtn.onclick = () => this.toggleFleetPanel();
-
-    const inspectCraftBtn = document.getElementById('btn-inspect-active-unit');
-    if (inspectCraftBtn) {
-      inspectCraftBtn.onclick = (e) => {
-        e.stopPropagation();
-        if (this.game.activeUnit && this.game.activeUnit.spec && window.openSystemInspectModal) {
-          window.openSystemInspectModal('airframe', this.game.activeUnit.spec.id);
-        }
+    if (fleetToggleBtn) {
+      let isTouchScroll = false;
+      fleetToggleBtn.addEventListener('touchstart', () => { isTouchScroll = false; }, { passive: true });
+      fleetToggleBtn.addEventListener('touchmove', () => { isTouchScroll = true; }, { passive: true });
+      fleetToggleBtn.onclick = () => {
+        if (isTouchScroll) return;
+        this.toggleFleetPanel();
       };
     }
+    const fleetCollapseBtn = document.getElementById('btn-collapse-fleet-desktop');
+    if (fleetCollapseBtn) fleetCollapseBtn.onclick = () => this.toggleFleetPanel();
+    this.syncFleetToggleButton();
+    window.addEventListener('resize', () => this.syncFleetToggleButton());
 
     const slider = document.getElementById('engine-slider');
     if (slider) {
@@ -289,23 +288,32 @@ class ControlsSystem {
     this.game.firePylon(u, pIdx, this.game.selectedTarget);
   }
 
+  syncFleetToggleButton() {
+    const btn = document.getElementById('btn-toggle-fleet-pane');
+    if (!btn) return;
+    const workspace = document.getElementById('cockpit-workspace');
+    const fleetPane = document.getElementById('pane-fleet');
+    const isOpen = (window.innerWidth <= 1024)
+      ? Boolean(fleetPane && fleetPane.classList.contains('drawer-open'))
+      : Boolean(workspace && !workspace.classList.contains('fleet-collapsed'));
+    btn.textContent = isOpen ? 'FLEET: ON' : 'FLEET: OFF';
+    btn.classList.toggle('highlight', isOpen);
+  }
+
   toggleFleetPanel() {
     const workspace = document.getElementById('cockpit-workspace');
     const fleetPane = document.getElementById('pane-fleet');
-    const btn = document.getElementById('btn-toggle-fleet-pane');
     if (window.innerWidth <= 1024 && fleetPane) {
       const opening = !fleetPane.classList.contains('drawer-open');
       fleetPane.classList.toggle('drawer-open', opening);
+      this.syncFleetToggleButton();
       if (opening && this.game.avionics) this.game.avionics.renderFlightRoster();
       if (typeof AudioSys !== 'undefined') AudioSys.playClick();
       return;
     }
     if (!workspace) return;
     const collapsed = workspace.classList.toggle('fleet-collapsed');
-    if (btn) {
-      btn.textContent = collapsed ? 'FLEET: OFF' : 'FLEET: ON';
-      btn.classList.toggle('highlight', !collapsed);
-    }
+    this.syncFleetToggleButton();
     if (!collapsed && this.game.avionics) this.game.avionics.renderFlightRoster();
     if (this.game.radar && typeof this.game.radar.resize === 'function') {
       requestAnimationFrame(() => this.game.radar.resize());

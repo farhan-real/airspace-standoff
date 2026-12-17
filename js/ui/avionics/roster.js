@@ -77,6 +77,9 @@ class AvionicsRosterDisplay {
             this.ui.updateActiveUnitMFD();
             if (typeof AudioSys !== 'undefined') AudioSys.playClick();
             if (fleetPane) fleetPane.classList.remove('drawer-open');
+            if (this.game.controls && typeof this.game.controls.syncFleetToggleButton === 'function') {
+              this.game.controls.syncFleetToggleButton();
+            }
           }
         };
 

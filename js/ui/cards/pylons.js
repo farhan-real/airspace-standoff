@@ -1,6 +1,6 @@
 /**
  * AIRSPACE STANDOFF: Weapon Pylon Bay & Stores Management System
- * Displays weapon name exclusively on the top row, with ammo count, station tag, and specs on a new line.
+ * Displays weapon name exclusively on the top row, with ammo count and station tag on a new line.
  */
 
 class PylonBayRenderer {
@@ -60,7 +60,7 @@ class PylonBayRenderer {
         targetCard.innerHTML = `
           <div class="tsb-header">
             <span id="tsb-target-name">TARGET: NONE</span>
-            <div style="display:flex;align-items:center;gap:6px;"><span id="tsb-target-dist" class="tsb-dist">-- km</span><button type="button" id="tsb-target-specs-btn" class="spec-inspect-btn small hidden">SPECS</button></div>
+            <span id="tsb-target-dist" class="tsb-dist">-- km</span>
           </div>
           <div id="tsb-target-grid" class="tsb-grid hidden"><div>ALTITUDE: <b id="tsb-alt">--</b></div><div>AIRSPEED: <b id="tsb-speed">--</b></div><div>ARMOR: <b id="tsb-hp">--</b></div><div>CLASSIFICATION: <b id="tsb-type">--</b></div></div>
           <div id="tsb-target-empty-prompt" class="tsb-empty">NO TARGET LOCKED &bull; TAP RADAR CONTACT TO TARGET</div>
@@ -112,7 +112,6 @@ class PylonBayRenderer {
                   <span class="pylon-ammo-counter mob-pylon-cap">${item.ammo}/${item.maxAmmo}</span>
                   <span class="pylon-station-tag ${stationClass}">[${stationLabel}]</span>
                 </div>
-                <button type="button" class="micro-spec-btn" data-inspect-type="weapon" data-inspect-id="${w.id}">SPECS</button>
               </div>
               <div class="mob-pylon-prob-row">
                 <span class="mob-pylon-sub">${w.rangeKm || 0}km &bull; ${w.damagePerBurst || w.damage || 2}HP</span>
@@ -131,7 +130,6 @@ class PylonBayRenderer {
                   <span class="pylon-ammo-counter">${item.ammo} / ${item.maxAmmo}</span>
                   <span class="pylon-station-tag ${stationClass}">[${stationLabel}]</span>
                 </div>
-                <button type="button" class="pylon-inspect-btn small" data-inspect-type="weapon" data-inspect-id="${w.id}">SPECS</button>
               </div>
               <div class="pylon-sub-row">
                 <span class="pylon-seeker-tag">${w.rangeKm || 0}km &bull; <b style="color:#ffb830;">${w.damagePerBurst || w.damage || 2} HP</b></span>

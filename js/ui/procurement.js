@@ -128,8 +128,8 @@ class ProcurementManager {
 
   initInspectListeners() {
     document.addEventListener('click', (e) => {
-      const btn = e.target.closest('.gun-inspect-btn, .spec-inspect-btn, .pylon-inspect-btn, .micro-spec-btn');
-      if (btn) {
+      const btn = e.target.closest('.spec-inspect-btn');
+      if (btn && !btn.closest('#hud-container')) {
         e.preventDefault(); e.stopPropagation();
         const type = btn.getAttribute('data-inspect-type');
         const id = btn.getAttribute('data-inspect-id');

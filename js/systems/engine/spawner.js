@@ -240,6 +240,11 @@ class SortieSpawner {
       game.radar.resetCamera();
       game.radar.syncControlButtons();
     }
+    const fleetPane = document.getElementById('pane-fleet');
+    if (fleetPane) fleetPane.classList.remove('drawer-open');
+    if (game.controls && typeof game.controls.syncFleetToggleButton === 'function') {
+      game.controls.syncFleetToggleButton();
+    }
     game.avionics.renderFlightRoster();
     game.avionics.updateActiveUnitMFD();
     if (game.inspection) game.inspection.beginMission(game.inspectionModeEnabled);

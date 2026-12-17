@@ -50,6 +50,39 @@
 
 .mfd-callsign-row b { color: var(--color-cyan); font-family: var(--font-dotdigital); font-weight: 700; }
 
+.health-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.56rem;
+  font-family: var(--font-untitled-sans);
+  color: var(--color-moon-mist);
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+#mfd-hp-val {
+  font-size: 0.62rem;
+  font-family: var(--font-dotdigital);
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.health-bar-frame {
+  height: 6px;
+  background: var(--md-well);
+  border: none;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.health-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--color-green);
+  transition: width 0.15s ease, background-color 0.15s ease;
+}
+
 .coffin-indicator {
   background: rgba(0, 229, 255, 0.16);
   color: var(--color-cyan);
