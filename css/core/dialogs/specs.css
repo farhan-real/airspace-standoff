@@ -298,9 +298,7 @@
 
 .inspect-action-btn:hover { transform: translateY(-1px); }
 
-.spec-inspect-btn,
-.gun-inspect-btn,
-.pylon-inspect-btn {
+.spec-inspect-btn {
   background: var(--md-surface-3);
   border: none;
   color: var(--md-primary);
@@ -317,9 +315,7 @@
   flex-shrink: 0;
 }
 
-.spec-inspect-btn:hover,
-.gun-inspect-btn:hover,
-.pylon-inspect-btn:hover {
+.spec-inspect-btn:hover {
   background: var(--glass-3d-btn-bg-hover);
   color: #ffffff;
   border-color: var(--color-cyan);

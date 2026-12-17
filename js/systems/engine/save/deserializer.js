@@ -273,8 +273,15 @@ class SaveGameDeserializer {
     const clockEl = document.getElementById('mission-clock');
     if (clockEl) clockEl.textContent = game.simulation.getElapsedTimeString();
 
+    const fleetPane = document.getElementById('pane-fleet');
+    if (fleetPane) fleetPane.classList.remove('drawer-open');
+    if (game.controls && typeof game.controls.syncFleetToggleButton === 'function') {
+      game.controls.syncFleetToggleButton();
+    }
+
     if (game.avionics) {
       game.avionics._cachedTexts = {};
+      game.avionics._cachedStyles = {};
       game.avionics.rosterDisplay.cachedRosterIds = '';
       if (game.deckManager) {
         game.deckManager.maneuverDeck.currentUnitId = null;

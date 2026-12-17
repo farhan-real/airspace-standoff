@@ -92,44 +92,6 @@
   border-color: rgba(168, 199, 250, 0.35);
 }
 
-.fleet-expand-tab {
-  display: none;
-  position: absolute;
-  top: 50%;
-  left: 8px;
-  transform: translateY(-50%);
-  z-index: 11;
-  background: #111319;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: var(--radius-pill);
-  color: var(--md-on-primary-container);
-  font-family: var(--font-dotdigital);
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  padding: 7px 11px 7px 9px;
-  gap: 5px;
-  align-items: center;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
-}
-
-.fleet-expand-tab:hover {
-  background: var(--md-primary-container);
-  border-color: rgba(168, 199, 250, 0.40);
-  color: #ffffff;
-}
-
-.cockpit-workspace.fleet-collapsed .fleet-expand-tab {
-  display: inline-flex;
-}
-
-html.safe-zone-on .cockpit-workspace.fleet-collapsed .fleet-expand-tab,
-body.safe-zone-on .cockpit-workspace.fleet-collapsed .fleet-expand-tab {
-  left: max(8px, var(--safe-left, 0px));
-}
-
 .mobile-steering-overlay {
   display: none;
   position: absolute;
@@ -231,8 +193,7 @@ body.has-touch .mobile-steering-overlay,
     width: 100% !important;
   }
 
-  .fleet-collapse-btn,
-  .fleet-expand-tab {
+  .fleet-collapse-btn {
     display: none !important;
   }
 

@@ -1,5 +1,7 @@
 /* sw.js - AIRSPACE STANDOFF Automatic Network-First Service Worker with Offline Cache Fallback */
 
+// Avoid bumping the cache version - changing CACHE_NAME discards the entire cache
+// and reloads all files instead of only the changed files tracked via asset-manifest.json.
 const CACHE_NAME = 'airspace-standoff-app-v14';
 const FONT_CACHE = 'airspace-standoff-fonts-v1';
 

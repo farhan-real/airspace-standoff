@@ -328,19 +328,6 @@
   font-family: var(--font-dotdigital);
 }
 
-.micro-spec-btn {
-  background: var(--glass-3d-btn-bg);
-  border: 1px solid var(--glass-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  color: var(--theme-accent);
-  font-family: var(--font-untitled-sans);
-  font-size: 0.54rem;
-  font-weight: 600;
-  padding: 1px 5px;
-  border-radius: var(--radius-badge);
-  cursor: pointer;
-}
-
 .mob-fire-btn {
   width: 100% !important;
   padding: 3px 6px !important;

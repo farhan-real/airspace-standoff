@@ -31,7 +31,6 @@ class AutocannonBayRenderer {
             <span id="gun-ui-ammo" class="mob-pylon-cap" style="flex-shrink:0;">${activeUnit.gunAmmo} RDS</span>
           </div>
           <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
-            <button type="button" class="micro-spec-btn" data-inspect-type="gun" data-inspect-id="${gun.id}">SPECS</button>
             <button type="button" id="btn-fire-cannon-manual" class="btn-fire-pylon mob-fire-btn" style="width:auto;min-width:76px;">BURST</button>
           </div>
         </div>
@@ -50,7 +49,6 @@ class AutocannonBayRenderer {
             <span id="gun-ui-name" style="color:#f8fafc;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0;">${gunName}${podTag}</span>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            <button type="button" class="gun-inspect-btn small" data-inspect-type="gun" data-inspect-id="${gun.id}">SPECS</button>
             <span id="gun-ui-ammo" class="gun-ammo-tag" style="color:#7cdca6;font-family:var(--font-dotdigital);font-weight:700;">${activeUnit.gunAmmo} RDS</span>
           </div>
         </div>

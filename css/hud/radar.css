@@ -175,37 +175,6 @@ body.safe-zone-on .radar-bottom-controls-dock {
   min-width: 80px;
 }
 
-#btn-mobile-open-fleet.fleet-btn {
-  display: none;
-  height: 34px;
-  box-sizing: border-box;
-  background: var(--md-surface-2);
-  border: 1px solid var(--md-outline);
-  color: #ffffff;
-  font-family: var(--font-untitled-sans);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  min-width: 66px;
-  padding: 0 12px;
-  border-radius: var(--radius-pill);
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.14s var(--ease-m3);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-#btn-mobile-open-fleet.fleet-btn:hover {
-  background: var(--glass-3d-btn-bg-hover);
-  border-color: var(--theme-accent);
-  transform: translateY(-1px);
-}
-
-@media (max-width: 1024px) {
-  #btn-mobile-open-fleet.fleet-btn { display: inline-flex !important; }
-}
 .mobile-steering-overlay {
   display: flex;
   position: absolute;

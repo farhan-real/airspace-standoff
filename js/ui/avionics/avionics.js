@@ -28,11 +28,13 @@ class AvionicsUI {
       leadTag: document.getElementById('mfd-lead-tag'),
       aceTag: document.getElementById('mfd-ace-tag'),
       rtbBtn: document.getElementById('btn-rtb-rearm'),
+      hpValEl: document.getElementById('mfd-hp-val'),
+      hpFillEl: document.getElementById('mfd-hp-fill'),
+      hpBarEl: document.getElementById('mfd-hp-bar'),
       stressValEl: document.getElementById('mfd-stress-val'),
       stressFillEl: document.getElementById('mfd-stress-fill'),
       glocEl: document.getElementById('gloc-badge'),
       stressWarnEl: document.getElementById('stress-warning-badge'),
-      inspectUnitBtn: document.getElementById('btn-inspect-active-unit'),
       slider: document.getElementById('engine-slider'),
       alphaLabel: document.getElementById('alpha-val'),
       hudSpdMain: document.getElementById('hud-speed-main'),
@@ -42,6 +44,7 @@ class AvionicsUI {
       hudAltArrow: document.getElementById('hud-alt-arrow'),
       hudVsi: document.getElementById('hud-vsi'),
       hudCallsign: document.getElementById('hud-unit-callsign'),
+      hudHpTag: document.getElementById('hud-hp-tag'),
       hudModel: document.getElementById('hud-unit-model'),
       hudCardinal: document.getElementById('hud-hdg-cardinal'),
       hudDeg: document.getElementById('hud-hdg-deg'),
@@ -128,14 +131,22 @@ class AvionicsUI {
 
   getLoadColor(wr) { return wr <= 0.35 ? '#a8c7fa' : (wr <= 0.60 ? '#7cdca6' : (wr <= 0.80 ? '#f2a66e' : '#f26d7d')); }
   getStressColor(s) { return s <= 0.30 ? '#7cdca6' : (s <= 0.65 ? '#f2a66e' : '#f26d7d'); }
+  getHpColor(hp, maxHp) {
+    if (hp <= 0.05) return '#f26d7d';
+    const ratio = hp / Math.max(1, maxHp || 1);
+    if (hp <= 1.05 || ratio <= 0.34) return '#f26d7d';
+    if (ratio <= 0.67) return '#f2a66e';
+    return '#7cdca6';
+  }
 
   updateActiveUnitMFD() {
     const u = this.game.activeUnit;
     const {
       nameEl, callsignValEl, coffinTag, leadTag, aceTag, rtbBtn,
-      stressValEl, stressFillEl, glocEl, stressWarnEl, inspectUnitBtn,
+      hpValEl, hpFillEl, hpBarEl,
+      stressValEl, stressFillEl, glocEl, stressWarnEl,
       slider, alphaLabel, hudSpdMain, hudSpdArrow, hudSpdSub,
-      hudAltMain, hudAltArrow, hudVsi, hudCallsign, hudModel,
+      hudAltMain, hudAltArrow, hudVsi, hudCallsign, hudHpTag, hudModel,
       hudCardinal, hudDeg, hudEturn, hudWr
     } = this.getMfdEls();
 
@@ -146,12 +157,25 @@ class AvionicsUI {
       if (coffinTag) coffinTag.classList.add('hidden');
       if (leadTag) leadTag.classList.add('hidden');
       if (aceTag) aceTag.classList.add('hidden');
+      this.setFastText(hpValEl, 'hpVal', '0 / 0 HP');
+      this.setFastColor(hpValEl, 'hpValCol', '#9aa0ad');
+      if (hpFillEl) {
+        if (this._cachedStyles.hpFillW !== '0%') {
+          this._cachedStyles.hpFillW = '0%';
+          hpFillEl.style.width = '0%';
+        }
+      }
+      if (hpBarEl && this._cachedStyles.hpAria !== '0') {
+        this._cachedStyles.hpAria = '0';
+        hpBarEl.setAttribute('aria-valuenow', '0');
+      }
+      this.setFastText(hudHpTag, 'hudHp', '--/-- HP');
+      this.setFastColor(hudHpTag, 'hudHpCol', '#9aa0ad');
       this.setFastText(stressValEl, 'stress', '0.00');
       if (stressValEl) stressValEl.style.color = '#9aa0ad';
       if (stressFillEl) stressFillEl.style.width = '0%';
       if (glocEl) glocEl.classList.add('hidden');
       if (stressWarnEl) stressWarnEl.classList.add('hidden');
-      if (inspectUnitBtn) inspectUnitBtn.classList.add('hidden');
       if (this.game.deckManager) {
         this.game.deckManager.renderManeuverHand(null);
         this.game.deckManager.renderPylonBay(null, null);
@@ -171,11 +195,30 @@ class AvionicsUI {
     if (coffinTag) coffinTag.classList.toggle('hidden', !u.isCoffin);
     if (leadTag) leadTag.classList.toggle('hidden', !(u.isFlightLead && !u.isAce));
     if (aceTag) aceTag.classList.toggle('hidden', !u.isAce);
-    if (inspectUnitBtn) {
-      inspectUnitBtn.classList.remove('hidden');
-      inspectUnitBtn.setAttribute('data-inspect-type', 'airframe');
-      inspectUnitBtn.setAttribute('data-inspect-id', u.spec ? u.spec.id : '');
+
+    const displayHp = Math.max(1, Math.round(u.hp));
+    const maxHp = Math.max(1, Math.round(u.maxHp || 1));
+    const hpPct = Math.max(0, Math.min(100, Math.round((u.hp / maxHp) * 100)));
+    const hpColor = this.getHpColor(u.hp, maxHp);
+    this.setFastText(hpValEl, 'hpVal', `${displayHp} / ${maxHp} HP`);
+    this.setFastColor(hpValEl, 'hpValCol', hpColor);
+    if (hpFillEl) {
+      const nextHpW = `${hpPct}%`;
+      if (this._cachedStyles.hpFillW !== nextHpW) {
+        this._cachedStyles.hpFillW = nextHpW;
+        hpFillEl.style.width = nextHpW;
+      }
+      if (this._cachedStyles.hpFillBg !== hpColor) {
+        this._cachedStyles.hpFillBg = hpColor;
+        hpFillEl.style.backgroundColor = hpColor;
+      }
     }
+    if (hpBarEl && this._cachedStyles.hpAria !== String(hpPct)) {
+      this._cachedStyles.hpAria = String(hpPct);
+      hpBarEl.setAttribute('aria-valuenow', String(hpPct));
+    }
+    this.setFastText(hudHpTag, 'hudHp', `${displayHp}/${maxHp} HP`);
+    this.setFastColor(hudHpTag, 'hudHpCol', hpColor);
 
     const machNum = u.speed || 0.85;
     const sOpt = u.getOptimalCornerSpeed();

@@ -219,7 +219,6 @@
     </aside>
     <main class="radar-viewport pane-item active" id="pane-radar">
       <canvas id="radar-canvas"></canvas>
-      <button type="button" id="btn-expand-fleet-desktop" class="fleet-expand-tab" title="Expand Squadron &amp; Log Sidebar [H]" aria-label="Expand fleet sidebar"><img src="icons/arrowright.svg" width="11" height="11" alt="Expand"><span>FLEET</span></button>
       <div class="radar-flight-hud" id="radar-flight-hud">
         <div class="rfh-panel rfh-alt" title="Flight Level Altitude &amp; Vertical Speed Indicator">
           <span class="rfh-label">ALTITUDE</span>
@@ -232,7 +231,10 @@
           <span id="hud-speed-sub" class="rfh-sub">0 km/h</span>
         </div>
         <div class="rfh-panel rfh-center rfh-details" title="Aircraft, Heading &amp; Turn Performance">
-          <div class="rfh-center-top"><span id="hud-unit-callsign" class="rfh-cs">NO AIRCRAFT SELECTED</span><span id="hud-unit-model" class="rfh-model">--</span></div>
+          <div class="rfh-center-top">
+            <div class="rfh-cs-row"><span id="hud-unit-callsign" class="rfh-cs">NO AIRCRAFT SELECTED</span><span id="hud-hp-tag" class="rfh-hp-pill">--/-- HP</span></div>
+            <span id="hud-unit-model" class="rfh-model">--</span>
+          </div>
           <div class="rfh-compass-strip">
             <span id="hud-hdg-cardinal" class="rfh-cardinal">N</span>
             <span id="hud-hdg-deg" class="rfh-deg">000&deg;</span>
@@ -254,7 +256,6 @@
           <button id="cam-btn-declutter" class="cam-btn declutter-btn prominent-cam-btn">DECLUTTER: OFF</button>
           <button id="cam-btn-ground" class="cam-btn ground-toggle-btn prominent-cam-btn">GROUND: OFF</button>
         </div>
-        <button type="button" id="btn-mobile-open-fleet" class="cam-btn fleet-btn prominent-cam-btn">FLEET</button>
       </div>
       <div class="mobile-steering-overlay">
         <button id="mobile-steer-left" class="mobile-steer-btn">&lt; TURN LEFT</button>
@@ -291,7 +292,6 @@
           <div class="unit-title" id="mfd-unit-name">NO AIRCRAFT SELECTED</div>
           <div style="display:flex;gap:4px;">
             <span id="mfd-coffin-tag" class="coffin-indicator hidden">COFFIN INTERFACE</span>
-            <button id="btn-inspect-active-unit" class="spec-inspect-btn small hidden" data-inspect-type="airframe" data-inspect-id="">SPECS</button>
           </div>
         </div>
         <div id="mfd-callsign-row" class="mfd-callsign-row">
@@ -300,6 +300,13 @@
             <span id="mfd-lead-tag" class="lead-indicator hidden">FLIGHT LEAD</span>
             <span id="mfd-ace-tag" class="ace-indicator hidden"><img src="icons/diamond.svg" width="9" height="9" alt="Ace" style="vertical-align:middle;margin-right:2px;">LEAD PILOT</span>
           </div>
+        </div>
+        <div class="health-container" id="mfd-health-box">
+          <div class="health-label-row">
+            <span>HULL INTEGRITY:</span>
+            <span id="mfd-hp-val">-- / -- HP</span>
+          </div>
+          <div class="health-bar-frame" id="mfd-hp-bar" role="progressbar" aria-label="Aircraft hull integrity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="mfd-hp-fill" class="health-bar-fill"></div></div>
         </div>
         <span id="selected-target-info" style="display:none;">TARGET: NONE</span>
         <div class="throttle-quadrant" id="throttle-quadrant" title="Engine Thrust Setting">
