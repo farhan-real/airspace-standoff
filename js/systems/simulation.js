@@ -29,6 +29,16 @@ class SimulationSystem {
     this._satelliteUplinkAnnouncedBlue = false;
     this.victoryDelayTimer = 0.0;
     this.pendingGameOver = null;
+    this._clockEl = null;
+    this._lastClockText = '';
+    this._hostileSurfaceTargets = [];
+    this._blueDecoys = [];
+    this._redDecoys = [];
+    this._alliedSurfaceTargets = [];
+    this._hostileSurfaceTargetsAir = [];
+    this._emptyList = [];
+    this._incomingByTarget = new Map();
+    this._incomingListsPool = [];
     this.initWeatherClouds();
   }
 
@@ -91,6 +101,7 @@ class SimulationSystem {
     document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
     const btn = document.getElementById(this.isPaused ? 'btn-time-pause' : `btn-time-${this.timeWarp}x`);
     if (btn) btn.classList.add('active');
+    if (this.game && typeof this.game.wakeLoop === 'function') this.game.wakeLoop();
   }
 
   togglePause() {
@@ -130,29 +141,50 @@ class SimulationSystem {
     const dt = realDt * this.timeWarp;
     this.elapsedTimeSec += dt;
 
-    const clockEl = document.getElementById('mission-clock');
-    if (clockEl) clockEl.textContent = this.getElapsedTimeString();
+    if (!this._clockEl) this._clockEl = document.getElementById('mission-clock');
+    if (this._clockEl) {
+      const clockText = this.getElapsedTimeString();
+      if (this._lastClockText !== clockText) {
+        this._lastClockText = clockText;
+        this._clockEl.textContent = clockText;
+      }
+    }
 
-    for (const c of this.weatherClouds) c.update(dt);
+    for (let i = 0; i < this.weatherClouds.length; i++) this.weatherClouds[i].update(dt);
 
     if (this.civilianTrafficEnabled) this.civilianSpawnTimer += dt;
     if (this.civilianTrafficEnabled && this.civilianSpawnTimer >= 45.0 && this.civilianTraffic.length < 2) {
       this.civilianSpawnTimer = 0.0;
       this.spawnCivilianFlight();
     }
-    for (const civ of this.civilianTraffic) civ.update(dt);
-    this.civilianTraffic = this.civilianTraffic.filter(c => c.hp > 0.05);
+    let civWrite = 0;
+    for (let i = 0; i < this.civilianTraffic.length; i++) {
+      const civ = this.civilianTraffic[i];
+      civ.update(dt);
+      if (civ.hp > 0.05) this.civilianTraffic[civWrite++] = civ;
+    }
+    this.civilianTraffic.length = civWrite;
 
     this.ghostSpawnTimer += dt;
     if (this.ghostSpawnTimer >= 90.0 && this.ghostContacts.length < 1) {
       this.ghostSpawnTimer = 0.0;
       this.initGhostContacts();
     }
-    for (const ghost of this.ghostContacts) ghost.update(dt);
-    this.ghostContacts = this.ghostContacts.filter(g => !g.isDissolved && g.hp > 0.05);
+    let ghostWrite = 0;
+    for (let i = 0; i < this.ghostContacts.length; i++) {
+      const ghost = this.ghostContacts[i];
+      ghost.update(dt);
+      if (!ghost.isDissolved && ghost.hp > 0.05) this.ghostContacts[ghostWrite++] = ghost;
+    }
+    this.ghostContacts.length = ghostWrite;
 
-    for (const decoy of this.decoyDrones) decoy.update(dt);
-    this.decoyDrones = this.decoyDrones.filter(d => d.hp > 0.05);
+    let decoyWrite = 0;
+    for (let i = 0; i < this.decoyDrones.length; i++) {
+      const decoy = this.decoyDrones[i];
+      decoy.update(dt);
+      if (decoy.hp > 0.05) this.decoyDrones[decoyWrite++] = decoy;
+    }
+    this.decoyDrones.length = decoyWrite;
 
     if (this.game.scenarioMode === 'DYNAMIC_THEATER' && this.game.playerMode !== '2P') {
       this.waveSpawnTimer += dt;
@@ -186,34 +218,109 @@ class SimulationSystem {
     this.detection.update(dt);
 
     const isAttackMode = (this.game.scenarioMode === 'ATTACK');
-    const hostileSurfaceTargets = isAttackMode ? this.game.surfaceUnits.filter(s => s.team === 'hostile' && s.hp > 0.05) : null;
+    const surfaceUnits = this.game.surfaceUnits;
+    const hostileSurfaceTargets = isAttackMode ? this._hostileSurfaceTargets : null;
+    if (hostileSurfaceTargets) hostileSurfaceTargets.length = 0;
 
-    for (const ally of this.game.alliedAircraft) {
-      ally.update(dt, this.game.missiles.filter(m => m.active && m.target && m.target.id === ally.id));
-      ally.updateAutomaticGun(dt, this.game.hostileAircraft, this.game.radar, hostileSurfaceTargets);
-    }
-    for (const hostile of this.game.hostileAircraft) {
-      hostile.update(dt, this.game.missiles.filter(m => m.active && m.target && m.target.id === hostile.id));
-      hostile.updateAutomaticGun(dt, this.game.alliedAircraft, this.game.radar);
-    }
-
-    const hostileRadarAlive = this.game.surfaceUnits.some(s => (s.category === 'EW_RADAR' || s.type === 'RADAR_ARRAY') && s.team === 'hostile' && s.hp > 0.05 && s.emconTimer <= 0);
-    const friendlyRadarAlive = this.game.surfaceUnits.some(s => (s.category === 'EW_RADAR' || s.type === 'RADAR_ARRAY') && s.team === 'friendly' && s.hp > 0.05 && s.emconTimer <= 0);
-    const blueDecoys = this.decoyDrones.filter(d => d.team === 'friendly' && d.hp > 0.05);
-    const redDecoys = this.decoyDrones.filter(d => d.team === 'hostile' && d.hp > 0.05);
-    const alliedSurfaceTargets = blueDecoys.length > 0 ? this.game.alliedAircraft.concat(blueDecoys) : this.game.alliedAircraft;
-    const hostileSurfaceTargetsAir = redDecoys.length > 0 ? this.game.hostileAircraft.concat(redDecoys) : this.game.hostileAircraft;
-
-    for (const surf of this.game.surfaceUnits) {
-      const isRed = (surf.team === 'hostile');
-      surf.update(dt, isRed ? alliedSurfaceTargets : hostileSurfaceTargetsAir, this.game.missiles, this.game.missiles, isRed ? hostileRadarAlive : friendlyRadarAlive);
+    let hostileRadarAlive = false, friendlyRadarAlive = false;
+    for (let i = 0; i < surfaceUnits.length; i++) {
+      const s = surfaceUnits[i];
+      if (!s || s.hp <= 0.05) continue;
+      if (hostileSurfaceTargets && s.team === 'hostile') hostileSurfaceTargets.push(s);
+      if (s.emconTimer <= 0 && (s.category === 'EW_RADAR' || s.type === 'RADAR_ARRAY')) {
+        if (s.team === 'hostile') hostileRadarAlive = true;
+        else if (s.team === 'friendly') friendlyRadarAlive = true;
+      }
     }
 
-    for (const m of this.game.missiles) m.update(dt, this.weatherClouds);
-    this.game.missiles = this.game.missiles.filter(m => !m.isDead);
+    const incomingByTarget = this._incomingByTarget;
+    incomingByTarget.clear();
+    let poolIdx = 0;
+    const missiles = this.game.missiles;
+    for (let i = 0; i < missiles.length; i++) {
+      const m = missiles[i];
+      if (!m || !m.active || !m.target) continue;
+      const tid = m.target.id;
+      let list = incomingByTarget.get(tid);
+      if (!list) {
+        list = this._incomingListsPool[poolIdx];
+        if (!list) {
+          list = [];
+          this._incomingListsPool[poolIdx] = list;
+        }
+        list.length = 0;
+        poolIdx++;
+        incomingByTarget.set(tid, list);
+      }
+      list.push(m);
+    }
+
+    const emptyList = this._emptyList;
+    const allies = this.game.alliedAircraft;
+    const hostiles = this.game.hostileAircraft;
+    for (let i = 0; i < allies.length; i++) {
+      const ally = allies[i];
+      ally.update(dt, incomingByTarget.get(ally.id) || emptyList);
+      ally.updateAutomaticGun(dt, hostiles, this.game.radar, hostileSurfaceTargets);
+    }
+    for (let i = 0; i < hostiles.length; i++) {
+      const hostile = hostiles[i];
+      hostile.update(dt, incomingByTarget.get(hostile.id) || emptyList);
+      hostile.updateAutomaticGun(dt, allies, this.game.radar);
+    }
+
+    const blueDecoys = this._blueDecoys;
+    const redDecoys = this._redDecoys;
+    blueDecoys.length = 0;
+    redDecoys.length = 0;
+    for (let i = 0; i < this.decoyDrones.length; i++) {
+      const d = this.decoyDrones[i];
+      if (d && d.hp > 0.05) {
+        if (d.team === 'friendly') blueDecoys.push(d);
+        else if (d.team === 'hostile') redDecoys.push(d);
+      }
+    }
+
+    let alliedSurfaceTargets = allies;
+    if (blueDecoys.length > 0) {
+      alliedSurfaceTargets = this._alliedSurfaceTargets;
+      alliedSurfaceTargets.length = 0;
+      for (let i = 0; i < allies.length; i++) alliedSurfaceTargets.push(allies[i]);
+      for (let i = 0; i < blueDecoys.length; i++) alliedSurfaceTargets.push(blueDecoys[i]);
+    }
+    let hostileSurfaceTargetsAir = hostiles;
+    if (redDecoys.length > 0) {
+      hostileSurfaceTargetsAir = this._hostileSurfaceTargetsAir;
+      hostileSurfaceTargetsAir.length = 0;
+      for (let i = 0; i < hostiles.length; i++) hostileSurfaceTargetsAir.push(hostiles[i]);
+      for (let i = 0; i < redDecoys.length; i++) hostileSurfaceTargetsAir.push(redDecoys[i]);
+    }
+
+    if (typeof SurfaceCombatSystem !== 'undefined' && typeof SurfaceCombatSystem.prepareFrameCache === 'function') {
+      SurfaceCombatSystem.prepareFrameCache(this.game);
+    }
+    try {
+      for (let i = 0; i < surfaceUnits.length; i++) {
+        const surf = surfaceUnits[i];
+        const isRed = (surf.team === 'hostile');
+        surf.update(dt, isRed ? alliedSurfaceTargets : hostileSurfaceTargetsAir, this.game.missiles, this.game.missiles, isRed ? hostileRadarAlive : friendlyRadarAlive);
+      }
+    } finally {
+      if (typeof SurfaceCombatSystem !== 'undefined' && typeof SurfaceCombatSystem.clearFrameCache === 'function') {
+        SurfaceCombatSystem.clearFrameCache();
+      }
+    }
+
+    let mWrite = 0;
+    for (let i = 0; i < this.game.missiles.length; i++) {
+      const m = this.game.missiles[i];
+      m.update(dt, this.weatherClouds);
+      if (!m.isDead) this.game.missiles[mWrite++] = m;
+    }
+    this.game.missiles.length = mWrite;
 
     SimulationRules.resolveUnitFocus(this);
-    this.game.ai.update(dt);
+    this.game.ai.update(dt, incomingByTarget);
     this.game.avionics.updateRWRState();
 
     this.replayCaptureAccumulator += dt;

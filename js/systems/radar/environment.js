@@ -20,10 +20,12 @@ class RadarEnvironmentRenderer {
     const xW = cam.toScreenX(w);
 
     if (cam.zoom >= 2.0) {
-      const minKmX = Math.max(0, Math.floor(cam.toKm(0, 0).x / 5) * 5);
-      const maxKmX = Math.min(w, Math.ceil(cam.toKm(cssWidth, 0).x / 5) * 5);
-      const minKmY = Math.max(0, Math.floor(cam.toKm(0, 0).y / 5) * 5);
-      const maxKmY = Math.min(h, Math.ceil(cam.toKm(0, cssHeight).y / 5) * 5);
+      const invSX = 1 / cam.effScaleX;
+      const invSY = 1 / cam.effScaleY;
+      const minKmX = Math.max(0, Math.floor(cam.panX / 5) * 5);
+      const maxKmX = Math.min(w, Math.ceil((cssWidth * invSX + cam.panX) / 5) * 5);
+      const minKmY = Math.max(0, Math.floor(cam.panY / 5) * 5);
+      const maxKmY = Math.min(h, Math.ceil((cssHeight * invSY + cam.panY) / 5) * 5);
       ctx.strokeStyle = '#050e1c';
       ctx.beginPath();
       for (let kmX = minKmX; kmX <= maxKmX; kmX += 5) {

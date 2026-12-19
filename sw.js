@@ -2,7 +2,7 @@
 
 // Avoid bumping the cache version - changing CACHE_NAME discards the entire cache
 // and reloads all files instead of only the changed files tracked via asset-manifest.json.
-const CACHE_NAME = 'airspace-standoff-app-v14';
+const CACHE_NAME = 'airspace-standoff-app-v15';
 const FONT_CACHE = 'airspace-standoff-fonts-v1';
 
 const CORE_ASSETS = [
@@ -174,6 +174,7 @@ const CORE_ASSETS = [
   "./js/systems/combat/waves.js",
   "./js/systems/engine/audio.js",
   "./js/systems/engine/dataexchange.js",
+  "./js/systems/engine/framerate.js",
   "./js/systems/engine/persistence.js",
   "./js/systems/engine/physics.js",
   "./js/systems/engine/presetexchange.js",
@@ -210,6 +211,7 @@ const CORE_ASSETS = [
   "./js/systems/radar/labels.js",
   "./js/systems/radar/renderer.js",
   "./js/systems/radar/surfacezones.js",
+  "./js/systems/radar/textcache.js",
   "./js/systems/simulation.js",
   "./js/systems/simulation/atmosphere.js",
   "./js/systems/simulation/debrief/aarstats.js",

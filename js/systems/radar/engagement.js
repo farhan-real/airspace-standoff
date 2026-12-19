@@ -4,6 +4,7 @@
 
 class RadarCombatRenderer {
   static _salvoGroupMap = new Map();
+  static _salvoGroupPool = [];
   static _salvoActiveGroups = [];
   static _visibleMissilesPool = [];
   static _clusterPool = [];
@@ -163,7 +164,9 @@ class RadarCombatRenderer {
     const team = commanderTeam || (window.Game && window.Game.currentPvpCommander) || 'friendly';
     const detectedSet = (window.Game && team === 'friendly') ? window.Game.detectedByBlue : (window.Game ? window.Game.detectedByRed : null);
     const groupMap = this._salvoGroupMap;
+    const groupPool = this._salvoGroupPool;
     const activeGroups = this._salvoActiveGroups;
+    groupMap.clear();
     activeGroups.length = 0;
 
     let hasHoverFocus = false;
@@ -180,10 +183,17 @@ class RadarCombatRenderer {
 
       let group = groupMap.get(m.target.id);
       if (!group) {
-        group = { target: m.target, missiles: [] };
+        const poolIdx = activeGroups.length;
+        group = groupPool[poolIdx];
+        if (!group) {
+          group = { target: null, missiles: [] };
+          groupPool[poolIdx] = group;
+        }
+        group.target = m.target;
+        group.missiles.length = 0;
         groupMap.set(m.target.id, group);
+        activeGroups.push(group);
       }
-      if (group.missiles.length === 0) activeGroups.push(group);
       group.missiles.push(m);
     }
 
@@ -431,6 +441,7 @@ class RadarCombatRenderer {
   static drawMissiles(ctx, cam, missiles, team, detectedSet, declutterMode, hoveredContact, selectedTarget, labelPlacer) {
     if (!missiles || missiles.length === 0) return;
     const visPool = this._visibleMissilesPool;
+    const dpr = (window.Game && window.Game.radar && window.Game.radar.dpr) ? window.Game.radar.dpr : 1;
     let visibleCount = 0;
 
     for (let i = 0; i < missiles.length; i++) {
@@ -458,11 +469,12 @@ class RadarCombatRenderer {
       const isLostTrack = (m.state === 'LOST_TRACK');
       const isInertialCoast = (!isLostTrack && m.guidanceMode === 'COAST_INERTIAL');
       const isPowered = !isLostTrack && (m.stage === 'BOOST' || m.stage === 'PULSE 2' || m.stage === 'RAMJET' || m.stage === 'SUSTAIN' || m.stage === 'DIVE');
+      const hdg = m.heading || 0;
+      const cos = Math.cos(hdg) * dpr;
+      const sin = Math.sin(hdg) * dpr;
 
-      ctx.save();
-      ctx.translate(px, py);
+      ctx.setTransform(cos, sin, -sin, cos, px * dpr, py * dpr);
       if (isLostTrack) ctx.globalAlpha = 0.62;
-      ctx.rotate(m.heading || 0);
 
       if (isPowered) {
         ctx.fillStyle = '#f97316';
@@ -495,26 +507,24 @@ class RadarCombatRenderer {
       ctx.strokeStyle = isLostTrack ? '#f97316' : '#ffffff';
       ctx.lineWidth = 0.85;
       ctx.stroke();
-      ctx.restore();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (isLostTrack) ctx.globalAlpha = 1.0;
 
       if (isInertialCoast) {
-        ctx.save();
         ctx.strokeStyle = 'rgba(245, 158, 11, 0.78)';
         ctx.lineWidth = 1.15;
         ctx.setLineDash([2, 2]);
         ctx.beginPath();
         ctx.arc(px, py, 7.5, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.restore();
+        ctx.setLineDash([]);
       } else if (isLostTrack) {
-        ctx.save();
         ctx.strokeStyle = '#f97316';
         ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(px - 4.5, py - 4.5); ctx.lineTo(px + 4.5, py + 4.5);
         ctx.moveTo(px + 4.5, py - 4.5); ctx.lineTo(px - 4.5, py + 4.5);
         ctx.stroke();
-        ctx.restore();
       }
     }
 

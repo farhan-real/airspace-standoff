@@ -39,11 +39,38 @@ class RadarRenderer {
     this.inspectionDetectedSet = new Set();
     this._uplinkBannerEl = document.getElementById('radar-uplink-banner');
     this._lastUplinkKey = '';
+    this._needsResize = true;
+    this._lastRenderSig = '';
+    this._dirty = true;
+    this._resizeObserver = null;
 
     this.resize();
-    window.addEventListener('resize', () => this.resize(), { passive: true });
-    window.addEventListener('orientationchange', () => setTimeout(() => this.resize(), 60), { passive: true });
+    if (typeof ResizeObserver === 'function' && this.canvas.parentElement) {
+      this._resizeObserver = new ResizeObserver(() => {
+        this._needsResize = true;
+        this._dirty = true;
+      });
+      this._resizeObserver.observe(this.canvas.parentElement);
+    }
+    window.addEventListener('resize', () => { this._needsResize = true; this._dirty = true; this.resize(); }, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(() => { this._needsResize = true; this._dirty = true; this.resize(); }, 60), { passive: true });
     this.initCameraControls();
+  }
+
+  markDirty(wake = false) {
+    this._dirty = true;
+    if (wake && window.Game && typeof window.Game.wakeLoop === 'function') window.Game.wakeLoop();
+  }
+
+  shouldSkipPausedRender(state) {
+    if (this._dirty || this._needsResize || this.fx.hasActive()) return false;
+    const activeId = state.activeUnit ? state.activeUnit.id : '';
+    const target = state.inspectionEntity || state.selectedTarget;
+    const targetId = target ? target.id : '';
+    const hoverId = this.hoveredContact ? this.hoveredContact.id : '';
+    const commander = window.Game ? window.Game.currentPvpCommander : '';
+    const sig = `${this.cssWidth}|${this.cssHeight}|${this.dpr}|${this.cam.zoom}|${this.cam.panX}|${this.cam.panY}|${this.cam.declutterMode}|${this.cam.showGroundTargets}|${activeId}|${targetId}|${hoverId}|${Boolean(state.inspectionMode)}|${commander}|${window.Game ? window.Game.scenarioMode : ''}`;
+    return sig === this._lastRenderSig;
   }
 
   get zoom() { return this.cam.zoom; }
@@ -96,6 +123,8 @@ class RadarRenderer {
     this.cssWidth = nextW;
     this.cssHeight = nextH;
     this.isMobile = (this.cssWidth <= 1024);
+    this._needsResize = false;
+    this._dirty = true;
     this.cam.resize(this.cssWidth, this.cssHeight);
 
     if (this.canvas.width !== pixelW || this.canvas.height !== pixelH) {
@@ -105,6 +134,7 @@ class RadarRenderer {
 
     this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     this.ctx.imageSmoothingEnabled = true;
+    this._dirty = true;
   }
 
   syncControlButtons() {
@@ -138,13 +168,14 @@ class RadarRenderer {
       this.cam.updateScales();
       this.cam.panX = kmBefore.x - ((e.clientX - rect.left) / this.cam.effScaleX);
       this.cam.panY = kmBefore.y - ((e.clientY - rect.top) / this.cam.effScaleY);
+      this.markDirty(true);
     }, { passive: false });
 
     this.syncControlButtons();
 
     const bind = (id, fn) => {
       const el = document.getElementById(id);
-      if (el) el.onclick = (e) => { e.stopPropagation(); fn(); };
+      if (el) el.onclick = (e) => { e.stopPropagation(); fn(); this.markDirty(true); };
     };
     bind('cam-btn-zoom-in', () => this.cam.zoomAtCenter(1.25));
     bind('cam-btn-zoom-out', () => this.cam.zoomAtCenter(0.80));
@@ -175,17 +206,12 @@ class RadarRenderer {
     }
   }
 
-  render(state) {
+  render(state, frameDt = 0.016) {
     if (!state) throw new Error('RadarRenderer.render requires a state object.');
     if (!window.Game || !window.Game.simulation) throw new Error('Game simulation must be initialized before radar render.');
 
-    const parent = this.canvas.parentElement;
-    if (!parent) throw new Error('Radar canvas has no parent element.');
-    const rect = parent.getBoundingClientRect();
-    const liveW = Math.round(rect.width > 0 ? rect.width : parent.clientWidth);
-    const liveH = Math.round(rect.height > 0 ? rect.height : parent.clientHeight);
     const liveDpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 3));
-    if (liveW > 0 && liveH > 0 && (liveW !== this.cssWidth || liveH !== this.cssHeight || liveDpr !== this.dpr)) {
+    if (this._needsResize || this.cssWidth <= 0 || this.cssHeight <= 0 || liveDpr !== this.dpr) {
       this.resize();
     }
     if (this.cssWidth <= 0 || this.cssHeight <= 0) {
@@ -241,7 +267,7 @@ class RadarRenderer {
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
-    this.labels.beginFrame(w, h, this.zoom);
+    this.labels.beginFrame(w, h, this.zoom, this.dpr);
 
     RadarEnvironmentRenderer.drawGrid(ctx, this.cam, w, h);
     RadarEnvironmentRenderer.drawBaseCorridor(ctx, this.cam, w);
@@ -317,7 +343,14 @@ class RadarRenderer {
     }
 
     this.labels.flush(ctx);
-    this.fx.draw(ctx, 0.016);
+    const safeFxDt = Math.max(0.001, Math.min(0.08, frameDt || 0.016));
+    this.fx.draw(ctx, safeFxDt, this.labels._textCache);
+
+    this._dirty = false;
+    const activeId = activeUnit ? activeUnit.id : '';
+    const targetId = this.selectedTarget ? this.selectedTarget.id : '';
+    const hoverId = this.hoveredContact ? this.hoveredContact.id : '';
+    this._lastRenderSig = `${this.cssWidth}|${this.cssHeight}|${this.dpr}|${this.cam.zoom}|${this.cam.panX}|${this.cam.panY}|${this.cam.declutterMode}|${this.cam.showGroundTargets}|${activeId}|${targetId}|${hoverId}|${Boolean(state.inspectionMode)}|${commanderTeam}|${window.Game ? window.Game.scenarioMode : ''}`;
   }
 }
 

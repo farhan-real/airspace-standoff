@@ -4,31 +4,63 @@
  */
 
 class SimulationRules {
+  static _els = null;
+  static _last = { tokenW: '', tokenVal: '', tokenRate: '', vpAlly: null, vpAllyCol: '', vpHostile: null, vpHostileCol: '' };
+
+  static getEls() {
+    if (this._els) return this._els;
+    this._els = {
+      tokenBar: document.getElementById('token-bar'),
+      tokenVal: document.getElementById('token-value'),
+      tokenRate: document.getElementById('token-regen-rate'),
+      vpAlly: document.getElementById('vp-ally'),
+      vpHostile: document.getElementById('vp-hostile'),
+      targetInfo: document.getElementById('selected-target-info')
+    };
+    return this._els;
+  }
+
   static updateCommandTokens(sim, dt) {
     const game = sim.game;
     const baseRegen = window.CONFIG.TOKEN_BASE_REGEN;
     const perAcRegen = window.CONFIG.TOKEN_PER_AIRCRAFT_REGEN;
     const maxToken = window.CONFIG.TOKEN_MAX;
 
-    const liveAllies = game.alliedAircraft.filter(a => a.hp > 0.05);
-    const allyDatalinkTotal = liveAllies.reduce((sum, a) => sum + (a.datalinkBonus || 0), 0);
-    const regenBlue = baseRegen + perAcRegen * liveAllies.length + allyDatalinkTotal;
+    let liveAllyCount = 0, allyDatalinkTotal = 0;
+    const allies = game.alliedAircraft;
+    for (let i = 0; i < allies.length; i++) {
+      const a = allies[i];
+      if (a && a.hp > 0.05) {
+        liveAllyCount++;
+        allyDatalinkTotal += (a.datalinkBonus || 0);
+      }
+    }
+    const regenBlue = baseRegen + perAcRegen * liveAllyCount + allyDatalinkTotal;
     game.tokenBucketBlue = Math.min(maxToken, game.tokenBucketBlue + regenBlue * dt);
 
-    const liveHostiles = game.hostileAircraft.filter(h => h.hp > 0.05);
-    const hostileDatalinkTotal = liveHostiles.reduce((sum, a) => sum + (a.datalinkBonus || 0), 0);
-    const regenRed = baseRegen + perAcRegen * liveHostiles.length + hostileDatalinkTotal;
+    let liveHostileCount = 0, hostileDatalinkTotal = 0;
+    const hostiles = game.hostileAircraft;
+    for (let i = 0; i < hostiles.length; i++) {
+      const h = hostiles[i];
+      if (h && h.hp > 0.05) {
+        liveHostileCount++;
+        hostileDatalinkTotal += (h.datalinkBonus || 0);
+      }
+    }
+    const regenRed = baseRegen + perAcRegen * liveHostileCount + hostileDatalinkTotal;
     game.tokenBucketRed = Math.min(maxToken, game.tokenBucketRed + regenRed * dt);
 
     const currentTokens = game.getCurrentCommanderTokenBucket();
     const currentRegen = (game.currentPvpCommander === 'friendly') ? regenBlue : regenRed;
 
-    const tokenBar = document.getElementById('token-bar');
-    const tokenVal = document.getElementById('token-value');
-    const tokenRate = document.getElementById('token-regen-rate');
-    if (tokenBar) tokenBar.style.width = Math.min(100, (currentTokens / maxToken) * 100) + '%';
-    if (tokenVal) tokenVal.textContent = currentTokens.toFixed(1) + ' / ' + maxToken.toFixed(1);
-    if (tokenRate) tokenRate.textContent = '+' + currentRegen.toFixed(1) + '/s';
+    const els = this.getEls();
+    const last = this._last;
+    const nextW = Math.min(100, (currentTokens / maxToken) * 100).toFixed(1) + '%';
+    const nextVal = currentTokens.toFixed(1) + ' / ' + maxToken.toFixed(1);
+    const nextRate = '+' + currentRegen.toFixed(1) + '/s';
+    if (els.tokenBar && last.tokenW !== nextW) { last.tokenW = nextW; els.tokenBar.style.width = nextW; }
+    if (els.tokenVal && last.tokenVal !== nextVal) { last.tokenVal = nextVal; els.tokenVal.textContent = nextVal; }
+    if (els.tokenRate && last.tokenRate !== nextRate) { last.tokenRate = nextRate; els.tokenRate.textContent = nextRate; }
   }
 
   static resolveUnitFocus(sim) {
@@ -50,17 +82,25 @@ class SimulationRules {
     const inspOpen = Boolean(game.inspection && game.inspection.isOpen);
     if (tgt && ((typeof tgt.hp === 'number' && tgt.hp <= 0.05) || tgt.isDissolved || tgt.isDead || (isMsl && !inspOpen) || (isGnd && !gndShown))) {
       game.selectedTarget = null;
-      const targetInfo = document.getElementById('selected-target-info');
+      const targetInfo = this.getEls().targetInfo;
       if (targetInfo) targetInfo.textContent = 'TARGET: NONE';
     }
   }
 
   static checkWinConditions(sim, dt = 0.016) {
     const game = sim.game;
-    const vpAllyEl = document.getElementById('vp-ally');
-    const vpHostileEl = document.getElementById('vp-hostile');
-    if (vpAllyEl) { vpAllyEl.textContent = game.vpAlly; vpAllyEl.style.color = (game.vpAlly < 0) ? '#f43f5e' : ''; }
-    if (vpHostileEl) { vpHostileEl.textContent = game.vpHostile; vpHostileEl.style.color = (game.vpHostile < 0) ? '#f43f5e' : ''; }
+    const els = this.getEls();
+    const last = this._last;
+    const allyCol = (game.vpAlly < 0) ? '#f43f5e' : '';
+    const hostileCol = (game.vpHostile < 0) ? '#f43f5e' : '';
+    if (els.vpAlly) {
+      if (last.vpAlly !== game.vpAlly) { last.vpAlly = game.vpAlly; els.vpAlly.textContent = game.vpAlly; }
+      if (last.vpAllyCol !== allyCol) { last.vpAllyCol = allyCol; els.vpAlly.style.color = allyCol; }
+    }
+    if (els.vpHostile) {
+      if (last.vpHostile !== game.vpHostile) { last.vpHostile = game.vpHostile; els.vpHostile.textContent = game.vpHostile; }
+      if (last.vpHostileCol !== hostileCol) { last.vpHostileCol = hostileCol; els.vpHostile.style.color = hostileCol; }
+    }
 
     for (const h of game.hostileAircraft) { if (h && h.hp <= 0.05) h.hp = 0; }
     for (const a of game.alliedAircraft) { if (a && a.hp <= 0.05) a.hp = 0; }

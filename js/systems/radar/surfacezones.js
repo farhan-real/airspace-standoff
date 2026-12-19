@@ -19,11 +19,14 @@ class RadarSurfaceRenderer {
     POWER_SUBSTATION: 'PWR', BRIDGE_LOGISTICS: 'BRIDGE', FACTORY_SAM: 'PLANT'
   };
 
-  static getMinimalGroundLabel(s, units) {
+  static _runwayGroups = new Map();
+  static _runwayGroupLists = [];
+
+  static getMinimalGroundLabel(s, units, runwayGroups = null) {
     const short = this.MINIMAL_GROUND_LABELS[s.type];
     if (!short) throw new Error(`Missing declutter label mapping for ground unit type "${s.type}".`);
     if (s.isRunwaySegment) {
-      const baseSegs = units.filter(u => u.isRunwaySegment && u.airbaseId === s.airbaseId);
+      const baseSegs = (runwayGroups && runwayGroups.get(s.airbaseId)) || units.filter(u => u.isRunwaySegment && u.airbaseId === s.airbaseId);
       const runInfo = AirbaseSystem.getContiguousRuns(baseSegs);
       const objTag = s.isPrimaryObjective ? (s.isAirbaseNeutralized ? '[OFF] ' : '[OBJ] ') : '';
       return `${objTag}${short} ${runInfo.totalIntact}/5`;
@@ -33,31 +36,51 @@ class RadarSurfaceRenderer {
     return `${objPrefix}${short}${countPart}`;
   }
 
-  static drawRunwayStrips(ctx, cam, units) {
-    const groups = new Map();
-    for (const s of units) {
-      if (s && s.isRunwaySegment && s.airbaseId) {
-        if (!groups.has(s.airbaseId)) groups.set(s.airbaseId, []);
-        groups.get(s.airbaseId).push(s);
+  static buildRunwayGroups(units) {
+    const groups = this._runwayGroups;
+    const lists = this._runwayGroupLists;
+    groups.clear();
+    let listIdx = 0;
+    for (let i = 0; i < units.length; i++) {
+      const s = units[i];
+      if (!s || !s.isRunwaySegment || !s.airbaseId) continue;
+      let arr = groups.get(s.airbaseId);
+      if (!arr) {
+        arr = lists[listIdx];
+        if (!arr) {
+          arr = [];
+          lists[listIdx] = arr;
+        }
+        arr.length = 0;
+        listIdx++;
+        groups.set(s.airbaseId, arr);
       }
+      arr.push(s);
     }
+    return groups;
+  }
+
+  static drawRunwayStrips(ctx, cam, units, runwayGroups = null) {
+    const groups = runwayGroups || this.buildRunwayGroups(units);
+    if (groups.size === 0) return;
+    ctx.save();
     for (const segs of groups.values()) {
       if (segs.length < 2) continue;
       segs.sort((a, b) => a.segmentIndex - b.segmentIndex);
-      const p0 = cam.toScreen(segs[0].x, segs[0].y);
-      const pN = cam.toScreen(segs[segs.length - 1].x, segs[segs.length - 1].y);
+      const p0x = cam.toScreenX(segs[0].x), p0y = cam.toScreenY(segs[0].y);
+      const pNx = cam.toScreenX(segs[segs.length - 1].x), pNy = cam.toScreenY(segs[segs.length - 1].y);
 
-      ctx.save();
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
       ctx.lineWidth = Math.max(5, Math.min(26, 7 * cam.zoom));
-      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(pN.x, pN.y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(p0x, p0y); ctx.lineTo(pNx, pNy); ctx.stroke();
 
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
       ctx.lineWidth = 1.1;
       ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(pN.x, pN.y); ctx.stroke();
-      ctx.restore();
+      ctx.beginPath(); ctx.moveTo(p0x, p0y); ctx.lineTo(pNx, pNy); ctx.stroke();
     }
+    ctx.restore();
   }
 
   static drawSurface(ctx, cam, units, team, detectedSet, activeUnit, selectedTarget, cssWidth, declutterMode) {
@@ -67,8 +90,10 @@ class RadarSurfaceRenderer {
     const isAttack = Boolean(window.Game && window.Game.scenarioMode === 'ATTACK');
     const isInspection = Boolean(window.Game && window.Game.inspection && window.Game.inspection.isOpen && window.Game.inspection.showEnemyDetails);
 
-    this.drawRunwayStrips(ctx, cam, units);
+    const runwayGroups = this.buildRunwayGroups(units);
+    this.drawRunwayStrips(ctx, cam, units, runwayGroups);
     ctx.save();
+    ctx.font = '700 10px "JetBrains Mono", ui-monospace, monospace';
 
     for (let i = 0; i < units.length; i++) {
       const s = units[i];
@@ -78,8 +103,8 @@ class RadarSurfaceRenderer {
 
       const isSelectedSurface = Boolean(selectedTarget && selectedTarget.id === s.id);
       const isKnown = !isAttack || s.team === 'friendly' || Boolean(s.identifiedByBlue) || isInspection;
-      const pos = cam.toScreen(s.x, s.y);
-      const px = pos.x, py = pos.y;
+      const px = cam.toScreenX(s.x);
+      const py = cam.toScreenY(s.y);
 
       let col = s.isIndestructible ? '#00f5a0' : (s.team === 'hostile' ? '#ef4444' : (s.isJammerStation ? '#c084fc' : '#00f0ff'));
       if (!isKnown) col = '#f97316';
@@ -147,11 +172,10 @@ class RadarSurfaceRenderer {
 
       const showSegmentLabel = !s.isRunwaySegment || s.segmentIndex === 2 || isSelectedSurface;
       if (showSegmentLabel) {
-        ctx.font = '700 10px "JetBrains Mono", ui-monospace, monospace';
         ctx.fillStyle = col;
 
         if (declutterMode && !isSelectedSurface) {
-          const minLabel = !isKnown ? 'EMITTER ?' : this.getMinimalGroundLabel(s, units);
+          const minLabel = !isKnown ? 'EMITTER ?' : this.getMinimalGroundLabel(s, units, runwayGroups);
           ctx.fillText(RadarRenderer.cleanText(minLabel), px + 11, s.isRunwaySegment ? py - 11 : py + 3);
         } else {
           const distKm = (activeUnit && activeUnit.hp > 0) ? Math.round(Math.hypot(s.x - activeUnit.x, s.y - activeUnit.y)) : null;
@@ -159,7 +183,7 @@ class RadarSurfaceRenderer {
 
           if (!isKnown) ctx.fillText(RadarRenderer.cleanText(`EMITTER [?]${distTag}`), px + 11, py + 3);
           else if (s.isRunwaySegment && s.segmentIndex === 2 && !isSelectedSurface) {
-            const baseSegs = units.filter(u => u.isRunwaySegment && u.airbaseId === s.airbaseId);
+            const baseSegs = runwayGroups.get(s.airbaseId) || [];
             const runInfo = AirbaseSystem.getContiguousRuns(baseSegs);
             const objTag = s.isPrimaryObjective ? (s.isAirbaseNeutralized ? '[DISABLED] ' : '[OBJ] ') : '';
             ctx.fillText(RadarRenderer.cleanText(`${objTag}RUNWAY (${runInfo.totalIntact}/5 INTACT, MAX ${runInfo.maxLength} SEG)${distTag}`), px + 11, py - 11);
@@ -183,8 +207,7 @@ class RadarSurfaceRenderer {
     for (let i = 0; i < civilians.length; i++) {
       const civ = civilians[i];
       if (!civ || civ.hp <= 0 || typeof civ.x !== 'number') continue;
-      const pos = cam.toScreen(civ.x, civ.y);
-      const px = pos.x, py = pos.y, isIdentified = civ.isIdentified;
+      const px = cam.toScreenX(civ.x), py = cam.toScreenY(civ.y), isIdentified = civ.isIdentified;
 
       ctx.save(); ctx.translate(px, py); ctx.rotate(civ.heading || 0);
       if (!isIdentified) {

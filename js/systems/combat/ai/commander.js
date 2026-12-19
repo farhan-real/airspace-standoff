@@ -25,6 +25,14 @@ class AICommander {
     this.actionCooldown = 1.2;
     this.aceSalvoTimer = 0.0;
     this.planning = new AIPlanningSystem(this);
+    this._aliveIds = new Set();
+    this._aliveHostiles = [];
+    this._visibleAllies = [];
+    this._untrackedAllies = [];
+    this._candidateAirTargets = [];
+    this._visibleBunkers = [];
+    this._aliveAces = [];
+    this._emptyMissiles = [];
   }
 
   getEffectiveDiffKey() {
@@ -123,8 +131,10 @@ class AICommander {
     };
   }
 
-  updateAttention(aliveHostiles, profile, diffKey, allMissiles, dt) {
-    const aliveIds = new Set(aliveHostiles.map(h => h.id));
+  updateAttention(aliveHostiles, profile, diffKey, allMissiles, dt, incomingByTarget = null) {
+    const aliveIds = this._aliveIds;
+    aliveIds.clear();
+    for (let i = 0; i < aliveHostiles.length; i++) aliveIds.add(aliveHostiles[i].id);
     this.focusedUnitIds = this.focusedUnitIds.filter(id => aliveIds.has(id));
     for (const id of this.focusTimers.keys()) {
       if (!aliveIds.has(id)) this.focusTimers.delete(id);
@@ -136,13 +146,20 @@ class AICommander {
     const maxSlots = profile.attentionSlots;
     const scoredUnits = aliveHostiles.map(h => {
       let score = 0;
-      const inbound = allMissiles.filter(m => m.active && m.target && m.target.id === h.id);
+      const inbound = incomingByTarget ? (incomingByTarget.get(h.id) || this._emptyMissiles) : allMissiles.filter(m => m.active && m.target && m.target.id === h.id);
       if (inbound.length > 0) {
-        const nearestDist = inbound.reduce((min, m) => Math.min(min, m.distanceToTarget || 99), 99);
+        let nearestDist = 99;
+        for (let m = 0; m < inbound.length; m++) {
+          const d = inbound[m].distanceToTarget;
+          if (d < nearestDist) nearestDist = d;
+        }
         score += nearestDist < 12.0 ? 120 : (nearestDist < 25.0 ? 75 : 35);
       }
       if (h.hp <= 2) score += 30;
-      if (h.radarLockedTarget && h.radarLockedTarget.hp > 0.05 && Math.hypot(h.radarLockedTarget.x - h.x, h.radarLockedTarget.y - h.y) <= 45.0) score += 35;
+      if (h.radarLockedTarget && h.radarLockedTarget.hp > 0.05) {
+        const dx = h.radarLockedTarget.x - h.x, dy = h.radarLockedTarget.y - h.y;
+        if (dx * dx + dy * dy <= 2025.0) score += 35;
+      }
       if (h.isAce) score += 55;
       else if (h.isFlightLead) score += 20;
       if (this.focusedUnitIds.includes(h.id) && (this.focusTimers.get(h.id) || 0) > 0) score += 40;
@@ -162,7 +179,7 @@ class AICommander {
     this.focusedUnitIds = newFocus;
   }
 
-  update(dt) {
+  update(dt, incomingByTarget = null) {
     if (this.game.playerMode === '2P' || this.game.isGameOver) return;
     if (this.actionCooldown > 0) this.actionCooldown -= dt;
     if (this.aceSalvoTimer > 0) this.aceSalvoTimer -= dt;
@@ -172,31 +189,73 @@ class AICommander {
     if (!profile) throw new Error(`Unknown difficulty "${diffKey}" in AI update.`);
     const { airDoctrine, atkDoctrine } = this.getActiveDoctrines();
 
-    const aliveHostiles = (this.game.hostileAircraft || []).filter(a => a.hp > 0.05 && !a.groundPhase);
+    const aliveHostiles = this._aliveHostiles;
+    aliveHostiles.length = 0;
+    const aliveAces = this._aliveAces;
+    aliveAces.length = 0;
+    const hostiles = this.game.hostileAircraft || [];
+    for (let i = 0; i < hostiles.length; i++) {
+      const a = hostiles[i];
+      if (a && a.hp > 0.05 && !a.groundPhase) {
+        aliveHostiles.push(a);
+        if (a.isAce) aliveAces.push(a);
+      }
+    }
     if (aliveHostiles.length === 0) return;
 
     this.planning.update(dt, aliveHostiles, profile, diffKey, airDoctrine);
 
-    const redDetected = this.game.detectedByRed || new Set();
-    const liveAllies = (this.game.alliedAircraft || []).filter(a => a.hp > 0.05 && redDetected.has(a.id));
-    const visibleAllies = liveAllies.filter(a => a.identifiedByRed || a.isIdentifiedBy('hostile'));
-    const untrackedAllies = liveAllies.filter(a => !(a.identifiedByRed || a.isIdentifiedBy('hostile')));
-    const blueDecoys = (this.game.simulation && this.game.simulation.decoyDrones || []).filter(d => d.hp > 0.05 && d.team === 'friendly' && redDetected.has(d.id));
+    const redDetected = this.game.detectedByRed;
+    const visibleAllies = this._visibleAllies;
+    const untrackedAllies = this._untrackedAllies;
+    const candidateAirTargets = this._candidateAirTargets;
+    const visibleBunkers = this._visibleBunkers;
+    visibleAllies.length = 0;
+    untrackedAllies.length = 0;
+    candidateAirTargets.length = 0;
+    visibleBunkers.length = 0;
 
-    const candidateAirTargets = visibleAllies.concat(blueDecoys);
-    const visibleBunkers = (this.game.surfaceUnits || []).filter(s => s.team === 'friendly' && s.hp > 0.05 && !s.isIndestructible);
+    if (redDetected) {
+      const allies = this.game.alliedAircraft || [];
+      for (let i = 0; i < allies.length; i++) {
+        const a = allies[i];
+        if (!a || a.hp <= 0.05 || !redDetected.has(a.id)) continue;
+        if (a.identifiedByRed || a.isIdentifiedBy('hostile')) {
+          visibleAllies.push(a);
+          candidateAirTargets.push(a);
+        } else {
+          untrackedAllies.push(a);
+        }
+      }
+      const decoys = (this.game.simulation && this.game.simulation.decoyDrones) || [];
+      for (let i = 0; i < decoys.length; i++) {
+        const d = decoys[i];
+        if (d && d.hp > 0.05 && d.team === 'friendly' && redDetected.has(d.id)) {
+          candidateAirTargets.push(d);
+        }
+      }
+    }
+    const surfaces = this.game.surfaceUnits || [];
+    for (let i = 0; i < surfaces.length; i++) {
+      const s = surfaces[i];
+      if (s && s.team === 'friendly' && s.hp > 0.05 && !s.isIndestructible) visibleBunkers.push(s);
+    }
     const clouds = (this.game.simulation && this.game.simulation.weatherClouds) || [];
     const allMissiles = this.game.missiles || [];
 
-    this.updateAttention(aliveHostiles, profile, diffKey, allMissiles, dt);
-    AIEvasionHandler.coordinateAceTactics(this, aliveHostiles.filter(h => h.isAce), candidateAirTargets, visibleBunkers, clouds, allMissiles, profile, diffKey, dt, airDoctrine, atkDoctrine, untrackedAllies);
+    this.updateAttention(aliveHostiles, profile, diffKey, allMissiles, dt, incomingByTarget);
+    if (aliveAces.length > 0) {
+      AIEvasionHandler.coordinateAceTactics(this, aliveAces, candidateAirTargets, visibleBunkers, clouds, allMissiles, profile, diffKey, dt, airDoctrine, atkDoctrine, untrackedAllies, incomingByTarget);
+    }
 
-    for (const h of aliveHostiles) {
+    for (let i = 0; i < aliveHostiles.length; i++) {
+      const h = aliveHostiles[i];
       if (h._aiFireCooldown > 0) h._aiFireCooldown = Math.max(0, h._aiFireCooldown - dt);
       if (h._aiManeuverCooldown > 0) h._aiManeuverCooldown = Math.max(0, h._aiManeuverCooldown - dt);
       if (!h.isAce) {
         const isFocused = this.isUnitFocused(h.id);
-        AIEvasionHandler.handleDefensiveBehavior(h, profile, diffKey, dt, allMissiles, isFocused, airDoctrine);
+        const unitIncoming = incomingByTarget ? (incomingByTarget.get(h.id) || this._emptyMissiles) : allMissiles;
+        AIEvasionHandler.handleDefensiveBehavior(h, profile, diffKey, dt, unitIncoming, isFocused, airDoctrine, Boolean(incomingByTarget));
         AINavigationHandler.handleNavigation(this, h, candidateAirTargets, visibleBunkers, profile, diffKey, dt, isFocused, airDoctrine, atkDoctrine, untrackedAllies, allMissiles);
       }
     }

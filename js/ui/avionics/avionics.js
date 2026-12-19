@@ -49,7 +49,9 @@ class AvionicsUI {
       hudCardinal: document.getElementById('hud-hdg-cardinal'),
       hudDeg: document.getElementById('hud-hdg-deg'),
       hudEturn: document.getElementById('hud-eturn-tag'),
-      hudWr: document.getElementById('hud-wr-tag')
+      hudWr: document.getElementById('hud-wr-tag'),
+      rwrDetail: document.getElementById('rwr-threat-detail'),
+      rwrState: document.getElementById('rwr-state')
     };
     return this._mfdEls;
   }
@@ -233,19 +235,23 @@ class AvionicsUI {
     const cardStr = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8];
 
     this.setFastText(hudSpdMain, 'spdM', 'M ' + machNum.toFixed(2));
-    if (hudSpdMain) hudSpdMain.style.color = this.getSpeedColor(machNum, sOpt, u.effectiveMaxSpeed || 1.0);
+    this.setFastColor(hudSpdMain, 'spdMCol', this.getSpeedColor(machNum, sOpt, u.effectiveMaxSpeed || 1.0));
     this.setFastText(hudSpdArrow, 'spdA', u.speedTrend || '--');
-    this.setFastText(hudSpdSub, 'spdSub', Math.round(machNum * 1225).toLocaleString() + ' km/h');
+    const kmhRounded = Math.round(machNum * 1225);
+    if (this._cachedStyles.spdKmh !== kmhRounded) {
+      this._cachedStyles.spdKmh = kmhRounded;
+      this.setFastText(hudSpdSub, 'spdSub', kmhRounded.toLocaleString() + ' km/h');
+    }
 
     this.setFastText(hudAltMain, 'altM', 'FL' + Math.round(u.altFt / 100));
-    if (hudAltMain) hudAltMain.style.color = this.getAltColor(u.altFt);
+    this.setFastColor(hudAltMain, 'altMCol', this.getAltColor(u.altFt));
     this.setFastText(hudAltArrow, 'altA', u.altTrend || '--');
     const vsiStr = (fpm > 0 ? '+' : '') + fpm + ' fpm ' + (fpm > 300 ? 'CLIMB' : (fpm < -300 ? 'DIVE' : 'LVL'));
     this.setFastText(hudVsi, 'vsi', vsiStr);
-    if (hudVsi) hudVsi.style.color = fpm > 300 ? '#7cdca6' : (fpm < -300 ? '#f26d7d' : '#9aa0ad');
+    this.setFastColor(hudVsi, 'vsiCol', fpm > 300 ? '#7cdca6' : (fpm < -300 ? '#f26d7d' : '#9aa0ad'));
 
     this.setFastText(hudCallsign, 'hCs', `${callsignText.toUpperCase()}${u.isAce ? ' [ACE]' : (u.isFlightLead ? ' [LEAD]' : '')}`);
-    if (hudCallsign) hudCallsign.style.color = u.isAce ? '#f5d376' : (u.isFlightLead ? '#a8c7fa' : (isFriendly ? '#a8c7fa' : '#f26d7d'));
+    this.setFastColor(hudCallsign, 'hCsCol', u.isAce ? '#f5d376' : (u.isFlightLead ? '#a8c7fa' : (isFriendly ? '#a8c7fa' : '#f26d7d')));
     this.setFastText(hudModel, 'hMod', `${modelName.toUpperCase()} - ${u.spec ? u.spec.role.toUpperCase() : 'AIRCRAFT'}`);
     this.setFastText(hudCardinal, 'hCard', cardStr);
     this.setFastText(hudDeg, 'hDeg', String(deg).padStart(3, '0') + '\u00B0');
@@ -253,31 +259,36 @@ class AvionicsUI {
     if (hudEturn) {
       if (u.isCoffin) {
         this.setFastText(hudEturn, 'hTurn', 'TURN: 100% LOCKED');
-        hudEturn.style.color = '#c7d2fe';
+        this.setFastColor(hudEturn, 'hTurnCol', '#c7d2fe');
       } else {
         this.setFastText(hudEturn, 'hTurn', 'TURN: ' + Math.round(eturn * 100) + '%' + (eturn >= 0.88 ? ' OPT' : ''));
-        hudEturn.style.color = this.getTurnColor(eturn, false);
+        this.setFastColor(hudEturn, 'hTurnCol', this.getTurnColor(eturn, false));
       }
     }
 
     if (hudWr) {
       const pPct = Math.round((u.Wr || 0) * 100);
       this.setFastText(hudWr, 'hWr', 'LOAD: ' + pPct + '% ' + (pPct <= 35 ? 'LIGHT' : (pPct <= 60 ? 'NORM' : (pPct <= 80 ? 'HEAVY' : 'OVERLOAD'))));
-      hudWr.style.color = this.getLoadColor(u.Wr || 0);
+      this.setFastColor(hudWr, 'hWrCol', this.getLoadColor(u.Wr || 0));
     }
 
     const pct = Math.round((u.engineAlpha !== undefined ? u.engineAlpha : 0.50) * 100);
     const targetMach = u.getTargetMach();
 
-    if (slider && document.activeElement !== slider) {
+    if (slider && document.activeElement !== slider && this._cachedStyles.sliderVal !== pct) {
+      this._cachedStyles.sliderVal = pct;
       slider.value = pct;
     }
 
     if (alphaLabel) {
       const modeText = pct > 85 ? 'AFTERBURNER' : (pct > 75 ? 'MIL POWER' : (pct > 35 ? 'CRUISE' : 'IDLE'));
       this.setFastText(alphaLabel, 'alphaLbl', `${pct}% ${modeText} [M ${targetMach.toFixed(2)}]`);
-      alphaLabel.style.color = pct > 85 ? '#f2a66e' : '#a8c7fa';
-      alphaLabel.classList.toggle('burner', pct > 85);
+      this.setFastColor(alphaLabel, 'alphaLblCol', pct > 85 ? '#f2a66e' : '#a8c7fa');
+      const isBurner = pct > 85;
+      if (this._cachedStyles.alphaBurner !== isBurner) {
+        this._cachedStyles.alphaBurner = isBurner;
+        alphaLabel.classList.toggle('burner', isBurner);
+      }
     }
 
     if (rtbBtn) {
@@ -376,13 +387,15 @@ class AvionicsUI {
     }
 
     const rwrState = this._rwrStableState;
-    const detailEl = document.getElementById('rwr-threat-detail');
-    this.setFastText(detailEl, 'rwrDetail', detailText);
+    const mfdEls = this.getMfdEls();
+    this.setFastText(mfdEls.rwrDetail, 'rwrDetail', detailText);
 
-    const indicator = document.getElementById('rwr-state');
+    const indicator = mfdEls.rwrState;
     if (indicator) {
-      if (indicator.className !== 'rwr-status ' + rwrState) {
-        indicator.className = 'rwr-status ' + rwrState;
+      const nextCls = 'rwr-status ' + rwrState;
+      if (this._cachedStyles.rwrCls !== nextCls) {
+        this._cachedStyles.rwrCls = nextCls;
+        indicator.className = nextCls;
       }
       const rwrLabel = (rwrState === 'lock') ? 'RADAR LOCK (WARNING)' :
                        (rwrState === 'sweep') ? 'RADAR SWEEP' : 'SEARCH CLEAR';
