@@ -69,6 +69,8 @@ class AirspaceStandoffGame {
     this.vpHostile = 0;
     this.isGameOver = false;
     this.animFrameId = null;
+    this._loopTimerId = null;
+    this._loopFn = null;
     this.matchStartTime = 0;
 
     this.stats = { blueLosses: 0, redLosses: 0, missilesLaunched: 0, salvoCoordinatedHits: 0, defensiveIntercepts: 0 };
@@ -218,14 +220,30 @@ class AirspaceStandoffGame {
     return SaveGameManager.loadSortie(this);
   }
 
-  abortSortie() {
+  stopLoop() {
+    if (this._loopTimerId) { clearTimeout(this._loopTimerId); this._loopTimerId = null; }
     if (this.animFrameId) { cancelAnimationFrame(this.animFrameId); this.animFrameId = null; }
+  }
+
+  wakeLoop() {
+    if (this.isGameOver || !this._loopFn) return;
+    if (this.radar) this.radar._dirty = true;
+    if (this._loopTimerId) {
+      clearTimeout(this._loopTimerId);
+      this._loopTimerId = null;
+      this.animFrameId = requestAnimationFrame(this._loopFn);
+    }
+  }
+
+  abortSortie() {
+    this.stopLoop();
     this.triggerGameOver(false, 'SORTIE ABORTED - WITHDRAWAL');
     if (typeof AudioSys !== 'undefined') AudioSys.playClick();
   }
 
   returnToHangar() {
-    if (this.animFrameId) { cancelAnimationFrame(this.animFrameId); this.animFrameId = null; }
+    this.stopLoop();
+    this._loopFn = null;
     const hudContainer = document.getElementById('hud-container');
     const procModal = document.getElementById('procurement-modal');
     if (hudContainer) hudContainer.classList.add('hidden');
@@ -242,16 +260,63 @@ class AirspaceStandoffGame {
   }
 
   startLoop() {
-    if (this.animFrameId) { cancelAnimationFrame(this.animFrameId); this.animFrameId = null; }
+    this.stopLoop();
     this.isGameOver = false;
     this.simulation.captureReplayFrame(true);
-    let lastTime = performance.now(), mfdThrottle = 0, rosterThrottle = 0;
+    let lastTime = performance.now();
+    let nextDueTime = lastTime;
+    let mfdThrottle = 0, rosterThrottle = 0;
     const renderPayload = { alliedAircraft: this.alliedAircraft, hostileAircraft: this.hostileAircraft, surfaceUnits: this.surfaceUnits, missiles: this.missiles, activeUnit: null, selectedTarget: null, inspectionEntity: null, inspectionMode: false };
 
+    const scheduleNext = (isPausedIdle) => {
+      if (this.isGameOver) return;
+      if (isPausedIdle) {
+        this._loopTimerId = setTimeout(() => {
+          this._loopTimerId = null;
+          if (!this.isGameOver) this.animFrameId = requestAnimationFrame(loop);
+        }, 120);
+        return;
+      }
+      const isCapped = Boolean(this.settings && typeof this.settings.isFpsCapped === 'function' && this.settings.isFpsCapped());
+      if (isCapped) {
+        const waitMs = nextDueTime - performance.now();
+        if (waitMs > 3) {
+          this._loopTimerId = setTimeout(() => {
+            this._loopTimerId = null;
+            if (!this.isGameOver) this.animFrameId = requestAnimationFrame(loop);
+          }, Math.max(1, Math.floor(waitMs - 2)));
+          return;
+        }
+      }
+      this.animFrameId = requestAnimationFrame(loop);
+    };
+
     const loop = (currTime) => {
-      const dt = Math.min(0.08, (currTime - lastTime) / 1000.0);
+      this.animFrameId = null;
+      if (this.isGameOver) return;
+
+      const isCapped = Boolean(this.settings && typeof this.settings.isFpsCapped === 'function' && this.settings.isFpsCapped());
+      const targetFps = (this.settings && typeof this.settings.getTargetFps === 'function') ? this.settings.getTargetFps() : 60;
+      const intervalMs = 1000 / Math.max(20, targetFps);
+
+      if (isCapped && (currTime < nextDueTime - 1.5)) {
+        scheduleNext(false);
+        return;
+      }
+
+      const rawDt = Math.max(0.001, (currTime - lastTime) / 1000.0);
+      const dt = Math.min(0.10, rawDt);
       lastTime = currTime;
-      if (!this.isGameOver) this.simulation.step(dt);
+
+      if (isCapped) {
+        nextDueTime = Math.max(currTime + intervalMs * 0.5, nextDueTime + intervalMs);
+        if (nextDueTime > currTime + intervalMs * 1.5) nextDueTime = currTime + intervalMs;
+      } else {
+        nextDueTime = currTime;
+      }
+
+      const isPaused = Boolean(this.simulation && this.simulation.isPaused);
+      if (!isPaused) this.simulation.step(dt);
 
       renderPayload.alliedAircraft = this.alliedAircraft;
       renderPayload.hostileAircraft = this.hostileAircraft;
@@ -261,7 +326,13 @@ class AirspaceStandoffGame {
       renderPayload.selectedTarget = this.selectedTarget;
       renderPayload.inspectionEntity = this.inspection && this.inspection.isOpen ? this.inspection.selectedEntity : null;
       renderPayload.inspectionMode = Boolean(this.inspection && this.inspection.isOpen);
-      this.radar.render(renderPayload);
+
+      if (isPaused && this.radar.shouldSkipPausedRender(renderPayload)) {
+        scheduleNext(true);
+        return;
+      }
+
+      this.radar.render(renderPayload, dt);
 
       mfdThrottle += dt;
       if (mfdThrottle >= 0.10) {
@@ -274,8 +345,10 @@ class AirspaceStandoffGame {
         rosterThrottle = 0;
         this.avionics.renderFlightRoster();
       }
-      if (!this.isGameOver) this.animFrameId = requestAnimationFrame(loop);
+      scheduleNext(false);
     };
+
+    this._loopFn = loop;
     this.animFrameId = requestAnimationFrame(loop);
   }
 
@@ -283,7 +356,8 @@ class AirspaceStandoffGame {
     this.isGameOver = true;
     if (typeof SaveGameManager !== 'undefined') SaveGameManager.markSaveCompleted(this);
     if (this.inspection) this.inspection.recordEvent('MISSION END', msg || (blueWon ? 'Victory' : 'Defeat'), null, null, { result: blueWon ? 'VICTORY' : 'DEFEAT' });
-    if (this.animFrameId) { cancelAnimationFrame(this.animFrameId); this.animFrameId = null; }
+    this.stopLoop();
+    this._loopFn = null;
     this.simulation.captureReplayFrame(true);
     if (typeof DebriefReportSystem === 'undefined') throw new Error('DebriefReportSystem is not loaded.');
     DebriefReportSystem.renderSortieSummary(this, blueWon, msg);

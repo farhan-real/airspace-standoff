@@ -173,10 +173,22 @@ class MissileEntity {
     }
 
     const isPowered = (this.stage === 'BOOST' || this.stage === 'PULSE 2' || this.stage === 'RAMJET' || this.stage === 'SUSTAIN' || this.stage === 'DIVE');
-    this.trail.unshift({ x: this.x, y: this.y, alpha: isPowered ? 1.0 : 0.45 });
     const maxTrail = isPowered ? 12 : 6;
-    while (this.trail.length > maxTrail) this.trail.pop();
-    for (const p of this.trail) p.alpha -= dt * 1.3;
+    const trail = this.trail;
+    let recycledPt = null;
+    while (trail.length >= maxTrail) {
+      recycledPt = trail.pop();
+    }
+    if (recycledPt) {
+      recycledPt.x = this.x;
+      recycledPt.y = this.y;
+      recycledPt.alpha = isPowered ? 1.0 : 0.45;
+      trail.unshift(recycledPt);
+    } else {
+      trail.unshift({ x: this.x, y: this.y, alpha: isPowered ? 1.0 : 0.45 });
+    }
+    const alphaDrop = dt * 1.3;
+    for (let i = 0; i < trail.length; i++) trail[i].alpha -= alphaDrop;
 
     const dist = Math.hypot(this.target.x - this.x, this.target.y - this.y);
 

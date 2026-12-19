@@ -4,3 +4,5 @@
 *.ps1
 *.txt
 *.sh
+*.md
+!README.md

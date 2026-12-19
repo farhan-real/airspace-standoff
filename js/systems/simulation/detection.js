@@ -11,6 +11,11 @@ class SimulationDetectionSystem {
     this.game = simulationSystem.game;
     this.scanInterval = 0.10;
     this.scanTimer = 0.0;
+    this._blueSensors = [];
+    this._redSensors = [];
+    this._liveHostiles = [];
+    this._liveAllies = [];
+    this._frameJammers = [];
   }
 
   update(dt) {
@@ -31,19 +36,84 @@ class SimulationDetectionSystem {
       return;
     }
 
-    this.game.detectedByBlue = new Set();
-    this.game.detectedByRed = new Set();
+    if (!this.game.detectedByBlue) this.game.detectedByBlue = new Set();
+    else this.game.detectedByBlue.clear();
+    if (!this.game.detectedByRed) this.game.detectedByRed = new Set();
+    else this.game.detectedByRed.clear();
 
-    const blueSensors = this.game.alliedAircraft.filter(a => a.hp > 0.05).concat(
-      this.game.surfaceUnits.filter(s => s.team === 'friendly' && s.hp > 0)
-    );
+    const blueSensors = this._blueSensors;
+    const redSensors = this._redSensors;
+    const liveHostiles = this._liveHostiles;
+    const liveAllies = this._liveAllies;
+    const frameJammers = this._frameJammers;
+    blueSensors.length = 0;
+    redSensors.length = 0;
+    liveHostiles.length = 0;
+    liveAllies.length = 0;
+    frameJammers.length = 0;
 
-    const liveHostiles = this.game.hostileAircraft.filter(h => h.hp > 0.05);
+    const alliedList = this.game.alliedAircraft;
+    for (let i = 0; i < alliedList.length; i++) {
+      const a = alliedList[i];
+      if (a && a.hp > 0.05) {
+        blueSensors.push(a);
+        liveAllies.push(a);
+      }
+    }
+    const hostileList = this.game.hostileAircraft;
+    for (let i = 0; i < hostileList.length; i++) {
+      const h = hostileList[i];
+      if (h && h.hp > 0.05) {
+        redSensors.push(h);
+        liveHostiles.push(h);
+      }
+    }
+    const surfaceList = this.game.surfaceUnits;
+    for (let i = 0; i < surfaceList.length; i++) {
+      const s = surfaceList[i];
+      if (!s || s.hp <= 0) continue;
+      if (s.team === 'friendly') blueSensors.push(s);
+      else if (s.team === 'hostile') redSensors.push(s);
+      if (s.hp > 0.05 && s.isJammerStation && s.jamEfficiency > 0 && !(s.emconTimer > 0)) {
+        frameJammers.push(s);
+      }
+    }
+
+    const computeJamAtPoint = (x, y, againstTeam) => {
+      let maxJam = 0.0;
+      for (let k = 0; k < frameJammers.length; k++) {
+        const jam = frameJammers[k];
+        if (jam.team === againstTeam || jam.jamEfficiency <= maxJam) continue;
+        const r = jam.rangeKm;
+        const dx = x - jam.x, dy = y - jam.y;
+        if (dx * dx + dy * dy <= r * r) maxJam = jam.jamEfficiency;
+      }
+      return maxJam;
+    };
+
+    if (runFullScan && frameJammers.length > 0) {
+      for (let i = 0; i < blueSensors.length; i++) {
+        blueSensors[i]._frameGndJam = computeJamAtPoint(blueSensors[i].x, blueSensors[i].y, 'friendly');
+      }
+      for (let i = 0; i < redSensors.length; i++) {
+        redSensors[i]._frameGndJam = computeJamAtPoint(redSensors[i].x, redSensors[i].y, 'hostile');
+      }
+      for (let i = 0; i < liveHostiles.length; i++) {
+        liveHostiles[i]._frameGndJamOwn = computeJamAtPoint(liveHostiles[i].x, liveHostiles[i].y, 'friendly');
+      }
+      for (let i = 0; i < liveAllies.length; i++) {
+        liveAllies[i]._frameGndJamOwn = computeJamAtPoint(liveAllies[i].x, liveAllies[i].y, 'hostile');
+      }
+    }
+
+    const prevFrameJammers = Physics._frameJammers;
+    Physics._frameJammers = frameJammers;
+    try {
     const isAttackMode = (this.game.scenarioMode === 'ATTACK');
     const isUplinkActive = !isAttackMode && (liveHostiles.length > 0 && liveHostiles.length <= uplinkThreshold);
 
-    for (let i = 0; i < this.game.hostileAircraft.length; i++) {
-      const h = this.game.hostileAircraft[i];
+    for (let i = 0; i < hostileList.length; i++) {
+      const h = hostileList[i];
       if (!h || h.hp <= 0.05) continue;
       this.game.detectedByBlue.add(h.id);
 
@@ -52,17 +122,18 @@ class SimulationDetectionSystem {
         for (let j = 0; j < blueSensors.length; j++) {
           const sensor = blueSensors[j];
           const dx = h.x - sensor.x, dy = h.y - sensor.y;
-          const dist = Math.hypot(dx, dy);
+          const distSq = dx * dx + dy * dy;
           const maxDist = Physics.getRadarMaxDetectionRange(sensor, h, this.sim.weatherClouds);
           let irstDetects = false;
           const sensorIrstRange = sensor.hasIRST ? (sensor.irstRangeKm || 28.0) : 0.0;
-          if (sensorIrstRange > 0 && dist <= sensorIrstRange) {
+          if (sensorIrstRange > 0 && distSq <= sensorIrstRange * sensorIrstRange) {
             const halfCone = (((sensor.spec && sensor.spec.radarConeDeg) ? sensor.spec.radarConeDeg : 140) / 2.0) * (Math.PI / 180.0);
             let angleDiff = Math.abs((sensor.heading || 0) - Math.atan2(dy, dx));
             while (angleDiff > Math.PI) angleDiff = Math.abs(angleDiff - Math.PI * 2);
             if (angleDiff <= Math.max(halfCone, 1.15)) irstDetects = true;
           }
-          if ((maxDist > 0.0 && dist <= maxDist) || irstDetects) {
+          if ((maxDist > 0.0 && distSq <= maxDist * maxDist) || irstDetects) {
+            const dist = Math.sqrt(distSq);
             inSensorRange = true;
             if (dist <= 18.0 || irstDetects) isImmediateBurnThrough = true;
             const idSpeed = (typeof sensor.radarIdentifySpeed === 'number') ? sensor.radarIdentifySpeed : 1.0;
@@ -106,7 +177,8 @@ class SimulationDetectionSystem {
     }
 
     if (isUplinkActive) {
-      for (const h of liveHostiles) {
+      for (let i = 0; i < liveHostiles.length; i++) {
+        const h = liveHostiles[i];
         this.game.detectedByBlue.add(h.id);
         h.trackDurationBlue = Math.max(h.trackDurationBlue, 10.0);
         h.identifiedByBlue = true;
@@ -123,12 +195,8 @@ class SimulationDetectionSystem {
       this.sim._satelliteUplinkAnnouncedBlue = false;
     }
 
-    const redSensors = this.game.hostileAircraft.filter(a => a.hp > 0.05).concat(
-      this.game.surfaceUnits.filter(s => s.team === 'hostile' && s.hp > 0)
-    );
-
-    for (let i = 0; i < this.game.alliedAircraft.length; i++) {
-      const a = this.game.alliedAircraft[i];
+    for (let i = 0; i < alliedList.length; i++) {
+      const a = alliedList[i];
       if (!a || a.hp <= 0.05) continue;
       this.game.detectedByRed.add(a.id);
 
@@ -139,13 +207,13 @@ class SimulationDetectionSystem {
         for (let j = 0; j < redSensors.length; j++) {
           const s = redSensors[j];
           const dx = a.x - s.x, dy = a.y - s.y;
-          const dist = Math.hypot(dx, dy);
-          if (s.isPassiveElint && (a.spec.R_0 > 0) && dist <= s.rangeKm) {
+          const distSq = dx * dx + dy * dy;
+          if (s.isPassiveElint && (a.spec.R_0 > 0) && distSq <= s.rangeKm * s.rangeKm) {
             inRedSensor = true; redIdRate = Math.max(redIdRate, 1.5); break;
           }
           const sIrstRange = s.hasIRST ? (s.irstRangeKm || 28.0) : 0.0;
           let irstHit = false;
-          if (sIrstRange > 0 && dist <= sIrstRange) {
+          if (sIrstRange > 0 && distSq <= sIrstRange * sIrstRange) {
             const halfCone = (((s.spec && s.spec.radarConeDeg) ? s.spec.radarConeDeg : 140) / 2.0) * (Math.PI / 180.0);
             let angleDiff = Math.abs((s.heading || 0) - Math.atan2(dy, dx));
             while (angleDiff > Math.PI) angleDiff = Math.abs(angleDiff - Math.PI * 2);
@@ -153,7 +221,7 @@ class SimulationDetectionSystem {
           }
           if (irstHit || Physics.canRadarDetect(s, a, this.sim.weatherClouds)) {
             inRedSensor = true;
-            if (dist <= 18.0 || irstHit) redBurnThrough = true;
+            if (distSq <= 324.0 || irstHit) redBurnThrough = true;
             const sRate = (typeof s.radarIdentifySpeed === 'number') ? s.radarIdentifySpeed : 1.0;
             if (sRate > redIdRate) redIdRate = sRate;
           }
@@ -191,13 +259,22 @@ class SimulationDetectionSystem {
       }
     }
 
-    this.processGroundRecon(dt, runFullScan);
-    this.processAuxiliaryContacts(baseAirIdTime, baseMslIdTime, dt, blueSensors, is2P);
+    this.processGroundRecon(dt, runFullScan, liveAllies);
+    this.processAuxiliaryContacts(baseAirIdTime, baseMslIdTime, dt, blueSensors, is2P, runFullScan);
+    } finally {
+      Physics._frameJammers = prevFrameJammers;
+      if (runFullScan && frameJammers.length > 0) {
+        for (let i = 0; i < blueSensors.length; i++) blueSensors[i]._frameGndJam = undefined;
+        for (let i = 0; i < redSensors.length; i++) redSensors[i]._frameGndJam = undefined;
+        for (let i = 0; i < liveHostiles.length; i++) liveHostiles[i]._frameGndJamOwn = undefined;
+        for (let i = 0; i < liveAllies.length; i++) liveAllies[i]._frameGndJamOwn = undefined;
+      }
+    }
   }
 
-  processGroundRecon(dt, runFullScan) {
+  processGroundRecon(dt, runFullScan, cachedLiveAllies = null) {
     const isAttack = (this.game.scenarioMode === 'ATTACK');
-    const liveAllies = this.game.alliedAircraft.filter(a => a.hp > 0.05);
+    const liveAllies = cachedLiveAllies || this.game.alliedAircraft.filter(a => a.hp > 0.05);
 
     for (let i = 0; i < this.game.surfaceUnits.length; i++) {
       const s = this.game.surfaceUnits[i];
@@ -280,7 +357,7 @@ class SimulationDetectionSystem {
     }
   }
 
-  processAuxiliaryContacts(baseAirIdTime, baseMslIdTime, dt, blueSensors, is2P) {
+  processAuxiliaryContacts(baseAirIdTime, baseMslIdTime, dt, blueSensors, is2P, runFullScan = true) {
     for (const ghost of this.sim.ghostContacts) {
       if (ghost.hp <= 0 || ghost.isDissolved) continue;
       this.game.detectedByBlue.add(ghost.id);
@@ -314,10 +391,18 @@ class SimulationDetectionSystem {
         if (!isConcealed) {
           let detected = Boolean(m.target && m.target.team === 'friendly');
           if (!detected) {
-            for (let s = 0; s < blueSensors.length; s++) {
-              const sensor = blueSensors[s];
-              const maxDist = Physics.getRadarMaxDetectionRange(sensor, m, this.sim.weatherClouds);
-              if (maxDist > 0.0 && Math.hypot(m.x - sensor.x, m.y - sensor.y) <= maxDist) { detected = true; break; }
+            if (runFullScan || m._inBlueSensor === undefined) {
+              for (let s = 0; s < blueSensors.length; s++) {
+                const sensor = blueSensors[s];
+                const maxDist = Physics.getRadarMaxDetectionRange(sensor, m, this.sim.weatherClouds);
+                if (maxDist > 0.0) {
+                  const mdx = m.x - sensor.x, mdy = m.y - sensor.y;
+                  if (mdx * mdx + mdy * mdy <= maxDist * maxDist) { detected = true; break; }
+                }
+              }
+              m._inBlueSensor = detected;
+            } else {
+              detected = m._inBlueSensor;
             }
           }
           if (detected) {

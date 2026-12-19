@@ -41,6 +41,7 @@ class PointerControlsHandler {
           if (this.game.radar.cam) this.game.radar.cam.trackingUnit = null;
           this.game.radar.cam.zoomAtCenter(ratio > 1 ? 1.04 : 0.96);
           this.pinchStartDist = curDist;
+          if (typeof this.game.radar.markDirty === 'function') this.game.radar.markDirty(true);
         }
       }
     }, { passive: false });
@@ -95,10 +96,15 @@ class PointerControlsHandler {
           const maxPanY = cfg.THEATER_HEIGHT_KM;
           this.game.radar.panX = Math.max(-50, Math.min(maxPanX + 50, this.game.radar.panX));
           this.game.radar.panY = Math.max(-30, Math.min(maxPanY + 30, this.game.radar.panY));
+          if (typeof this.game.radar.markDirty === 'function') this.game.radar.markDirty(true);
         }
       } else {
         const candidate = this.findClosestContactInScreenSpace(curX, curY, 32);
-        this.game.radar.hoveredContact = candidate ? candidate.entity : null;
+        const nextHover = candidate ? candidate.entity : null;
+        if (this.game.radar.hoveredContact !== nextHover) {
+          this.game.radar.hoveredContact = nextHover;
+          if (typeof this.game.radar.markDirty === 'function') this.game.radar.markDirty(true);
+        }
       }
     });
 

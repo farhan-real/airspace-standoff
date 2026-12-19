@@ -3,6 +3,53 @@
  */
 
 class SurfaceCombatSystem {
+  static _frameCache = null;
+
+  static prepareFrameCache(game) {
+    if (!game || !Array.isArray(game.surfaceUnits)) {
+      this._frameCache = null;
+      return null;
+    }
+    const cache = this._frameCache || {
+      friendly: { hasPower: false, power: [], munition: [], comms: [], c2: [], ew: [] },
+      hostile: { hasPower: false, power: [], munition: [], comms: [], c2: [], ew: [] }
+    };
+    const resetTeam = (tc) => {
+      tc.hasPower = false;
+      tc.power.length = 0;
+      tc.munition.length = 0;
+      tc.comms.length = 0;
+      tc.c2.length = 0;
+      tc.ew.length = 0;
+    };
+    resetTeam(cache.friendly);
+    resetTeam(cache.hostile);
+
+    const allSurf = game.surfaceUnits;
+    for (let i = 0; i < allSurf.length; i++) {
+      const s = allSurf[i];
+      if (!s) continue;
+      const tc = s.team === 'hostile' ? cache.hostile : (s.team === 'friendly' ? cache.friendly : null);
+      if (!tc) continue;
+      if (s.isPowerNode) {
+        tc.hasPower = true;
+        if (s.hp > 0.05) tc.power.push(s);
+      }
+      if (s.isMunitionDepot) tc.munition.push(s);
+      if (s.hp > 0.05) {
+        if (s.isCommsRelay) tc.comms.push(s);
+        if (s.isCommandNode) tc.c2.push(s);
+        if (s.category === 'EW_RADAR' && s.emconTimer <= 0) tc.ew.push(s);
+      }
+    }
+    this._frameCache = cache;
+    return cache;
+  }
+
+  static clearFrameCache() {
+    this._frameCache = null;
+  }
+
   static getAttackModifiers(unit) {
     const game = window.Game;
     if (!game) throw new Error('window.Game is required by SurfaceCombatSystem.getAttackModifiers.');
@@ -24,26 +71,73 @@ class SurfaceCombatSystem {
 
     const diff = window.ATTACK_DIFFICULTIES[game.attackDifficulty];
     const doc = window.ATTACK_DOCTRINES[game.attackDoctrine];
-    const allSurf = game.surfaceUnits;
+    const fc = this._frameCache;
+    const ux = unit.x, uy = unit.y;
+    let isPowerActive = true;
+    let munitionMult = 1.0;
+    let hasComms = false;
+    let hasC2 = false;
+    let hasEwCue = false;
+    let hasLowAltCue = false;
 
-    const hasPowerSub = allSurf.some(s => s.team === unit.team && s.isPowerNode);
-    const alivePower = allSurf.some(s => s.team === unit.team && s.isPowerNode && s.hp > 0.05 && Math.hypot(s.x - unit.x, s.y - unit.y) <= 58.0);
-    const isPowerActive = !hasPowerSub || alivePower;
-
-    const hasMunitionNearby = allSurf.some(s => s.team === unit.team && s.isMunitionDepot && Math.hypot(s.x - unit.x, s.y - unit.y) <= 65.0);
-    const aliveMunition = allSurf.some(s => s.team === unit.team && s.isMunitionDepot && s.hp > 0.05 && Math.hypot(s.x - unit.x, s.y - unit.y) <= 65.0);
-    const munitionMult = (hasMunitionNearby && !aliveMunition) ? 1.80 : 1.0;
-
-    const hasComms = allSurf.some(s => s.team === unit.team && s.isCommsRelay && s.hp > 0.05 && Math.hypot(s.x - unit.x, s.y - unit.y) <= 65.0);
-    const hasC2 = allSurf.some(s => s.team === unit.team && s.isCommandNode && s.hp > 0.05 && Math.hypot(s.x - unit.x, s.y - unit.y) <= 75.0);
-    const ewRadars = allSurf.filter(s => s.team === unit.team && s.category === 'EW_RADAR' && s.hp > 0.05 && s.emconTimer <= 0);
-
-    let hasEwCue = false, hasLowAltCue = false;
-    for (const ew of ewRadars) {
-      const dist = Math.hypot(ew.x - unit.x, ew.y - unit.y);
-      if (dist <= 90.0 || (hasComms && dist <= 135.0)) {
-        hasEwCue = true;
-        if (ew.lowAltCueBonus) hasLowAltCue = true;
+    if (fc) {
+      const tc = unit.team === 'hostile' ? fc.hostile : fc.friendly;
+      if (tc.hasPower) {
+        isPowerActive = false;
+        for (let i = 0; i < tc.power.length; i++) {
+          const s = tc.power[i];
+          const dx = s.x - ux, dy = s.y - uy;
+          if (dx * dx + dy * dy <= 3364.0) { isPowerActive = true; break; }
+        }
+      }
+      let hasMunitionNearby = false, aliveMunition = false;
+      for (let i = 0; i < tc.munition.length; i++) {
+        const s = tc.munition[i];
+        const dx = s.x - ux, dy = s.y - uy;
+        if (dx * dx + dy * dy <= 4225.0) {
+          hasMunitionNearby = true;
+          if (s.hp > 0.05) { aliveMunition = true; break; }
+        }
+      }
+      if (hasMunitionNearby && !aliveMunition) munitionMult = 1.80;
+      for (let i = 0; i < tc.comms.length; i++) {
+        const s = tc.comms[i];
+        const dx = s.x - ux, dy = s.y - uy;
+        if (dx * dx + dy * dy <= 4225.0) { hasComms = true; break; }
+      }
+      for (let i = 0; i < tc.c2.length; i++) {
+        const s = tc.c2[i];
+        const dx = s.x - ux, dy = s.y - uy;
+        if (dx * dx + dy * dy <= 5625.0) { hasC2 = true; break; }
+      }
+      const ewRangeSq = hasComms ? 18225.0 : 8100.0;
+      for (let i = 0; i < tc.ew.length; i++) {
+        const ew = tc.ew[i];
+        const dx = ew.x - ux, dy = ew.y - uy;
+        if (dx * dx + dy * dy <= ewRangeSq) {
+          hasEwCue = true;
+          if (ew.lowAltCueBonus) hasLowAltCue = true;
+        }
+      }
+    } else {
+      const allSurf = game.surfaceUnits;
+      const hasPowerSub = allSurf.some(s => s.team === unit.team && s.isPowerNode);
+      const alivePower = allSurf.some(s => s.team === unit.team && s.isPowerNode && s.hp > 0.05 && Math.hypot(s.x - ux, s.y - uy) <= 58.0);
+      isPowerActive = !hasPowerSub || alivePower;
+      const hasMunitionNearby = allSurf.some(s => s.team === unit.team && s.isMunitionDepot && Math.hypot(s.x - ux, s.y - uy) <= 65.0);
+      const aliveMunition = allSurf.some(s => s.team === unit.team && s.isMunitionDepot && s.hp > 0.05 && Math.hypot(s.x - ux, s.y - uy) <= 65.0);
+      munitionMult = (hasMunitionNearby && !aliveMunition) ? 1.80 : 1.0;
+      hasComms = allSurf.some(s => s.team === unit.team && s.isCommsRelay && s.hp > 0.05 && Math.hypot(s.x - ux, s.y - uy) <= 65.0);
+      hasC2 = allSurf.some(s => s.team === unit.team && s.isCommandNode && s.hp > 0.05 && Math.hypot(s.x - ux, s.y - uy) <= 75.0);
+      const ewRange = hasComms ? 135.0 : 90.0;
+      for (let i = 0; i < allSurf.length; i++) {
+        const ew = allSurf[i];
+        if (ew.team === unit.team && ew.category === 'EW_RADAR' && ew.hp > 0.05 && ew.emconTimer <= 0) {
+          if (Math.hypot(ew.x - ux, ew.y - uy) <= ewRange) {
+            hasEwCue = true;
+            if (ew.lowAltCueBonus) hasLowAltCue = true;
+          }
+        }
       }
     }
 
@@ -127,17 +221,24 @@ class SurfaceCombatSystem {
 
     const activeFloorFt = mods.hasLowAltCue ? unit.cuedMinAltFt : unit.minAltFt;
     const engageLimit = effectiveRange * (isAttackMode ? mods.ambushRatio : 1.0);
-    const activeFromBattery = spawnedMissiles.filter(m => m && m.active && m.source && m.source.id === unit.id);
+    let activeFromBatteryCount = 0;
+    for (let i = 0; i < spawnedMissiles.length; i++) {
+      const m = spawnedMissiles[i];
+      if (m && m.active && m.source && m.source.id === unit.id) activeFromBatteryCount++;
+    }
     let chosen = null, chosenDist = 9999;
 
-    for (const plane of enemyAircraftList) {
+    for (let p = 0; p < enemyAircraftList.length; p++) {
+      const plane = enemyAircraftList[p];
       if (!plane || plane.hp <= 0.05 || plane.isCivilian || plane.groundPhase) continue;
       if (!is2P && !isAttackMode && !plane.isDecoyDrone && !plane.isIdentifiedBy(unit.team)) continue;
 
-      const dist = Math.hypot(plane.x - unit.x, plane.y - unit.y);
+      const dx = plane.x - unit.x, dy = plane.y - unit.y;
+      const distSq = dx * dx + dy * dy;
+      const dist = Math.sqrt(distSq);
       const planeAlt = typeof plane.altFt === 'number' ? plane.altFt : 28000;
       const tfrMaskFt = (plane.hasTfrMasking && planeAlt <= 10000) ? plane.tfrFloorBonusFt : 0;
-      const bestJam = (unit.isEmitter && unit.missileSpec.seeker === 'ARH') ? this.getActiveJammingAgainstSurface(unit, plane) : 0.0;
+      const bestJam = (unit.isEmitter && unit.missileSpec.seeker === 'ARH' && dist <= engageLimit * 1.1) ? this.getActiveJammingAgainstSurface(unit, plane) : 0.0;
       const jamRangeMult = 1.0 - Math.min(0.45, bestJam * 0.55);
       const rcsFactor = Math.max(0.45, Math.min(1.0, Math.pow(Math.max(0.0005, plane.effectiveRcs), 0.16)));
 
@@ -148,14 +249,25 @@ class SurfaceCombatSystem {
       else unit.targetAcquireTimers.delete(plane.id);
 
       const reqDelay = mods.samReactionDelaySec * (1.0 + bestJam * 0.65);
-      const alreadyEngaged = activeFromBattery.some(m => m.target && m.target.id === plane.id);
-      if (inEnvelope && nextTimer >= reqDelay && !alreadyEngaged && dist < chosenDist) {
-        chosen = plane;
-        chosenDist = dist;
+      if (inEnvelope && nextTimer >= reqDelay && dist < chosenDist) {
+        let alreadyEngaged = false;
+        if (activeFromBatteryCount > 0) {
+          for (let i = 0; i < spawnedMissiles.length; i++) {
+            const m = spawnedMissiles[i];
+            if (m && m.active && m.source && m.source.id === unit.id && m.target && m.target.id === plane.id) {
+              alreadyEngaged = true;
+              break;
+            }
+          }
+        }
+        if (!alreadyEngaged) {
+          chosen = plane;
+          chosenDist = dist;
+        }
       }
     }
 
-    if (!chosen || unit.fireCooldown > 0 || activeFromBattery.length >= unit.maxActiveMissiles) return;
+    if (!chosen || unit.fireCooldown > 0 || activeFromBatteryCount >= unit.maxActiveMissiles) return;
 
     spawnedMissiles.push(new MissileEntity(Object.assign({}, unit.missileSpec), unit, chosen));
     unit.ammo = Math.max(0, unit.ammo - 1);
@@ -221,14 +333,19 @@ class SurfaceCombatSystem {
 
   static handlePointDefense(unit, enemyMissilesList, mods) {
     const pdRange = (unit.category === 'CIWS') ? Math.min(unit.rangeKm, 7.5) : Math.min(unit.rangeKm, 9.5);
-    const incoming = enemyMissilesList.filter(m =>
-      m.team !== unit.team && m.active &&
-      (!m._pdTestedBy || !m._pdTestedBy.has(unit.id)) &&
-      Math.hypot(m.x - unit.x, m.y - unit.y) <= pdRange
-    );
-    if (incoming.length === 0) return;
-
-    const targetMsl = incoming[0];
+    const pdRangeSq = pdRange * pdRange;
+    let targetMsl = null;
+    for (let i = 0; i < enemyMissilesList.length; i++) {
+      const m = enemyMissilesList[i];
+      if (!m || !m.active || m.team === unit.team) continue;
+      if (m._pdTestedBy && m._pdTestedBy.has(unit.id)) continue;
+      const dx = m.x - unit.x, dy = m.y - unit.y;
+      if (dx * dx + dy * dy <= pdRangeSq) {
+        targetMsl = m;
+        break;
+      }
+    }
+    if (!targetMsl) return;
     if (targetMsl.speed >= 5.0) return;
     if (!targetMsl._pdTestedBy) targetMsl._pdTestedBy = new Set();
     targetMsl._pdTestedBy.add(unit.id);

@@ -162,9 +162,9 @@ class AIEvasionHandler {
     return candidates[0].id;
   }
 
-  static handleDefensiveBehavior(hostile, profile, diffKey, dt, missiles, isFocused = true, airDoctrine = null) {
+  static handleDefensiveBehavior(hostile, profile, diffKey, dt, missiles, isFocused = true, airDoctrine = null, isPrefiltered = false) {
     if (!hostile || !missiles || hostile.hp <= 0.05) return;
-    const incoming = missiles.filter(m => m.active && m.target && m.target.id === hostile.id);
+    const incoming = isPrefiltered ? missiles : missiles.filter(m => m.active && m.target && m.target.id === hostile.id);
     if (incoming.length === 0) {
       if (hostile._aiManeuverTargetHdg !== null && hostile._aiManeuverTargetHdg !== undefined) {
         hostile.activeManeuverTimer = 0.0;
@@ -186,7 +186,10 @@ class AIEvasionHandler {
     if (!tier) throw new Error(`Unknown difficulty "${diffKey}" in AIEvasionHandler.`);
 
     const isAce = Boolean(hostile.isAce);
-    const nearestMsl = incoming.reduce((min, m) => (m.distanceToTarget < min.distanceToTarget ? m : min), incoming[0]);
+    let nearestMsl = incoming[0];
+    for (let i = 1; i < incoming.length; i++) {
+      if (incoming[i].distanceToTarget < nearestMsl.distanceToTarget) nearestMsl = incoming[i];
+    }
     const fp = (typeof AIFlightProfile !== 'undefined') ? AIFlightProfile.evaluate(hostile, diffKey) : null;
     const isStealth = Boolean(nearestMsl.isStealthMissile || (nearestMsl.rcs <= 0.005));
     const sensorAwareBonus = fp ? (((fp.hasIrst || hostile.hasDAS || hostile.hasESM) ? 2.2 : 0.0) + fp.wr * 2.2 + fp.useCaution * 2.6) * fp.precision : 0.0;
@@ -311,7 +314,7 @@ class AIEvasionHandler {
     }
   }
 
-  static coordinateAceTactics(aiCommander, aces, candidateTargets, visibleBunkers, clouds, allMissiles, profile, diffKey, dt, airDoctrine = null, atkDoctrine = null, untrackedContacts = []) {
+  static coordinateAceTactics(aiCommander, aces, candidateTargets, visibleBunkers, clouds, allMissiles, profile, diffKey, dt, airDoctrine = null, atkDoctrine = null, untrackedContacts = [], incomingByTarget = null) {
     if (!aces || aces.length === 0) return;
     const game = aiCommander.game;
     const aceProf = (window.AI_ACE_PROFILES && window.AI_ACE_PROFILES[diffKey]);
@@ -351,7 +354,8 @@ class AIEvasionHandler {
       if (Math.abs((ace.altFt || 28000) - desiredAlt) > 3500) ace.targetAltFt = desiredAlt;
 
       const mergedAceProfile = Object.assign({}, profile, aceProf, { notchChance: aceTier.notchRate });
-      this.handleDefensiveBehavior(ace, mergedAceProfile, diffKey, dt, allMissiles, isFocused, airDoctrine);
+      const aceIncoming = incomingByTarget ? (incomingByTarget.get(ace.id) || []) : allMissiles;
+      this.handleDefensiveBehavior(ace, mergedAceProfile, diffKey, dt, aceIncoming, isFocused, airDoctrine, Boolean(incomingByTarget));
 
       if (typeof AIMissileTactics !== 'undefined') {
         const isStrikeAce = Boolean(aceRole === 'STRIKE' || (ace.spec && ace.spec.role && (ace.spec.role.includes('Strike') || ace.spec.role.includes('Bomber'))));

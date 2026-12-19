@@ -29,6 +29,7 @@ class RadarContactsRenderer {
     const margin = 20;
     const cssHeight = cam.cssHeight || 500;
     const maxScreenDist = cssWidth - margin;
+    const dpr = (window.Game && window.Game.radar && window.Game.radar.dpr) ? window.Game.radar.dpr : 1;
 
     ctx.save();
     for (let i = 0; i < list.length; i++) {
@@ -88,20 +89,22 @@ class RadarContactsRenderer {
       const maxVLen = declutterMode ? 22 : (cam.zoom >= 1.8 ? 28 : 38);
       const vLen = Math.min(maxVLen, (a.speed || 0.8) * 18 * zoomScale);
       const softVector = Boolean(declutterMode || cam.zoom >= 1.8);
-      ctx.save();
+      const hdg = a.heading || 0;
+      const cosH = Math.cos(hdg);
+      const sinH = Math.sin(hdg);
+
       if (softVector && !isSelected && !isHovered) ctx.globalAlpha = 0.65;
       ctx.strokeStyle = isStale ? '#fb7185' : (!isIdentified ? '#f97316' : ((isAce && isIdentified) ? '#ffd700' : mainCol));
       ctx.lineWidth = (isAce && isIdentified) ? 1.8 : (softVector ? 1.25 : 1.5);
       if (isStale) ctx.setLineDash([3, 3]);
       ctx.beginPath();
       ctx.moveTo(px, py);
-      ctx.lineTo(px + Math.cos(a.heading || 0) * vLen, py + Math.sin(a.heading || 0) * vLen);
+      ctx.lineTo(px + cosH * vLen, py + sinH * vLen);
       ctx.stroke();
-      ctx.restore();
+      if (isStale) ctx.setLineDash([]);
+      if (softVector && !isSelected && !isHovered) ctx.globalAlpha = 1.0;
 
-      ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(a.heading || 0);
+      ctx.setTransform(cosH * dpr, sinH * dpr, -sinH * dpr, cosH * dpr, px * dpr, py * dpr);
 
       const cat = a.spec ? a.spec.category : 'MULTIROLE';
 
@@ -167,7 +170,7 @@ class RadarContactsRenderer {
           }
         }
       }
-      ctx.restore();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const labelX = px + 13;
       const labelY = py - 8;

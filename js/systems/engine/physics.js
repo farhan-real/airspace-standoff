@@ -39,15 +39,27 @@ const Physics = {
     return count;
   },
 
-  getGroundJammingImpact(targetUnit, sensorUnit) {
-    const surfaces = (window.Game && window.Game.surfaceUnits) || [];
+  getGroundJammingImpact(targetUnit, sensorUnit, prefilteredJammers = null) {
+    const surfaces = prefilteredJammers || this._frameJammers || ((window.Game && window.Game.surfaceUnits) || []);
+    if (surfaces.length === 0) return 0.0;
+    const sensorTeam = sensorUnit.team;
+    const tx = targetUnit.x, ty = targetUnit.y;
+    const sx = sensorUnit.x, sy = sensorUnit.y;
     let maxJam = 0.0;
     for (let i = 0; i < surfaces.length; i++) {
       const s = surfaces[i];
       if (!s || s.hp <= 0.05 || !s.isJammerStation || s.jamEfficiency <= 0 || s.emconTimer > 0) continue;
-      if (s.team === sensorUnit.team) continue;
-      if (Math.hypot(targetUnit.x - s.x, targetUnit.y - s.y) <= s.rangeKm || Math.hypot(sensorUnit.x - s.x, sensorUnit.y - s.y) <= s.rangeKm) {
-        maxJam = Math.max(maxJam, s.jamEfficiency);
+      if (s.team === sensorTeam) continue;
+      if (s.jamEfficiency <= maxJam) continue;
+      const rSq = s.rangeKm * s.rangeKm;
+      const dtx = tx - s.x, dty = ty - s.y;
+      if (dtx * dtx + dty * dty <= rSq) {
+        maxJam = s.jamEfficiency;
+        continue;
+      }
+      const dsx = sx - s.x, dsy = sy - s.y;
+      if (dsx * dsx + dsy * dsy <= rSq) {
+        maxJam = s.jamEfficiency;
       }
     }
     return maxJam;
@@ -95,9 +107,14 @@ const Physics = {
       effectiveRcs = Math.max(effectiveRcs, Math.min(0.45, Math.pow(effectiveRcs, 0.45) * vhfMult * 0.25));
     }
     effectiveRcs = Math.max(0.0001, effectiveRcs * aspectMultiplier);
-    let maxDetectDist = baseR0 * Math.pow(effectiveRcs, 0.25);
+    let maxDetectDist = baseR0 * Math.sqrt(Math.sqrt(effectiveRcs));
 
-    const combinedJam = Math.max(targetUnit.jamEfficiency || 0, this.getGroundJammingImpact(targetUnit, sensorUnit));
+    const combinedJam = Math.max(
+      targetUnit.jamEfficiency || 0,
+      (targetUnit._frameGndJamOwn !== undefined && sensorUnit._frameGndJam !== undefined && targetUnit.team !== sensorUnit.team)
+        ? Math.max(targetUnit._frameGndJamOwn, sensorUnit._frameGndJam)
+        : this.getGroundJammingImpact(targetUnit, sensorUnit)
+    );
     if (combinedJam > 0) {
       let jamImpact = combinedJam * 0.35;
       if (sensorUnit.hasECCM) jamImpact *= (1.0 - sensorUnit.eccmBonus);
@@ -222,13 +239,26 @@ const Physics = {
 
     let salvoBonus = 0.0, salvoCount = 0, hasMixedSeekers = false;
     if (window.Game && window.Game.missiles) {
-      const inbounds = window.Game.missiles.filter(m => m.active && m.target && m.target.id === target.id);
-      salvoCount = inbounds.length;
+      const allMissiles = window.Game.missiles;
+      const tgtId = target.id;
+      const isRf = (s) => (s === 'ARH' || s === 'PASSIVE_RADAR' || s === 'INS' || s === 'INS_RADAR');
+      const isOpt = (s) => (s === 'IIR' || s === 'EO' || s === 'OPT');
+      const wIsRf = isRf(weapon.seeker);
+      const wIsOpt = isOpt(weapon.seeker);
+      let hasRf = false, hasOpt = false;
+      for (let i = 0; i < allMissiles.length; i++) {
+        const m = allMissiles[i];
+        if (!m || !m.active || !m.target || m.target.id !== tgtId) continue;
+        salvoCount++;
+        if (m.weapon) {
+          const sk = m.weapon.seeker;
+          if (!hasRf && isRf(sk)) hasRf = true;
+          if (!hasOpt && isOpt(sk)) hasOpt = true;
+        }
+      }
       if (salvoCount >= 1) {
         salvoBonus = Math.min(0.30, salvoCount * 0.12);
-        const isRf = (s) => (s === 'ARH' || s === 'PASSIVE_RADAR' || s === 'INS' || s === 'INS_RADAR');
-        const isOpt = (s) => (s === 'IIR' || s === 'EO' || s === 'OPT');
-        if ((isRf(weapon.seeker) && inbounds.some(m => m.weapon && isOpt(m.weapon.seeker))) || (isOpt(weapon.seeker) && inbounds.some(m => m.weapon && isRf(m.weapon.seeker)))) {
+        if ((wIsRf && hasOpt) || (wIsOpt && hasRf)) {
           hasMixedSeekers = true;
           salvoBonus += window.CONFIG.MIXED_SEEKER_SYNERGY_BONUS;
         }

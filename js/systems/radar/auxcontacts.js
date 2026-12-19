@@ -20,11 +20,11 @@ class RadarContactsAuxRenderer {
   static drawGhostContacts(ctx, cam, ghosts, detectedSet, selectedTarget, activeUnit, zoom, declutterMode, labelPlacer) {
     if (!ghosts || ghosts.length === 0) return;
     ctx.save();
-    for (const ghost of ghosts) {
+    for (let i = 0; i < ghosts.length; i++) {
+      const ghost = ghosts[i];
       if (!ghost || ghost.isDissolved) continue;
-      const pos = cam.toScreen(ghost.x, ghost.y);
-      const px = pos.x;
-      const py = pos.y;
+      const px = cam.toScreenX(ghost.x);
+      const py = cam.toScreenY(ghost.y);
       const isSelectedTarget = selectedTarget && selectedTarget.id === ghost.id;
       const alpha = (typeof ghost.dissolveAlpha === 'number') ? ghost.dissolveAlpha : 1.0;
 
@@ -111,12 +111,12 @@ class RadarContactsAuxRenderer {
     if (!decoys || decoys.length === 0) return;
     const is2P = Boolean(window.Game && window.Game.playerMode === '2P');
     ctx.save();
-    for (const decoy of decoys) {
+    for (let i = 0; i < decoys.length; i++) {
+      const decoy = decoys[i];
       if (!decoy || decoy.hp <= 0) continue;
       const isFriendly = decoy.team === commanderTeam;
-      const pos = cam.toScreen(decoy.x, decoy.y);
-      const px = pos.x;
-      const py = pos.y;
+      const px = cam.toScreenX(decoy.x);
+      const py = cam.toScreenY(decoy.y);
       const isIdentified = is2P || decoy.isIdentifiedBy(commanderTeam);
 
       if (labelPlacer) labelPlacer.addIcon(px, py, 9);

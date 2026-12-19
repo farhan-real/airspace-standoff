@@ -6,11 +6,43 @@ class SettingsManager {
     this.currentTab = 'keybinds';
     this.keybinds = Object.assign({}, window.DEFAULT_KEYBINDS || {});
     this.safeZone = false;
+    this.frameRate = (typeof FrameRateController !== 'undefined') ? new FrameRateController() : null;
     this.recordingAction = null;
     this.isRecordingKey = false;
     this._modalBound = false;
     this.loadFromStorage();
+    if (this.frameRate) {
+      this.frameRate.detectRefreshRate(() => this.syncFpsSliderUI());
+    }
     this.initTriggers();
+  }
+
+  getTargetFps() {
+    return this.frameRate ? this.frameRate.getEffectiveTargetFps() : 60;
+  }
+
+  getDetectedFps() {
+    return this.frameRate ? this.frameRate.getMaxFps() : 60;
+  }
+
+  isFpsCapped() {
+    return this.frameRate ? this.frameRate.isCappedBelowDisplay() : false;
+  }
+
+  syncFpsSliderUI() {
+    if (!this.frameRate) return;
+    const slider = document.getElementById('cfg-target-fps');
+    const valEl = document.getElementById('val-target-fps');
+    const maxFps = this.frameRate.getMaxFps();
+    const curFps = this.frameRate.getEffectiveTargetFps();
+    if (slider) {
+      slider.min = '20';
+      slider.max = String(maxFps);
+      slider.value = String(curFps);
+    }
+    if (valEl) {
+      valEl.textContent = (curFps >= maxFps) ? `${curFps} FPS (MAX)` : `${curFps} FPS`;
+    }
   }
 
   loadFromStorage() {
@@ -23,6 +55,9 @@ class SettingsManager {
           AudioSys.setVolumes(parsed.volumes.master, parsed.volumes.rwr, parsed.volumes.fx);
         }
         this.safeZone = (parsed.safeZone === true);
+        if (this.frameRate) {
+          this.frameRate.applyStored(parsed.targetFps, parsed.targetFpsAutoMax);
+        }
       }
     } catch (e) {
       console.warn('Could not load settings:', e);
@@ -32,11 +67,16 @@ class SettingsManager {
 
   saveToStorage() {
     try {
-      localStorage.setItem('AIRSPACE_STANDOFF_SETTINGS', JSON.stringify({
+      const payload = {
         keybinds: this.keybinds,
         safeZone: Boolean(this.safeZone),
         volumes: { master: AudioSys.masterVolume, rwr: AudioSys.rwrVolume, fx: AudioSys.fxVolume }
-      }));
+      };
+      if (this.frameRate) {
+        payload.targetFps = this.frameRate.getEffectiveTargetFps();
+        payload.targetFpsAutoMax = Boolean(this.frameRate.autoMax);
+      }
+      localStorage.setItem('AIRSPACE_STANDOFF_SETTINGS', JSON.stringify(payload));
     } catch (e) {}
   }
 
@@ -103,9 +143,11 @@ class SettingsManager {
     if (resetBtn) resetBtn.onclick = () => {
       this.keybinds = Object.assign({}, window.DEFAULT_KEYBINDS || {});
       this.safeZone = false;
+      if (this.frameRate) this.frameRate.resetToMax();
       this.applySafeZone();
       this.saveToStorage();
       this.renderTabContent();
+      if (this.game && typeof this.game.wakeLoop === 'function') this.game.wakeLoop();
     };
 
     if (modal) {
@@ -236,6 +278,9 @@ class SettingsManager {
       fsHandler.shouldHideFullscreenControls()
     );
     const isFullscreenActive = fsHandler ? fsHandler.isActive() : false;
+    const maxFps = this.getDetectedFps();
+    const curFps = this.getTargetFps();
+    const fpsLabel = (curFps >= maxFps) ? `${curFps} FPS (MAX)` : `${curFps} FPS`;
     const fullscreenRowHtml = hideFullscreen ? '' : `
       <div class="settings-form-row">
         <div class="settings-label-group"><label>FULLSCREEN DISPLAY</label><span class="settings-hint">Toggle full screen immersion across mobile, tablet or desktop</span></div>
@@ -243,6 +288,10 @@ class SettingsManager {
       </div>`;
 
     container.innerHTML = `${fullscreenRowHtml}
+      <div class="settings-form-row">
+        <div class="settings-label-group"><label for="cfg-target-fps">TARGET FRAME RATE</label><span class="settings-hint">Caps frame rate from 20 FPS up to your display rate (${maxFps} FPS) to save battery when reached</span></div>
+        <div class="slider-val-box"><input type="range" id="cfg-target-fps" min="20" max="${maxFps}" step="1" value="${curFps}" class="settings-slider"><b id="val-target-fps" class="slider-num" style="min-width:74px;">${fpsLabel}</b></div>
+      </div>
       <div class="settings-form-row">
         <div class="settings-label-group"><label>CAMERA CUTOUT &amp; SAFE ZONE</label><span class="settings-hint">Pad viewport inwards to prevent phone camera notch overlap</span></div>
         <button type="button" id="btn-toggle-safe-zone" class="hud-btn ${this.safeZone ? 'highlight' : ''}">${this.safeZone ? 'SAFE ZONE: ON' : 'SAFE ZONE: OFF'}</button>
@@ -263,6 +312,29 @@ class SettingsManager {
     const fsBtn = container.querySelector('#btn-cfg-fullscreen');
     if (fsBtn && this.game.controls && this.game.controls.fullscreen) {
       fsBtn.onclick = () => this.game.controls.fullscreen.toggle();
+    }
+
+    const fpsSlider = container.querySelector('#cfg-target-fps');
+    const fpsValEl = container.querySelector('#val-target-fps');
+    if (fpsSlider && this.frameRate) {
+      fpsSlider.oninput = (e) => {
+        const applied = this.frameRate.setTargetFps(e.target.value);
+        const displayMax = this.frameRate.getMaxFps();
+        if (fpsValEl) fpsValEl.textContent = (applied >= displayMax) ? `${applied} FPS (MAX)` : `${applied} FPS`;
+        this.saveToStorage();
+        if (this.game && typeof this.game.wakeLoop === 'function') this.game.wakeLoop();
+      };
+      this.frameRate.detectRefreshRate((detectedMax, activeTarget) => {
+        const s = container.querySelector('#cfg-target-fps');
+        const v = container.querySelector('#val-target-fps');
+        const hint = s ? s.closest('.settings-form-row').querySelector('.settings-hint') : null;
+        if (s) {
+          s.max = String(detectedMax);
+          s.value = String(activeTarget);
+        }
+        if (v) v.textContent = (activeTarget >= detectedMax) ? `${activeTarget} FPS (MAX)` : `${activeTarget} FPS`;
+        if (hint) hint.textContent = `Caps frame rate from 20 FPS up to your display rate (${detectedMax} FPS) to save battery when reached`;
+      });
     }
 
     const szBtn = container.querySelector('#btn-toggle-safe-zone');

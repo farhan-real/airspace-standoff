@@ -41,15 +41,17 @@ class RadarLabelPlacer {
     this.cssWidth = 800;
     this.cssHeight = 500;
     this.zoom = 1.0;
+    this._textCache = (typeof RadarTextCache !== 'undefined') ? new RadarTextCache() : null;
   }
 
-  beginFrame(cssWidth, cssHeight, zoom) {
+  beginFrame(cssWidth, cssHeight, zoom, dpr = 1) {
     this.cssWidth = cssWidth;
     this.cssHeight = cssHeight;
     this.zoom = zoom || 1.0;
     this._iconCount = 0;
     this._labelCount = 0;
     this._placedCount = 0;
+    if (this._textCache) this._textCache.syncDpr(dpr);
   }
 
   addIcon(x, y, radius) {
@@ -160,6 +162,7 @@ class RadarLabelPlacer {
     const maxW = this.cssWidth - pad;
     const maxH = this.cssHeight - pad;
     const tightZoom = (this.zoom >= 1.75);
+    const textCache = this._textCache;
 
     ctx.save();
     ctx.lineJoin = 'round';
@@ -183,18 +186,15 @@ class RadarLabelPlacer {
       }
       if (!l1) continue;
 
-      ctx.font = item.font1;
-      let w = ctx.measureText(l1).width;
+      let w = textCache ? textCache.measureWidth(ctx, item.font1, l1) : (ctx.font = item.font1, ctx.measureText(l1).width);
       let lineCount = 1;
       if (l2) {
-        ctx.font = item.font2;
-        const w2 = ctx.measureText(l2).width;
+        const w2 = textCache ? textCache.measureWidth(ctx, item.font2, l2) : (ctx.font = item.font2, ctx.measureText(l2).width);
         if (w2 > w) w = w2;
         lineCount = 2;
       }
       if (l3) {
-        ctx.font = item.font3;
-        const w3 = ctx.measureText(l3).width;
+        const w3 = textCache ? textCache.measureWidth(ctx, item.font3, l3) : (ctx.font = item.font3, ctx.measureText(l3).width);
         if (w3 > w) w = w3;
         lineCount = 3;
       }
@@ -269,25 +269,31 @@ class RadarLabelPlacer {
       const tx = Math.round(bestX) + 2;
       const ty1 = Math.round(bestY) + 10;
 
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.88)';
-      ctx.lineWidth = 2.8;
+      if (textCache) {
+        textCache.drawOutlinedText(ctx, l1, tx, ty1, item.font1, item.color1, 'rgba(0, 0, 0, 0.88)', 2.8);
+        if (l2) textCache.drawOutlinedText(ctx, l2, tx, ty1 + 11, item.font2, item.color2, 'rgba(0, 0, 0, 0.88)', 2.8);
+        if (l3) textCache.drawOutlinedText(ctx, l3, tx, ty1 + 22, item.font3, item.color3, 'rgba(0, 0, 0, 0.88)', 2.8);
+      } else {
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.88)';
+        ctx.lineWidth = 2.8;
 
-      ctx.font = item.font1;
-      ctx.strokeText(l1, tx, ty1);
-      ctx.fillStyle = item.color1;
-      ctx.fillText(l1, tx, ty1);
+        ctx.font = item.font1;
+        ctx.strokeText(l1, tx, ty1);
+        ctx.fillStyle = item.color1;
+        ctx.fillText(l1, tx, ty1);
 
-      if (l2) {
-        ctx.font = item.font2;
-        ctx.strokeText(l2, tx, ty1 + 11);
-        ctx.fillStyle = item.color2;
-        ctx.fillText(l2, tx, ty1 + 11);
-      }
-      if (l3) {
-        ctx.font = item.font3;
-        ctx.strokeText(l3, tx, ty1 + 22);
-        ctx.fillStyle = item.color3;
-        ctx.fillText(l3, tx, ty1 + 22);
+        if (l2) {
+          ctx.font = item.font2;
+          ctx.strokeText(l2, tx, ty1 + 11);
+          ctx.fillStyle = item.color2;
+          ctx.fillText(l2, tx, ty1 + 11);
+        }
+        if (l3) {
+          ctx.font = item.font3;
+          ctx.strokeText(l3, tx, ty1 + 22);
+          ctx.fillStyle = item.color3;
+          ctx.fillText(l3, tx, ty1 + 22);
+        }
       }
     }
 
