@@ -1,0 +1,194 @@
+/* css/screens/modes.css - Mission Setup screen: modes, budget panel, and score summary */
+
+.modes-layout {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 36px);
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 12px;
+}
+
+.modes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modes-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modes-section-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.modes-section-hint {
+  font-family: var(--font-mono);
+  font-size: 0.70rem;
+  color: var(--md-on-surface-variant);
+}
+
+.mode-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mode-card {
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-xl);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--md-on-surface);
+  transition:
+    background var(--md-dur-short) var(--md-spring-effects),
+    border-radius var(--md-dur-med) var(--md-spring-spatial),
+    color var(--md-dur-short) var(--md-spring-effects);
+}
+
+.mode-card:hover { background: var(--md-surface-container); }
+
+.mode-card.selected {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: var(--md-shape-xxl) var(--md-shape-md) var(--md-shape-xxl) var(--md-shape-md);
+}
+
+.mode-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mode-card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface-variant);
+}
+
+.mode-card.selected .mode-card-tag {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.mode-card-name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mode-card-desc {
+  font-family: var(--font-sans);
+  font-size: 0.80rem;
+  line-height: 1.48;
+  color: var(--md-on-surface-variant);
+  margin: 0;
+}
+
+.mode-card.selected .mode-card-desc {
+  color: color-mix(in srgb, var(--md-on-primary-container) 88%, transparent);
+}
+
+.budget-panel {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.budget-panel-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.budget-big-val {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem);
+  font-weight: 700;
+  color: var(--md-primary);
+  letter-spacing: -0.025em;
+}
+
+.budget-metrics-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.budget-tier-desc {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--md-on-surface-variant);
+  margin: 0;
+}
+
+.modes-footer-bar {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-xl);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.modes-score-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modes-score-val {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--md-tertiary);
+}
+
+.modes-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1120px) {
+  .mode-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .mode-cards-grid { grid-template-columns: 1fr; }
+  .budget-panel,
+  .modes-footer-bar { padding: 18px; }
+}

@@ -304,8 +304,15 @@ class RosterCardBuilder {
       pm.currentTab = tabName;
       document.querySelectorAll('.shelf-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
       pm.renderCatalog();
-      const btnShelf = document.getElementById('btn-tab-hanger-shelf');
-      if (btnShelf && window.innerWidth <= 1024) btnShelf.click();
+      if (pm.configureScreen && pm.router && pm.router.current === 'configure') {
+        pm.configureScreen.syncTargetPill();
+        if (window.innerWidth < 900) {
+          pm.configureScreen.mobView = 'armory';
+          const ws = pm.configureScreen.el.querySelector('.cfg-workspace');
+          if (ws) ws.dataset.mob = 'armory';
+          pm.configureScreen.el.querySelectorAll('[data-cfg-mob]').forEach(b => b.classList.toggle('active', b.dataset.cfgMob === 'armory'));
+        }
+      }
     };
 
     const emptyInternalSlot = card.querySelector('.empty-internal-slot');

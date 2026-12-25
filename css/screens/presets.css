@@ -1,0 +1,79 @@
+/* css/screens/presets.css - Dedicated full-screen layouts for Aircraft and Squadron Presets */
+
+.presets-screen-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  max-width: 1420px;
+  width: 100%;
+  margin: 0 auto;
+  gap: 16px;
+}
+
+.presets-screen-toolbar {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.presets-search-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.presets-search-line .hud-search-input {
+  flex: 1 1 220px;
+  height: 40px;
+  background: var(--md-surface-container);
+  border: none;
+  border-radius: var(--md-shape-full);
+}
+
+.presets-screen-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Flatten tonal styling on mounted preset cards */
+.presets-screen-shell .preconfig-card,
+.presets-screen-shell .sq-preset-card {
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-xl);
+  box-shadow: none;
+}
+
+.presets-screen-shell .preconfig-card:hover,
+.presets-screen-shell .sq-preset-card:hover {
+  background: var(--md-surface-container);
+}
+
+.presets-screen-shell .sq-preset-body {
+  border-top: none;
+  background: var(--md-surface-container-lowest);
+}
+
+.presets-screen-shell .shelf-tab-btn,
+.presets-screen-shell .cat-pill-btn {
+  background: var(--md-surface-container-high);
+  border: none;
+  color: var(--md-on-surface-variant);
+  border-radius: var(--md-shape-full);
+  padding: 6px 14px;
+  font-size: 0.74rem;
+}
+
+.presets-screen-shell .shelf-tab-btn.active,
+.presets-screen-shell .cat-pill-btn.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}

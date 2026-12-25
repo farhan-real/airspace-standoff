@@ -1,0 +1,117 @@
+/* css/screens/armory.css - Configure screen right-hand armory picker & missile WEZ bar */
+
+.cfg-armory-col {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.cfg-armory-col .shelf-tabs {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cfg-armory-col .shelf-tab-btn {
+  background: var(--md-surface-container-high);
+  border: none;
+  color: var(--md-on-surface-variant);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: var(--md-shape-sm);
+}
+
+.cfg-armory-col .shelf-tab-btn:first-child { border-radius: var(--md-shape-full) var(--md-shape-sm) var(--md-shape-sm) var(--md-shape-full); }
+.cfg-armory-col .shelf-tab-btn:last-child { border-radius: var(--md-shape-sm) var(--md-shape-full) var(--md-shape-full) var(--md-shape-sm); }
+
+.cfg-armory-col .shelf-tab-btn.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: var(--md-shape-full);
+}
+
+.cfg-armory-col .catalog-search-row { margin-bottom: 0; }
+.cfg-armory-col .hud-search-input {
+  height: 40px;
+  background: var(--md-surface-container);
+  border: none;
+  border-radius: var(--md-shape-full);
+  font-size: 0.80rem;
+}
+
+.cfg-armory-col .shelf-helper-bar {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-md);
+  padding: 8px 12px;
+  margin-bottom: 0;
+  font-size: 0.70rem;
+}
+
+.cfg-target-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--md-shape-full);
+  border: none;
+  cursor: pointer;
+}
+
+/* Rich Missile WEZ Range Envelope inside Armory Cards */
+.wpn-wez-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  background: var(--md-surface-container-lowest);
+  border-radius: var(--md-shape-sm);
+}
+
+.wpn-wez-track {
+  position: relative;
+  height: 6px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+  overflow: hidden;
+}
+
+.wpn-wez-dead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--md-error-container);
+}
+
+.wpn-wez-sweet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--md-primary);
+  border-radius: var(--md-shape-full);
+}
+
+.wpn-wez-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--md-on-surface-variant);
+}

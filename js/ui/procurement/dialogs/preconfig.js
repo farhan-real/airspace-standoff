@@ -221,11 +221,26 @@ class PreconfigModalController {
   }
 
   open() {
+    if (this.pm && this.pm.router && document.getElementById('screen-acpresets')) {
+      this.pm.router.go('acpresets');
+      return;
+    }
     this.ensureModal();
     const modal = document.getElementById('preconfig-aircraft-modal');
     if (!modal) return;
     if (this.pm.game.controls) this.pm.game.controls.autoPauseOnDialogOpen();
+    this._populateAirframeDropdown();
+    this.renderGrid();
+    modal.classList.add('active');
+  }
 
+  openInScreen() {
+    this.initListeners();
+    this._populateAirframeDropdown();
+    this.renderGrid();
+  }
+
+  _populateAirframeDropdown() {
     const templates = this.pm.customLoadouts.getTemplates();
     const uniqueSpecs = Array.from(new Set(Object.values(templates).map(t => t.specId))).sort();
     const airframeOpts = [{ value: 'ALL', text: 'ALL AIRCRAFT' }, ...uniqueSpecs.map(sId => ({ value: sId, text: sId }))];
@@ -241,9 +256,6 @@ class PreconfigModalController {
         }
       });
     }
-
-    this.renderGrid();
-    modal.classList.add('active');
   }
 
   renderSubcategoryPills(categoryTemplates, acMap) {
@@ -288,7 +300,7 @@ class PreconfigModalController {
   }
 
   renderGrid() {
-    this.ensureModal();
+    if (!document.getElementById('preconfig-cards-grid')) this.ensureModal();
     const grid = document.getElementById('preconfig-cards-grid');
     if (!grid) return;
     grid.replaceChildren();
@@ -350,7 +362,11 @@ class PreconfigModalController {
       list.forEach(tpl => {
         const card = PreconfigCardsRenderer.buildCard(tpl, acMap, wpnMap, upgMap, (t) => {
           this.deploy(t);
-          document.getElementById('preconfig-aircraft-modal').classList.remove('active');
+          const modal = document.getElementById('preconfig-aircraft-modal');
+          if (modal) modal.classList.remove('active');
+          if (this.pm.router && this.pm.router.current === 'acpresets') {
+            this.pm.router.go('configure');
+          }
           if (this.pm.game.controls) this.pm.game.controls.autoUnpauseOnDialogClose();
         }, (t) => {
           this.pm.showConfirmModal('DELETE PRESET', `Are you sure you want to delete configuration "${t.name}"?`, () => {

@@ -1,0 +1,128 @@
+/**
+ * js/ui/screens/spotlight.js - Right-hand spotlight & current squadron panel for Buy Aircraft screen.
+ */
+
+class AircraftSpotlight {
+  static buildBarRow(label, valText, pct, comparePct, fillClass = '') {
+    const marker = comparePct !== null
+      ? `<span class="m3-meter-marker" style="left:${Math.min(100, Math.max(0, comparePct))}%;" title="Current active aircraft"></span>`
+      : '';
+    return `
+      <div class="buy-bar-row">
+        <div class="buy-bar-meta"><span>${label}</span><b>${valText}</b></div>
+        <div class="m3-meter"><div class="m3-meter-fill ${fillClass}" style="width:${Math.min(100, Math.max(4, pct))}%;"></div>${marker}</div>
+      </div>`;
+  }
+
+  static render(controller) {
+    const pm = controller.pm;
+    const game = pm.game;
+    const sq = game.procurementSquadron || [];
+    const activeItem = sq[pm.activeBayIndex] || sq[0] || null;
+    const activeSpec = activeItem ? window.AIRCRAFT_CATALOG[activeItem.specId] : null;
+    const spec = (controller.selectedId && window.AIRCRAFT_CATALOG[controller.selectedId])
+      || activeSpec
+      || Object.values(window.AIRCRAFT_CATALOG || {})[0];
+
+    const toggleHtml = `
+      <div class="m3-connected-group" role="tablist">
+        <button type="button" class="m3-seg-btn ${controller.rightTab === 'selected' ? 'active' : ''}" data-right-tab="selected">Selected</button>
+        <button type="button" class="m3-seg-btn ${controller.rightTab === 'squadron' ? 'active' : ''}" data-right-tab="squadron">Current (${sq.length})</button>
+      </div>`;
+
+    if (controller.rightTab === 'squadron') {
+      const rows = sq.length === 0
+        ? '<p class="buy-spot-desc">Your squadron is empty. Select an aircraft on the left and press Add to Squadron.</p>'
+        : sq.map((it, idx) => {
+            const s = window.AIRCRAFT_CATALOG[it.specId];
+            if (!s) return '';
+            const m = LoadoutMetrics.calculate(s, it.weapons || [], it.upgrades || [], it.chosenGunId, it.isLead);
+            return `
+              <button type="button" class="buy-squad-mini-row ${idx === pm.activeBayIndex ? 'active' : ''}" data-buy-open-cfg="${idx}">
+                <div>
+                  <div style="font-weight:700;font-size:0.86rem;">#${idx + 1} ${it.callsign || 'Pilot'} &middot; ${s.name}</div>
+                  <div class="modes-section-hint">${(it.weapons || []).length} stores &middot; ${m.wrPercent}% load</div>
+                </div>
+                <span class="m3-chip round primary">Configure</span>
+              </button>`;
+          }).join('');
+
+      return `${toggleHtml}<div class="buy-right-scroll"><div class="buy-squad-mini-list">${rows}</div></div>`;
+    }
+
+    if (!spec) {
+      return `${toggleHtml}<div class="buy-right-scroll"><p class="buy-spot-desc">Select an aircraft to view details.</p></div>`;
+    }
+
+    const maxUnits = game.getMaxSquadronSize();
+    const budgetAfter = game.budgetRemaining - spec.cost;
+    const isFull = sq.length >= maxUnits;
+    const isOver = budgetAfter < 0;
+    const canAdd = !isFull && !isOver;
+    const addLabel = isFull ? `Squadron Full (${maxUnits})` : (isOver ? 'Over Budget' : `Add to Squadron ($${spec.cost.toFixed(1)}M)`);
+    const cmp = (activeSpec && activeSpec.id !== spec.id) ? activeSpec : null;
+    const specialHtml = (window.BehaviorCodex && typeof window.BehaviorCodex.renderCardSummaryHtml === 'function')
+      ? window.BehaviorCodex.renderCardSummaryHtml('airframe', spec) : '';
+    const svg = window.AirframeSchematic ? window.AirframeSchematic.buildSvg(spec, null) : '';
+    const rcsPct = (v) => Math.max(4, Math.min(100, (1 - Math.log10(Math.max(0.00008, v) / 0.00008) / 5.5) * 100));
+
+    const pinnedHtml = activeItem && activeSpec ? `
+      <button type="button" class="buy-current-pin" id="buy-pin-current">
+        <div>
+          <span class="home-stat-label">Current Aircraft</span>
+          <div style="font-weight:700;font-size:0.86rem;">#${pm.activeBayIndex + 1} ${activeItem.callsign || 'Pilot'} &middot; ${activeSpec.name}</div>
+        </div>
+        <span class="m3-chip round secondary">Configure</span>
+      </button>` : '';
+
+    return `
+      ${toggleHtml}
+      <div class="buy-right-scroll">
+        <div class="buy-spot-head">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="m3-chip cat-${spec.category.toLowerCase()}">${spec.category}</span>
+            <span class="m3-chip">${spec.thrustVector ? '3D TVC' : (spec.isCoffin ? 'COFFIN' : 'AERO')}</span>
+            <span class="m3-chip">${spec.maxPylonRating}</span>
+          </div>
+          <h2 class="buy-spot-title">${spec.name}</h2>
+          <div class="buy-card-role">${spec.role}</div>
+          <div class="buy-spot-cost-row">
+            <span class="buy-spot-price">$${spec.cost.toFixed(1)}M</span>
+            <span class="m3-chip round ${isOver ? 'error' : 'primary'}">${isOver ? `$${Math.abs(budgetAfter).toFixed(1)}M short` : `$${budgetAfter.toFixed(1)}M left after buy`}</span>
+          </div>
+        </div>
+
+        <div class="schematic-box"><div class="schematic-svg-wrap">${svg}</div></div>
+
+        <div class="buy-spot-bars">
+          ${this.buildBarRow('Sprint Speed', `M ${spec.S_0.toFixed(2)}`, (spec.S_0 / 2.5) * 100, cmp ? (cmp.S_0 / 2.5) * 100 : null)}
+          ${this.buildBarRow('Turn Agility', `${spec.AGI_0.toFixed(2)} (${spec.G_limit}G)`, (spec.AGI_0 / 1.6) * 100, cmp ? (cmp.AGI_0 / 1.6) * 100 : null, 'secondary')}
+          ${this.buildBarRow('Radar Range', `${spec.R_0} km`, (spec.R_0 / 120) * 100, cmp ? (cmp.R_0 / 120) * 100 : null)}
+          ${this.buildBarRow('Stealth (low RCS)', `${spec.sigma_0} m2`, rcsPct(spec.sigma_0), cmp ? rcsPct(cmp.sigma_0) : null, 'tertiary')}
+          ${this.buildBarRow('Hull Armor', `${spec.hp} HP`, (spec.hp / 10) * 100, cmp ? (cmp.hp / 10) * 100 : null, 'secondary')}
+          ${this.buildBarRow('Payload Limit', `${(spec.M_max || 0).toLocaleString()} kg`, (spec.M_max / 32000) * 100, cmp ? (cmp.M_max / 32000) * 100 : null)}
+        </div>
+
+        <div class="buy-spot-specs">
+          <div class="buy-spot-kv"><span>Internal Bay</span><b>${spec.internalSlots} slots</b></div>
+          <div class="buy-spot-kv"><span>External Pylons</span><b>${spec.externalSlots} slots</b></div>
+          <div class="buy-spot-kv"><span>Centerline</span><b>${spec.hasCenterline ? `${spec.centerlineSlots || 6} slots` : 'None'}</b></div>
+          <div class="buy-spot-kv"><span>System Sockets</span><b>${spec.upgradeSockets} sockets</b></div>
+          <div class="buy-spot-kv"><span>IR Exhaust</span><b>${Number(spec.thermalBloom ?? 1).toFixed(2)}x bloom</b></div>
+          <div class="buy-spot-kv"><span>Clutter Filter</span><b>+${Math.round((spec.lookDownBonus || 0) * 100)}%</b></div>
+        </div>
+
+        ${specialHtml}
+        <p class="buy-spot-desc">${spec.desc}</p>
+      </div>
+
+      <div class="buy-spot-actions">
+        <button type="button" class="m3-btn-tonal neutral" id="buy-btn-specs">Specs</button>
+        <button type="button" class="m3-btn-primary" id="buy-btn-add" ${canAdd ? '' : 'disabled'}>${addLabel}</button>
+      </div>
+      ${pinnedHtml}
+    `;
+  }
+}
+
+window.AircraftSpotlight = AircraftSpotlight;

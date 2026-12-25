@@ -1,0 +1,142 @@
+/* css/screens/difficulties.css - Difficulty tier strip, live AI/IADS stats, and doctrine cards */
+
+.difficulty-panel {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.diff-steps-row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.diff-step-btn {
+  border: none;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+  border-radius: var(--md-shape-sm);
+  padding: 10px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial);
+}
+
+.diff-step-btn:first-child { border-radius: var(--md-shape-full) var(--md-shape-sm) var(--md-shape-sm) var(--md-shape-full); }
+.diff-step-btn:last-child { border-radius: var(--md-shape-sm) var(--md-shape-full) var(--md-shape-full) var(--md-shape-sm); }
+
+.diff-step-btn:hover { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
+
+.diff-step-btn.active {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  border-radius: var(--md-shape-full);
+}
+
+.diff-step-num { font-size: 0.72rem; font-weight: 700; }
+.diff-step-mult { font-size: 0.62rem; opacity: 0.85; }
+
+.diff-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.diff-stat-cell {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diff-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--md-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.diff-stat-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.doctrine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.doctrine-card {
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-lg-inc);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--md-on-surface);
+  transition:
+    background var(--md-dur-short) var(--md-spring-effects),
+    border-radius var(--md-dur-med) var(--md-spring-spatial);
+}
+
+.doctrine-card:hover { background: var(--md-surface-container); }
+
+.doctrine-card.selected {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-radius: var(--md-shape-xl);
+}
+
+.doctrine-card-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.doctrine-card-desc {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--md-on-surface-variant);
+  margin: 0;
+}
+
+.doctrine-card.selected .doctrine-card-desc {
+  color: color-mix(in srgb, var(--md-on-secondary-container) 86%, transparent);
+}
+
+.doctrine-mods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+@media (max-width: 1120px) {
+  .diff-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .diff-steps-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .diff-step-btn:first-child,
+  .diff-step-btn:last-child { border-radius: var(--md-shape-sm); }
+  .diff-step-btn.active { border-radius: var(--md-shape-full); }
+  .difficulty-panel { padding: 18px; }
+}

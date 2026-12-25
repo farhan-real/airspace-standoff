@@ -122,18 +122,18 @@
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  background: var(--md-surface-2);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  padding: 11px 13px;
+  background: var(--md-surface-container);
+  border: none;
+  border-radius: var(--md-shape-lg-inc);
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  box-shadow: var(--md-card-shadow);
-  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
+  gap: 8px;
+  box-shadow: none;
+  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial);
   contain: layout style;
   content-visibility: auto;
-  contain-intrinsic-size: auto 120px;
+  contain-intrinsic-size: auto 150px;
 }
 
 .catalog-item-card.selected,
@@ -185,15 +185,15 @@
 
 .cic-specs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3px 8px;
-  font-size: 0.61rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 10px;
+  font-size: 0.62rem;
   font-family: var(--font-dotdigital);
   color: var(--color-moon-mist);
-  background: var(--md-well);
+  background: var(--md-surface-container-lowest);
   border: none;
-  padding: 6px 9px;
-  border-radius: 12px;
+  padding: 8px 10px;
+  border-radius: var(--md-shape-md);
 }
 
 .cic-specs > div {
@@ -266,9 +266,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .catalog-item-card:hover {
-    border-color: rgba(0, 229, 255, 0.46);
-    transform: translateY(-1px);
-    box-shadow: var(--glass-3d-card-hover-shadow);
+    background: var(--md-surface-container-high);
+    border-radius: var(--md-shape-xl);
   }
 }
 

@@ -1,0 +1,271 @@
+/* css/screens/shell.css - Full-viewport multi-screen shell, M3 Navigation Rail and Bottom Bar */
+
+#procurement-modal {
+  background: var(--md-surface-0) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.app-shell {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background: var(--md-surface-0);
+  overflow: hidden;
+}
+
+/* Desktop M3 Expressive Navigation Rail */
+.nav-rail {
+  background: var(--md-surface-container-lowest);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 8px 16px;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  z-index: 40;
+}
+
+.nav-rail::-webkit-scrollbar { display: none; }
+
+.nav-rail-brand {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+  transition: border-radius var(--md-dur-short) var(--md-spring-spatial), transform var(--md-dur-short) var(--md-spring-spatial-fast);
+}
+
+.nav-rail-brand:hover { border-radius: var(--md-shape-full); }
+.nav-rail-brand:active { transform: scale(0.94); }
+
+.nav-items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.nav-dest {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--md-on-surface-variant);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px 0;
+  cursor: pointer;
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  transition: color var(--md-dur-short) var(--md-spring-effects);
+}
+
+.nav-indicator {
+  width: 56px;
+  height: 32px;
+  border-radius: var(--md-shape-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: transparent;
+  transition:
+    background var(--md-dur-short) var(--md-spring-effects),
+    width var(--md-dur-med) var(--md-spring-spatial),
+    border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
+}
+
+.nav-dest:hover .nav-indicator {
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
+}
+
+.nav-dest:active .nav-indicator {
+  border-radius: var(--md-shape-md);
+}
+
+.nav-dest.active {
+  color: var(--md-on-surface);
+  font-weight: 700;
+}
+
+.nav-dest.active .nav-indicator {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.nav-badge {
+  position: absolute;
+  top: -3px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-tertiary);
+  color: var(--md-on-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.60rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-badge.empty { display: none; }
+
+.nav-rail-spacer { flex: 1 1 auto; }
+
+.nav-rail-utils {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding-top: 12px;
+}
+
+.nav-util-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--md-shape-full);
+  background: transparent;
+  border: none;
+  color: var(--md-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition:
+    background var(--md-dur-short) var(--md-spring-effects),
+    color var(--md-dur-short) var(--md-spring-effects),
+    border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
+}
+
+.nav-util-btn:hover {
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+}
+
+.nav-util-btn:active { border-radius: var(--md-shape-md); }
+
+.nav-util-btn.update-btn {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+/* Main Screen Stage with cached inactive screens */
+.screen-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--md-surface-0);
+}
+
+.app-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--md-surface-0);
+  padding: clamp(20px, 3vw, 40px) clamp(20px, 3.5vw, 48px) clamp(24px, 3vw, 40px);
+}
+
+.app-screen.inactive {
+  content-visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-screen:not(.inactive) {
+  z-index: 1;
+}
+
+@supports not (content-visibility: hidden) {
+  .app-screen.inactive {
+    display: none;
+  }
+}
+
+html.safe-zone-on .app-shell,
+body.safe-zone-on .app-shell {
+  padding-left: var(--safe-left, 0px);
+  padding-right: var(--safe-right, 0px);
+}
+
+.is-pwa-fullscreen #btn-proc-fullscreen { display: none !important; }
+@media (display-mode: fullscreen) { #btn-proc-fullscreen { display: none !important; } }
+
+/* Mobile Portrait / Narrow Bottom Navigation Bar */
+@media (max-width: 899px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .nav-rail {
+    order: 2;
+    flex-direction: row;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 4px;
+    justify-content: space-between;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .nav-rail-brand,
+  .nav-rail-spacer,
+  .nav-rail-utils {
+    display: none;
+  }
+
+  .nav-items {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 2px;
+  }
+
+  .nav-dest {
+    font-size: 0.64rem;
+    padding: 2px 0;
+    min-width: 56px;
+  }
+
+  .nav-indicator {
+    width: 48px;
+    height: 28px;
+  }
+
+  .app-screen {
+    order: 1;
+    padding: 18px 16px 24px;
+  }
+}

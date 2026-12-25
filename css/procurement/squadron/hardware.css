@@ -198,16 +198,15 @@
 
 .upgrade-socket.empty {
   cursor: pointer;
-  color: var(--color-moon-mist);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(255, 255, 255, 0.16);
-  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+  color: var(--md-on-surface-variant);
+  background: var(--md-surface-container);
+  border: none;
+  transition: background var(--md-dur-short) var(--md-spring-effects), color var(--md-dur-short) var(--md-spring-effects);
 }
 
 .upgrade-socket.empty:hover {
-  border-color: var(--color-purple);
-  color: #ffffff;
-  background: var(--jewel-purple-bg);
+  color: var(--md-on-primary-container);
+  background: var(--md-primary-container);
 }
 
 .btn-socket-dismount {
