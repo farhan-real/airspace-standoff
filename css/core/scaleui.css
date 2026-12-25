@@ -163,11 +163,16 @@
 .home-stat-tile { padding: 11px 13px; border-radius: 14px; gap: 3px; }
 
 .nav-rail { padding: 10px 4px; gap: 4px; }
-.nav-rail-brand { width: 36px; height: 36px; margin-bottom: 4px; border-radius: 10px; }
-.nav-indicator { width: 44px; height: 24px; }
+.nav-rail-brand { width: 38px; height: 38px; margin-bottom: 4px; border-radius: 10px; }
+.nav-rail-brand svg { width: 24px; height: 24px; }
+.nav-indicator { width: 48px; height: 30px; }
+.nav-indicator svg { width: 24px; height: 24px; }
 .nav-dest { font-size: 0.70rem; gap: 2px; padding: 2px 0; }
 .nav-start-btn { width: 54px; min-height: 40px; padding: 4px; margin-top: 6px; font-size: 0.70rem; border-radius: 12px; }
-.nav-util-btn { width: 34px; height: 34px; }
+.nav-start-btn svg { width: 21px; height: 21px; }
+.nav-util-btn { width: 38px; height: 38px; }
+.nav-util-btn img,
+.nav-util-btn svg { width: 20px; height: 20px; }
 
 .hud-banner { height: var(--banner-h); padding: 3px 6px; gap: 5px; }
 .command-token-cluster { height: auto; min-height: 28px; padding: 2px 8px; }

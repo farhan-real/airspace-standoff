@@ -16,7 +16,7 @@ class ScreenShell {
   static DESTS = [
     { id: 'home', label: 'Home' },
     { id: 'mission', label: 'Mission' },
-    { id: 'squadron', label: 'Squadron', hasBadge: true },
+    { id: 'squadron', label: 'Squadron' },
     { id: 'aircraft', label: 'Buy' },
     { id: 'configure', label: 'Configure' }
   ];
@@ -28,8 +28,7 @@ class ScreenShell {
     const destButtons = this.DESTS.map(d => `
       <button type="button" class="nav-dest" data-nav-target="${d.id}" aria-label="${d.label}">
         <span class="nav-indicator">
-          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">${this.ICONS[d.id]}</svg>
-          ${d.hasBadge ? '<span id="nav-squad-badge" class="nav-badge empty">0</span>' : ''}
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${this.ICONS[d.id]}</svg>
         </span>
         <span>${d.label}</span>
       </button>
@@ -238,13 +237,7 @@ class ScreenShell {
     });
   }
 
-  static syncBadge(count) {
-    const badge = document.getElementById('nav-squad-badge');
-    if (!badge) return;
-    const n = Number(count || 0);
-    badge.textContent = String(n);
-    badge.classList.toggle('empty', n <= 0);
-  }
+  static syncBadge() {}
 }
 
 window.ScreenShell = ScreenShell;
