@@ -61,7 +61,9 @@
   cursor: pointer;
   text-align: left;
   color: var(--md-on-surface);
-  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial);
+  transition:
+    background-color var(--md-dur-short) var(--md-spring-effects),
+    color var(--md-dur-short) var(--md-spring-effects);
 }
 
 .schematic-bay-btn:hover { background: var(--md-surface-container-high); }

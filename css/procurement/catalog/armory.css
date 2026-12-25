@@ -169,7 +169,7 @@
   flex-direction: column;
   gap: 8px;
   box-shadow: none;
-  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial);
+  transition: background-color var(--md-dur-short) var(--md-spring-effects);
   contain: layout style;
   content-visibility: auto;
   contain-intrinsic-size: auto 150px;

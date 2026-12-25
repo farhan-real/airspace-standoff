@@ -61,8 +61,10 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
-  transition: background var(--md-dur-short) var(--md-spring-effects);
+  transition: background-color var(--md-dur-short) var(--md-spring-effects);
   contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 230px;
 }
 
 .ord-card:hover { background: var(--md-surface-container); }

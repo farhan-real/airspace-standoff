@@ -11,6 +11,7 @@
   overflow-y: auto;
   scrollbar-width: none;
   z-index: 40;
+  contain: layout style;
 }
 
 .nav-rail::-webkit-scrollbar { display: none; }
@@ -75,11 +76,13 @@
   justify-content: center;
   position: relative;
   background: transparent;
-  transition: background var(--md-dur-short) var(--md-spring-effects), width var(--md-dur-med) var(--md-spring-spatial), border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
+  transition:
+    background-color var(--md-dur-short) var(--md-spring-effects),
+    transform var(--md-dur-short) var(--md-spring-spatial-fast);
 }
 
 .nav-dest:hover .nav-indicator { background: color-mix(in oklab, var(--md-on-surface) var(--md-state-hover), transparent); }
-.nav-dest:active .nav-indicator { border-radius: var(--md-shape-md); }
+.nav-dest:active .nav-indicator { transform: scale(0.94); }
 .nav-dest.active { color: var(--md-on-surface); font-weight: 700; }
 .nav-dest.active .nav-indicator { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 

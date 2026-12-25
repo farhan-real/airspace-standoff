@@ -251,7 +251,7 @@
   padding: 1px 6px;
   font: 700 0.50rem var(--font-dotdigital);
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: background-color 0.14s var(--md-spring-effects), color 0.14s var(--md-spring-effects);
   letter-spacing: 0.4px;
 }
 
