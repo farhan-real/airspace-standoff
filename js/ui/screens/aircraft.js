@@ -60,22 +60,25 @@ class AircraftBuyScreenController {
       ? '<p class="buy-spot-desc" style="grid-column:1/-1;padding:24px;">No aircraft match your filter.</p>'
       : list.map(spec => {
           const isSel = spec.id === this.selectedId;
+          const rate = StatEvaluator.rate;
+          const owned = sq.filter(it => it && it.specId === spec.id).length;
           const slotStr = `${spec.internalSlots ? `${spec.internalSlots}I ` : ''}${spec.externalSlots ? `${spec.externalSlots}E` : ''}${spec.hasCenterline ? ' +C' : ''}`;
           return `
             <button type="button" class="buy-card ${isSel ? 'selected' : ''}" data-pick-ac="${spec.id}">
               <div class="buy-card-top">
                 <div class="buy-card-name">${spec.name}</div>
-                <span class="buy-card-cost">$${spec.cost.toFixed(1)}M</span>
+                <span class="buy-card-cost ${isSel ? '' : rate('cost_airframe', spec.cost).colorClass}">$${spec.cost.toFixed(1)}M</span>
               </div>
               <div class="buy-card-role">${spec.role}</div>
               <div class="buy-card-stats">
-                <div class="buy-card-stat"><span>MACH</span><b>${spec.S_0.toFixed(2)}</b></div>
-                <div class="buy-card-stat"><span>RADAR</span><b>${spec.R_0}km</b></div>
-                <div class="buy-card-stat"><span>SLOTS</span><b>${slotStr}</b></div>
+                <div class="buy-card-stat"><span>MACH</span><b class="${isSel ? '' : rate('speed', spec.S_0).colorClass}">${spec.S_0.toFixed(2)}</b></div>
+                <div class="buy-card-stat"><span>AGI</span><b class="${isSel ? '' : rate('agility', spec.AGI_0).colorClass}">${spec.AGI_0.toFixed(2)}</b></div>
+                <div class="buy-card-stat"><span>RADAR</span><b class="${isSel ? '' : rate('radar_range', spec.R_0).colorClass}">${spec.R_0}km</b></div>
+                <div class="buy-card-stat"><span>RCS</span><b class="${isSel ? '' : rate('rcs', spec.sigma_0).colorClass}">${spec.sigma_0}m&sup2;</b></div>
               </div>
               <div class="buy-card-foot">
                 <span class="m3-chip cat-${spec.category.toLowerCase()}">${spec.category}</span>
-                <span class="modes-section-hint">${spec.hp} HP &middot; ${spec.sigma_0}m&sup2;</span>
+                <span class="modes-section-hint">${slotStr} &middot; <b class="${isSel ? '' : rate('hp', spec.hp).colorClass}">${spec.hp}HP</b>${owned > 0 ? ` &middot; ${owned} owned` : ''}</span>
               </div>
             </button>`;
         }).join('');
@@ -90,8 +93,12 @@ class AircraftBuyScreenController {
             <h1 class="m3-headline">Buy Aircraft</h1>
           </div>
           <div class="m3-head-actions">
-            <span class="m3-chip round secondary">${sq.length} / ${game.getMaxSquadronSize()} in Squadron</span>
-            <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="buy-btn-acpresets">Aircraft Presets</button>
+            <div class="m3-connected-group" role="tablist">
+              <button type="button" class="m3-seg-btn active" data-ac-nav="aircraft">Aircraft</button>
+              <button type="button" class="m3-seg-btn" data-ac-nav="ordnance">Ordnance &amp; Systems</button>
+            </div>
+            <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="buy-btn-acpresets">Presets</button>
+            <button type="button" class="m3-back-btn" id="buy-btn-back">&larr; Back</button>
           </div>
         </header>
 
@@ -196,6 +203,11 @@ class AircraftBuyScreenController {
     }
     const pinBtn = document.getElementById('buy-pin-current');
     if (pinBtn) pinBtn.onclick = () => this.pm.openConfigureScreen(this.pm.activeBayIndex || 0);
+    this.el.querySelectorAll('[data-ac-nav]').forEach(b => {
+      b.onclick = () => { if (b.dataset.acNav === 'ordnance') this.pm.openOrdnanceScreen('a2a'); };
+    });
+    const backBtn = document.getElementById('buy-btn-back');
+    if (backBtn) backBtn.onclick = () => this.router.back('squadron');
     const acpBtn = document.getElementById('buy-btn-acpresets');
     if (acpBtn) acpBtn.onclick = () => this.router.go('acpresets');
   }

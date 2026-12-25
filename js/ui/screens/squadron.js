@@ -67,6 +67,7 @@ class SquadronScreenController {
           </div>
           <div class="m3-head-actions">
             <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="sq-btn-rename">Rename Unit</button>
+            <button type="button" class="m3-btn-tonal m3-btn-sm" id="sq-btn-ordnance">Buy Ordnance</button>
             <button type="button" class="m3-btn-primary" id="sq-btn-buy">Buy Aircraft</button>
           </div>
         </header>
@@ -81,7 +82,7 @@ class SquadronScreenController {
               <span class="squad-rem-pill ${isOver ? 'over' : ''}">${isOver ? `$${rem.toFixed(1)}M OVER` : `$${rem.toFixed(1)}M LEFT`}</span>
             </div>
             <div class="m3-meter"><div class="m3-meter-fill ${isOver ? 'error' : ''}" style="width:${pct}%;"></div></div>
-            <span id="proc-budget-subtext" class="modes-section-hint">Allocation: $${budgetMax.toFixed(0)}M credits &middot; ${squadron.length} / ${maxUnits} aircraft assigned</span>
+            <span id="proc-budget-subtext" class="modes-section-hint">Allocation: $${budgetMax.toFixed(0)}M &middot; ${squadron.length}/${maxUnits} jets &middot; $${HangarStorage.getTotalValue(game).toFixed(1)}M in storage (${HangarStorage.getTotalItems(game)} items)</span>
           </div>
           <div class="squad-metric-panel">
             <div class="squad-budget-row">
@@ -130,6 +131,7 @@ class SquadronScreenController {
       if (node) node.onclick = fn;
     };
     bind('sq-btn-buy', () => this.router.go('aircraft'));
+    bind('sq-btn-ordnance', () => this.pm.openOrdnanceScreen('a2a'));
     bind('sq-empty-buy', () => this.router.go('aircraft'));
     bind('sq-empty-presets', () => this.router.go('sqpresets'));
     bind('sq-btn-mission', () => this.router.go('mission'));
@@ -155,7 +157,8 @@ class SquadronScreenController {
     this.el.querySelectorAll('[data-sq-rm]').forEach(btn => {
       btn.onclick = () => {
         const idx = parseInt(btn.dataset.sqRm, 10);
-        this.pm.game.procurementSquadron.splice(idx, 1);
+        const [removed] = this.pm.game.procurementSquadron.splice(idx, 1);
+        if (removed && typeof HangarStorage !== 'undefined') HangarStorage.returnLoadoutToStorage(this.pm.game, removed);
         if (this.pm.activeBayIndex >= this.pm.game.procurementSquadron.length) {
           this.pm.activeBayIndex = Math.max(0, this.pm.game.procurementSquadron.length - 1);
         }
