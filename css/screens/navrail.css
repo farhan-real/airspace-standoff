@@ -15,6 +15,7 @@
 
 .nav-rail::-webkit-scrollbar { display: none; }
 
+/* Stable rounded-square logo mark (no shape morph on hover) */
 .nav-rail-brand {
   width: 48px;
   height: 48px;
@@ -26,13 +27,15 @@
   justify-content: center;
   border: none;
   cursor: pointer;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   flex-shrink: 0;
-  transition: border-radius var(--md-dur-short) var(--md-spring-spatial), transform var(--md-dur-short) var(--md-spring-spatial-fast);
+  transition: background var(--md-dur-short) var(--md-spring-effects), transform var(--md-dur-short) var(--md-spring-spatial-fast);
 }
 
-.nav-rail-brand:hover { border-radius: var(--md-shape-full); }
-.nav-rail-brand:active { transform: scale(0.94); }
+.nav-rail-brand:hover {
+  background: color-mix(in srgb, var(--md-on-primary-container) 12%, var(--md-primary-container));
+}
+.nav-rail-brand:active { transform: scale(0.95); }
 
 .nav-items {
   display: flex;
@@ -92,8 +95,8 @@
 }
 
 .nav-dest.active .nav-indicator {
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
 
 .nav-badge {
@@ -115,6 +118,53 @@
 }
 
 .nav-badge.empty { display: none; }
+
+/* Distinct FAB-style Start Sortie action button below Configure */
+.nav-start-btn {
+  appearance: none;
+  border: none;
+  margin-top: 12px;
+  width: 68px;
+  min-height: 54px;
+  padding: 8px 6px;
+  border-radius: var(--md-shape-lg-inc);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    background var(--md-dur-short) var(--md-spring-effects),
+    transform var(--md-dur-short) var(--md-spring-spatial-fast),
+    opacity var(--md-dur-short) var(--md-spring-effects);
+}
+
+.nav-start-btn:hover {
+  background: color-mix(in srgb, var(--md-on-primary) 10%, var(--md-primary));
+}
+
+.nav-start-btn:active {
+  transform: scale(0.94);
+}
+
+.nav-start-btn.blocked {
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+}
+
+.nav-start-btn.blocked:hover {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
 
 .nav-rail-spacer { flex: 1 1 auto; }
 
@@ -141,8 +191,7 @@
   position: relative;
   transition:
     background var(--md-dur-short) var(--md-spring-effects),
-    color var(--md-dur-short) var(--md-spring-effects),
-    border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
+    color var(--md-dur-short) var(--md-spring-effects);
 }
 
 .nav-util-btn:hover {
@@ -151,11 +200,11 @@
 }
 
 .nav-util-btn.active {
-  background: var(--md-secondary-container);
-  color: var(--md-on-secondary-container);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
 }
 
-.nav-util-btn:active { border-radius: var(--md-shape-md); }
+.nav-util-btn:active { transform: scale(0.94); }
 
 .nav-util-btn.update-btn {
   background: var(--md-primary-container);
@@ -166,7 +215,7 @@
   .nav-rail {
     order: 2;
     flex-direction: row;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
     gap: 4px;
     justify-content: space-between;
     overflow-x: auto;
@@ -182,17 +231,29 @@
   .nav-items {
     flex-direction: row;
     justify-content: space-around;
+    align-items: center;
     gap: 2px;
   }
 
   .nav-dest {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     padding: 2px 0;
-    min-width: 50px;
+    min-width: 44px;
   }
 
   .nav-indicator {
-    width: 44px;
-    height: 28px;
+    width: 38px;
+    height: 26px;
+  }
+
+  .nav-start-btn {
+    margin-top: 0;
+    width: auto;
+    min-height: 40px;
+    padding: 0 12px;
+    flex-direction: row;
+    font-size: 0.68rem;
+    border-radius: var(--md-shape-full);
+    margin-left: 2px;
   }
 }
