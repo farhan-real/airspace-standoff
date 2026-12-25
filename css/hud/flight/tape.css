@@ -60,15 +60,15 @@ body.safe-zone-on .radar-flight-hud {
 
 .rfh-alt,
 .rfh-speed {
-  min-width: 82px;
-  padding: 6px 11px;
+  min-width: 64px;
+  padding: 6px 10px;
 }
 
 .rfh-center,
 .rfh-details {
-  min-width: 218px;
+  min-width: 140px;
   max-width: 270px;
-  padding: 6px 13px;
+  padding: 6px 12px;
   background: color-mix(in srgb, var(--md-surface-container) 94%, transparent);
 }
 

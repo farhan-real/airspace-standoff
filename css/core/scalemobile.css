@@ -1,0 +1,118 @@
+/* css/core/scalemobile.css - Compact phone card, HUD, and portrait cockpit overrides */
+
+@media (max-width: 899px), (max-height: 540px) and (max-width: 1024px) {
+  .home-shell { gap: 14px; }
+  .home-hero { gap: 10px; padding-block: 8px 4px; }
+  .home-cta-row { gap: 8px; margin-top: 2px; }
+  .home-nav-row { gap: 6px; }
+  .home-stat-tile,
+  .mode-card,
+  .budget-panel,
+  .modes-footer-bar,
+  .squad-metric-panel,
+  .sq-overview-card,
+  .difficulty-panel,
+  .tool-toolbar-card,
+  .tool-screen-body,
+  .tool-pane-card,
+  .tool-screen-footer,
+  .buy-right-col,
+  .cfgp-hero,
+  .cfgp-card,
+  .cfg-stored-col,
+  .ord-footer,
+  .presets-screen-toolbar {
+    padding: var(--ui-card-pad);
+    border-radius: 16px;
+  }
+
+  .buy-card,
+  .ord-card,
+  .doctrine-card {
+    padding: 11px 12px;
+    border-radius: 14px;
+    gap: 7px;
+  }
+
+  .squad-cards-grid,
+  .buy-grid,
+  .ord-grid,
+  .mode-cards-grid,
+  .doctrine-grid {
+    gap: var(--ui-gap);
+  }
+
+  .home-summary-grid { gap: var(--ui-gap); }
+  .buy-screen-shell,
+  .ord-screen-shell,
+  .cfg-shell,
+  .tool-screen-shell,
+  .presets-screen-shell { gap: var(--ui-gap); }
+
+  .hud-btn.small {
+    height: 26px;
+    min-height: 26px;
+    padding: 0 9px;
+    font-size: 0.62rem;
+  }
+
+  .mobile-steer-btn {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 0.6rem;
+  }
+
+  .radar-floating-cam-bar { height: 30px; }
+  .radar-floating-cam-bar .cam-btn,
+  .radar-floating-cam-bar .prominent-cam-btn {
+    height: 24px;
+    min-width: 68px;
+    font-size: 0.54rem;
+    padding: 0 8px;
+  }
+
+  .rwr-warning-box { padding: 5px 9px; }
+  .maneuver-card {
+    width: 158px;
+    min-width: 158px;
+    max-width: 158px;
+    height: calc(var(--deck-h) - 12px);
+    min-height: calc(var(--deck-h) - 12px);
+    max-height: calc(var(--deck-h) - 12px);
+  }
+}
+
+/* Portrait phone combat HUD: stack radar on top and MFD below */
+@media (max-width: 599px) and (orientation: portrait) {
+  .cockpit-workspace {
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding: 6px !important;
+  }
+
+  #pane-radar.radar-viewport {
+    flex: 1 1 58% !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 200px !important;
+  }
+
+  #pane-mfd.active-unit-mfd {
+    flex: 0 0 42% !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 44% !important;
+  }
+
+  .radar-flight-hud {
+    top: 6px;
+    left: 6px;
+    max-width: calc(100% - 92px);
+    gap: 4px;
+  }
+
+  .rfh-panel { padding: 4px 7px; }
+  .rfh-num { font-size: 0.8rem; }
+  .rfh-cs { font-size: 0.7rem; }
+  .rfh-sub-pills { display: none; }
+}
