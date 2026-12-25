@@ -44,7 +44,7 @@
 .mob-pylon-name {
   color: var(--md-on-surface);
   font-family: var(--font-display);
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -58,7 +58,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   color: var(--md-on-surface-variant);
   line-height: 1.2;
   width: 100%;
@@ -67,7 +67,7 @@
 
 .mob-pylon-cap {
   color: var(--stat-tier-2);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 700;
   font-family: var(--font-mono);
 }
@@ -75,7 +75,7 @@
 .mob-pylon-sub {
   color: var(--md-secondary);
   white-space: nowrap;
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -83,14 +83,14 @@
 .mob-pylon-pk {
   font-weight: 700;
   white-space: nowrap;
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   font-family: var(--font-mono);
 }
 
 .mob-fire-btn {
   width: 100% !important;
   padding: 0 8px !important;
-  font-size: 0.62rem !important;
+  font-size: 0.78rem !important;
   height: 26px !important;
   line-height: 1 !important;
   margin-top: 2px !important;

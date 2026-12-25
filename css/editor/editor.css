@@ -42,7 +42,7 @@
   display: block;
   margin-top: 2px;
   color: var(--color-moon-mist);
-  font: 700 0.56rem var(--font-dotdigital);
+  font: 700 0.74rem var(--font-dotdigital);
   letter-spacing: 0.5px;
 }
 
@@ -74,7 +74,7 @@
 .mission-editor-intro-card p {
   margin: 0;
   color: var(--color-moon-mist);
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   line-height: 1.45;
 }
 
@@ -83,7 +83,7 @@
 }
 
 .mission-editor-unranked-badge {
-  font: 700 0.54rem var(--font-dotdigital);
+  font: 700 0.70rem var(--font-dotdigital);
   color: var(--md-on-tertiary-container);
   background: var(--md-tertiary-container);
   border: none;
@@ -119,7 +119,7 @@
 
 .me-insp-head strong {
   color: var(--color-ice-highlight);
-  font: 700 0.64rem var(--font-dotdigital);
+  font: 700 0.78rem var(--font-dotdigital);
   letter-spacing: 0.4px;
 }
 
@@ -131,7 +131,7 @@
 }
 
 .me-insp-pill {
-  font: 700 0.48rem var(--font-dotdigital);
+  font: 700 0.70rem var(--font-dotdigital);
   padding: 2px 7px;
   border-radius: var(--md-shape-full);
   background: var(--md-surface-container-high);
@@ -142,7 +142,7 @@
 
 .mission-editor-inspection-setting span.me-insp-desc {
   color: var(--color-moon-mist);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   line-height: 1.4;
 }
 
@@ -154,7 +154,7 @@
   border: none;
   border-radius: var(--radius-pill);
   color: var(--color-moon-mist);
-  font: 700 0.60rem var(--font-dotdigital);
+  font: 700 0.78rem var(--font-dotdigital);
   cursor: pointer;
   letter-spacing: 0.4px;
   transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3);
@@ -189,13 +189,13 @@
   gap: 7px;
   margin: 0;
   color: var(--color-ice-highlight);
-  font: 700 0.65rem var(--font-dotdigital);
+  font: 700 0.81rem var(--font-dotdigital);
   letter-spacing: 0.4px;
 }
 
 .mission-editor-section h3 span {
   color: var(--theme-accent);
-  font-size: 0.54rem;
+  font-size: 0.70rem;
 }
 
 .mission-editor-grid {
@@ -230,7 +230,7 @@
 .mission-editor-field > label:first-child {
   grid-column: 1 / -1;
   color: var(--color-ice-highlight);
-  font: 700 0.56rem var(--font-dotdigital);
+  font: 700 0.74rem var(--font-dotdigital);
   letter-spacing: 0.3px;
   display: flex;
   justify-content: space-between;
@@ -238,7 +238,7 @@
 }
 
 .me-field-badge {
-  font-size: 0.48rem;
+  font-size: 0.70rem;
   color: var(--theme-accent);
   font-weight: 700;
 }
@@ -249,7 +249,7 @@
   color: var(--md-on-primary-container);
   border-radius: var(--radius-badge);
   padding: 1px 6px;
-  font: 700 0.50rem var(--font-dotdigital);
+  font: 700 0.70rem var(--font-dotdigital);
   cursor: pointer;
   transition: background-color 0.14s var(--md-spring-effects), color 0.14s var(--md-spring-effects);
   letter-spacing: 0.4px;
@@ -279,7 +279,7 @@
   border-radius: var(--radius-pill);
   color: var(--color-moon-mist);
   white-space: nowrap;
-  font: 700 0.50rem var(--font-dotdigital);
+  font: 700 0.70rem var(--font-dotdigital);
   cursor: pointer;
   letter-spacing: 0.4px;
   transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3);

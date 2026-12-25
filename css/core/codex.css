@@ -7,7 +7,7 @@
 .stat-tier-5, b.stat-tier-5, span.stat-tier-5 { color: var(--stat-tier-5) !important; font-weight: 600 !important; }
 
 .stat-badge-tier {
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-family: var(--font-dotdigital);
   padding: 2px 7px;
   border-radius: var(--radius-pill);
@@ -38,14 +38,14 @@
 .val-sep {
   color: var(--color-fog-veil);
   font-weight: 600;
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   padding: 0 1px;
 }
 
 .val-unit {
   color: var(--color-moon-mist);
   font-weight: 500;
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   margin-left: 1px;
 }
 
@@ -57,7 +57,7 @@
   border-radius: 14px;
   padding: 8px 12px;
   gap: 5px;
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-family: var(--font-dotdigital);
 }
 
@@ -91,7 +91,7 @@
   padding: 2px 7px;
   border-radius: var(--radius-pill);
   font-weight: 700;
-  font-size: 0.54rem;
+  font-size: 0.70rem;
 }
 
 .legend-dot {
@@ -120,7 +120,7 @@
   border-left: 3px solid var(--md-primary);
   border-radius: 10px;
   padding: 6px 9px;
-  font-size: 0.61rem;
+  font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.35;
   color: var(--color-frost-glow);
@@ -132,7 +132,7 @@
   color: var(--color-ice-highlight);
   font-family: var(--font-dotdigital);
   font-weight: 700;
-  font-size: 0.55rem;
+  font-size: 0.74rem;
   letter-spacing: 0.4px;
 }
 
@@ -154,7 +154,7 @@
 
 .inspect-special-title {
   font-family: var(--font-dotdigital);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--md-on-primary-container);
   letter-spacing: 0.6px;
@@ -180,12 +180,12 @@
 
 .inspect-special-head {
   font-family: var(--font-dotdigital);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
 .inspect-special-desc {
-  font-size: 0.68rem;
+  font-size: 0.81rem;
   color: var(--color-moon-mist);
   line-height: 1.4;
 }

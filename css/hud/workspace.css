@@ -35,7 +35,7 @@
 .strip-header {
   background: transparent;
   padding: 8px 12px 6px;
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   font-weight: 700;
   font-family: var(--font-display);
   color: var(--md-primary);
@@ -51,7 +51,7 @@
 }
 
 .strip-subhead {
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--md-on-surface-variant);
   font-family: var(--font-mono);

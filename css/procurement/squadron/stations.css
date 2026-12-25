@@ -32,7 +32,7 @@
   flex-wrap: wrap;
   gap: 4px;
   min-width: 0;
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-family: var(--font-untitled-sans);
   font-weight: 700;
   color: var(--color-moon-mist);
@@ -53,7 +53,7 @@
 }
 
 .station-tag {
-  font-size: 0.50rem;
+  font-size: 0.70rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
   padding: 1px 5px;
@@ -90,7 +90,7 @@
   border: none;
   color: #c4eed0;
   font-family: var(--font-untitled-sans);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 600;
   height: 30px;
   padding: 0 14px;
@@ -169,7 +169,7 @@
 }
 
 .iic-title {
-  font-size: 0.68rem;
+  font-size: 0.81rem;
   font-weight: 700;
   color: #ffffff;
   overflow: hidden;
@@ -186,7 +186,7 @@
 }
 
 .iic-details {
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   color: var(--color-moon-mist);
   white-space: nowrap;
   display: inline-flex;
@@ -220,7 +220,7 @@
 .empty-bay-indicator {
   text-align: center;
   padding: 7px 10px;
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-family: var(--font-untitled-sans);
   color: var(--color-moon-mist);
   background: rgba(255, 255, 255, 0.03);
@@ -241,7 +241,7 @@
   border: none;
   color: var(--md-on-primary-container);
   font-family: var(--font-untitled-sans);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 600;
   height: 30px;
   padding: 0 14px;
@@ -267,10 +267,10 @@
   .station-section { padding: 6px 7px; }
   .installed-item-card { padding: 4px 6px; gap: 4px; }
   .btn-reorder-item { width: 17px; height: 17px; }
-  .iic-title { font-size: 0.60rem; }
+  .iic-title { font-size: 0.78rem; }
   .iic-right-group { gap: 4px; min-width: 0; }
-  .iic-details { font-size: 0.52rem; gap: 3px; }
+  .iic-details { font-size: 0.70rem; gap: 3px; }
   .iic-slots-word { display: none; }
   .iic-slots-short { display: inline; }
-  .btn-dismount-item { padding: 2px 5px; font-size: 0.54rem; }
+  .btn-dismount-item { padding: 2px 5px; font-size: 0.70rem; }
 }

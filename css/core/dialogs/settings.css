@@ -116,7 +116,7 @@
 .keybinds-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   background: var(--md-surface-2);
   border: none;
   border-radius: 16px;
@@ -142,7 +142,7 @@
   border: none;
   color: var(--color-pure-white);
   font-family: var(--font-dotdigital);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 600;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
@@ -195,7 +195,7 @@
 
 .settings-hint {
   display: block;
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   color: var(--color-moon-mist);
 }
 
@@ -207,7 +207,7 @@
 }
 
 .slider-num {
-  font-size: 0.68rem;
+  font-size: 0.81rem;
   font-weight: 700;
   color: var(--stat-tier-2);
   min-width: 34px;
@@ -333,7 +333,7 @@
 }
 
 .settings-data-stat .sd-label {
-  font-size: 0.52rem;
+  font-size: 0.70rem;
   font-family: var(--font-dotdigital);
   color: var(--color-moon-mist);
   letter-spacing: 0.4px;
@@ -371,7 +371,7 @@
 .settings-data-status {
   padding: 8px 12px;
   border-radius: 12px;
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-family: var(--font-dotdigital);
   border: none;
 }

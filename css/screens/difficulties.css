@@ -38,8 +38,8 @@
 }
 
 .diff-step-num { font-size: 0.72rem; font-weight: 700; }
-.diff-step-name { font-family: var(--font-sans); font-size: 0.58rem; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.diff-step-mult { font-size: 0.60rem; color: var(--step-col, var(--md-tertiary)); font-weight: 700; }
+.diff-step-name { font-family: var(--font-sans); font-size: 0.74rem; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.diff-step-mult { font-size: 0.78rem; color: var(--step-col, var(--md-tertiary)); font-weight: 700; }
 
 .diff-intel-banner {
   display: flex;
@@ -102,7 +102,7 @@
 
 .diff-stat-label {
   font-family: var(--font-mono);
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   color: var(--md-on-surface-variant);
   text-transform: uppercase;
   letter-spacing: 0.04em;

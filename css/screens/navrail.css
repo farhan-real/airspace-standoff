@@ -61,7 +61,7 @@
   cursor: pointer;
   position: relative;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.81rem;
   font-weight: 500;
   letter-spacing: 0.1px;
   transition: color var(--md-dur-short) var(--md-spring-effects);
@@ -97,7 +97,7 @@
   background: var(--md-tertiary);
   color: var(--md-on-tertiary);
   font-family: var(--font-mono);
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -125,7 +125,7 @@
   cursor: pointer;
   flex-shrink: 0;
   font-family: var(--font-display);
-  font-size: 0.68rem;
+  font-size: 0.81rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -196,7 +196,7 @@
   }
 
   .nav-dest {
-    font-size: 0.62rem;
+    font-size: 0.78rem;
     padding: 2px 0;
     min-width: 40px;
     gap: 2px;
@@ -218,7 +218,7 @@
     min-height: 32px;
     padding: 0 10px;
     flex-direction: row;
-    font-size: 0.64rem;
+    font-size: 0.78rem;
     border-radius: var(--md-shape-full);
     margin-left: 2px;
   }

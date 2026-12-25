@@ -109,7 +109,7 @@
   border-radius: var(--md-shape-md);
   background: var(--md-surface-container-lowest);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.81rem;
 }
 
 .ord-stats-grid > div {
@@ -143,7 +143,7 @@
 
 .ord-stock-pill {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   padding: 4px 9px;
   border-radius: var(--md-shape-full);
   background: var(--md-surface-container-high);
@@ -160,7 +160,7 @@
   background: var(--md-surface-container-highest);
   color: var(--md-on-surface);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: var(--md-shape-full);

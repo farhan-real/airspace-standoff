@@ -31,7 +31,7 @@
 }
 
 .inspection-range-reading {
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   color: var(--md-on-surface-variant);
 }
 
@@ -49,7 +49,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font: 600 0.62rem var(--font-mono);
+  font: 600 0.78rem var(--font-mono);
 }
 
 .inspection-sensor-meta b {
@@ -70,7 +70,7 @@
 
 .inspection-inbound-card strong {
   color: var(--md-on-error-container);
-  font: 700 0.66rem var(--font-mono);
+  font: 700 0.81rem var(--font-mono);
 }
 
 .inspection-data-section {
@@ -85,7 +85,7 @@
 
 .inspection-data-title {
   color: var(--md-secondary);
-  font: 700 0.60rem var(--font-mono);
+  font: 700 0.78rem var(--font-mono);
   padding-bottom: 3px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -96,7 +96,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 6px;
-  font: 0.60rem var(--font-mono);
+  font: 0.78rem var(--font-mono);
   padding: 2px 6px;
   border-radius: var(--md-shape-xs);
   background: var(--md-surface-container);
@@ -120,7 +120,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 4px 8px;
   margin-top: 6px;
-  font: 600 0.62rem var(--font-mono);
+  font: 600 0.78rem var(--font-mono);
 }
 
 .insp-cognition-field {
@@ -134,11 +134,11 @@
 
 .insp-cognition-field span {
   opacity: 0.80;
-  font-size: 0.56rem;
+  font-size: 0.74rem;
 }
 
 .insp-cognition-field b {
-  font-size: 0.62rem;
+  font-size: 0.78rem;
 }
 
 .insp-ico-deg {

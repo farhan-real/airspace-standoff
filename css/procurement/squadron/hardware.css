@@ -28,7 +28,7 @@
 }
 
 .gun-sel-label {
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-family: var(--font-untitled-sans);
   color: var(--color-moon-mist);
   font-weight: 700;
@@ -45,7 +45,7 @@
   width: 100%;
   height: 26px;
   padding: 3px 8px;
-  font-size: 0.68rem;
+  font-size: 0.81rem;
   justify-content: space-between;
 }
 
@@ -91,14 +91,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-family: var(--font-untitled-sans);
   color: var(--color-moon-mist);
   gap: 4px;
 }
 
 .metric-meta .dual-val {
-  font-size: 0.60rem;
+  font-size: 0.78rem;
 }
 
 .metric-meta b:not([class*="stat-tier"]) {
@@ -114,7 +114,7 @@
 }
 
 .station-slot-pill {
-  font-size: 0.54rem;
+  font-size: 0.70rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
   padding: 1px 5px;
@@ -182,7 +182,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-family: var(--font-dotdigital);
   color: #ffffff;
 }
@@ -231,10 +231,10 @@
 @media (max-width: 1024px), (max-height: 550px) {
   .roster-section-box { padding: 6px 7px; }
   .unit-metric-strip { gap: 3px 6px; }
-  .metric-meta { font-size: 0.54rem; gap: 3px; flex-wrap: wrap; }
-  .metric-meta .dual-val { font-size: 0.54rem; }
-  .station-slot-pill { font-size: 0.48rem; padding: 1px 3px; }
+  .metric-meta { font-size: 0.70rem; gap: 3px; flex-wrap: wrap; }
+  .metric-meta .dual-val { font-size: 0.70rem; }
+  .station-slot-pill { font-size: 0.70rem; padding: 1px 3px; }
   .su-gun-selector-row { flex-wrap: wrap; gap: 4px; }
-  .su-gun-dropdown .gun-sel-trigger { font-size: 0.60rem; height: 24px; padding: 2px 6px; }
-  .upgrade-socket { min-width: 0; max-width: 100%; padding: 3px 6px; font-size: 0.56rem; gap: 4px; }
+  .su-gun-dropdown .gun-sel-trigger { font-size: 0.78rem; height: 24px; padding: 2px 6px; }
+  .upgrade-socket { min-width: 0; max-width: 100%; padding: 3px 6px; font-size: 0.74rem; gap: 4px; }
 }

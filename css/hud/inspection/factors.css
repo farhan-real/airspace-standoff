@@ -41,7 +41,7 @@
 
 .inspection-accordion-title b {
   color: var(--md-on-surface);
-  font: 700 0.68rem var(--font-display);
+  font: 700 0.81rem var(--font-display);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -49,7 +49,7 @@
 
 .inspection-accordion-title span {
   color: var(--md-on-surface-variant);
-  font: 0.58rem var(--font-mono);
+  font: 0.74rem var(--font-mono);
 }
 
 .inspection-accordion-meta {
@@ -96,7 +96,7 @@
   padding: 6px 8px;
   border-radius: var(--md-shape-sm);
   background: var(--md-surface-container);
-  font: 0.60rem var(--font-mono);
+  font: 0.78rem var(--font-mono);
 }
 
 .inspection-factor-row.positive {
@@ -115,20 +115,20 @@
 
 .factor-name {
   color: var(--md-on-surface-variant);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   flex: 1 1 auto;
   line-height: 1.3;
 }
 
 .factor-desc {
   color: var(--md-on-surface-muted);
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   display: block;
 }
 
 .factor-delta,
 .factor-chip {
-  font: 700 0.56rem var(--font-mono);
+  font: 700 0.74rem var(--font-mono);
   padding: 2px 7px;
   border-radius: var(--md-shape-full);
   border: none;
@@ -184,7 +184,7 @@
   background: var(--md-primary-container);
   border: none;
   color: var(--md-on-primary-container);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   line-height: 1.38;
 }
 

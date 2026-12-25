@@ -38,7 +38,7 @@
 }
 
 .roster-header-bar .subtext {
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   color: var(--color-green);
   font-family: var(--font-dotdigital);
   font-weight: 700;
@@ -128,7 +128,7 @@
 }
 
 .suh-slot-num {
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
   color: var(--color-moon-mist);
@@ -171,7 +171,7 @@
   width: 100%;
   min-width: 0;
   padding-left: 0;
-  font-size: 0.60rem;
+  font-size: 0.78rem;
 }
 
 .squad-unit-card.collapsed .suh-collapsed-summary {
@@ -179,7 +179,7 @@
 }
 
 .suh-mini-pill {
-  font-size: 0.52rem;
+  font-size: 0.70rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
   padding: 1px 6px;
@@ -215,7 +215,7 @@
   color: var(--color-ice-highlight);
   font-family: var(--font-untitled-sans);
   font-weight: 600;
-  font-size: 0.59rem;
+  font-size: 0.74rem;
   line-height: 1.15;
   padding: 2px 6px;
   border-radius: var(--radius-badge);
@@ -225,13 +225,13 @@
 .suh-wpn-chip b {
   color: var(--theme-accent);
   font-family: var(--font-dotdigital);
-  font-size: 0.56rem;
+  font-size: 0.74rem;
 }
 
 .suh-wpn-empty {
   color: var(--color-fog-veil);
   font-family: var(--font-dotdigital);
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   letter-spacing: 0.3px;
 }
 
@@ -244,7 +244,7 @@
 }
 
 .suh-stat-pill {
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   font-family: var(--font-dotdigital);
   color: var(--color-moon-mist);
   background: rgba(255, 255, 255, 0.04);
@@ -272,7 +272,7 @@
 .squad-unit-card:has(.custom-dropdown.open) { z-index: 100; }
 
 .active-bay-badge {
-  font-size: 0.54rem;
+  font-size: 0.70rem;
   background: rgba(0, 229, 255, 0.18);
   border: 1px solid rgba(0, 229, 255, 0.50);
   color: var(--color-cyan);
@@ -301,7 +301,7 @@
 }
 
 .preset-match-badge {
-  font-size: 0.52rem;
+  font-size: 0.70rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
   padding: 1px 5px;
@@ -315,7 +315,7 @@
 .preset-match-badge.modified { background: var(--md-tertiary-container); border: none; color: var(--md-on-tertiary-container); }
 
 .preset-match-name {
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-family: var(--font-untitled-sans);
   font-weight: 600;
   color: var(--color-frost-glow);
@@ -326,7 +326,7 @@
 }
 
 .preset-match-diff {
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
   padding: 1px 5px;
@@ -341,14 +341,14 @@
 
 .preset-match-diff.swapped { background: var(--md-primary-container); border: none; color: var(--md-on-primary-container); }
 .squad-unit-name { font-size: 0.92rem; font-weight: 700; color: #ffffff; font-family: var(--font-aeonikpro); }
-.squad-unit-badge { font-size: 0.58rem; font-family: var(--font-dotdigital); font-weight: 700; padding: 2px 6px; border-radius: var(--radius-badge); }
+.squad-unit-badge { font-size: 0.74rem; font-family: var(--font-dotdigital); font-weight: 700; padding: 2px 6px; border-radius: var(--radius-badge); }
 .squad-unit-cost { font-size: 0.80rem; font-family: var(--font-dotdigital); font-weight: 700; color: var(--color-green); }
 
 .squad-callsign-tag {
   background: var(--jewel-amber-bg);
   border: none;
   color: #fde7b6;
-  font-size: 0.61rem;
+  font-size: 0.78rem;
   font-family: var(--font-untitled-sans);
   font-weight: 700;
   height: 22px;
@@ -391,9 +391,9 @@
   .squad-unit-card.collapsed { padding: 5px 8px; gap: 3px; }
   .roster-header-bar { gap: 4px 8px; flex-wrap: wrap; padding-bottom: 6px; margin-bottom: 6px; }
   .squad-unit-name { font-size: 0.80rem; }
-  .squad-unit-actions .hud-btn.small { padding: 3px 7px; font-size: 0.56rem; }
+  .squad-unit-actions .hud-btn.small { padding: 3px 7px; font-size: 0.74rem; }
   .suh-collapsed-summary { gap: 4px; }
-  .suh-wpn-chip { font-size: 0.54rem; padding: 1px 5px; }
+  .suh-wpn-chip { font-size: 0.70rem; padding: 1px 5px; }
   .suh-summary-stats { gap: 4px; }
-  .suh-stat-pill { font-size: 0.50rem; padding: 1px 4px; }
+  .suh-stat-pill { font-size: 0.70rem; padding: 1px 4px; }
 }

@@ -116,7 +116,7 @@
 
 .aar-card-badge {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 700;
   padding: 3px 10px;
   border-radius: var(--md-shape-full);
@@ -182,7 +182,7 @@
   }
 
   .aar-metric-row {
-    font-size: 0.66rem;
+    font-size: 0.81rem;
     padding: 6px 9px;
   }
 }

@@ -45,7 +45,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-family: var(--font-sans);
   color: var(--md-on-surface-variant);
 }
@@ -61,7 +61,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   font-family: var(--font-mono);
   color: var(--md-on-surface-variant);
   margin-bottom: 3px;
@@ -69,7 +69,7 @@
 }
 
 #mfd-hp-val {
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-family: var(--font-mono);
   font-weight: 700;
   color: var(--stat-tier-2);
@@ -97,7 +97,7 @@
 .coffin-indicator {
   background: var(--md-secondary-container);
   color: var(--md-on-secondary-container);
-  font-size: 0.52rem;
+  font-size: 0.70rem;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: var(--md-shape-full);
@@ -108,7 +108,7 @@
 .ace-indicator {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
-  font-size: 0.54rem;
+  font-size: 0.70rem;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: var(--md-shape-full);
@@ -143,7 +143,7 @@
 
 .energy-trade-buttons .hud-btn {
   padding: 6px 8px;
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   text-align: center;
   border-radius: var(--md-shape-full);
 }
@@ -151,7 +151,7 @@
 .rtb-toggle-btn {
   width: 100%;
   padding: 7px 12px;
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   background: var(--md-tertiary-container);
   border: none;
   color: var(--md-on-tertiary-container);

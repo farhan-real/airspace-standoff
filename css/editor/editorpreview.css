@@ -20,10 +20,10 @@
   padding-bottom: 4px;
 }
 
-.me-preview-head span { font: 700 0.58rem var(--font-dotdigital); color: var(--md-primary); letter-spacing: 0.5px; }
+.me-preview-head span { font: 700 0.74rem var(--font-dotdigital); color: var(--md-primary); letter-spacing: 0.5px; }
 
 .me-preview-status {
-  font: 700 0.54rem var(--font-dotdigital);
+  font: 700 0.70rem var(--font-dotdigital);
   padding: 3px 9px;
   border-radius: var(--md-shape-full);
 }
@@ -47,7 +47,7 @@
 }
 
 .me-preview-chip {
-  font: 600 0.54rem var(--font-dotdigital);
+  font: 600 0.70rem var(--font-dotdigital);
   padding: 4px 9px;
   border-radius: var(--radius-pill);
   background: var(--md-well);
@@ -72,7 +72,7 @@
 
 .mission-editor-state {
   color: var(--color-moon-mist);
-  font: 700 0.50rem var(--font-dotdigital);
+  font: 700 0.70rem var(--font-dotdigital);
   white-space: nowrap;
 }
 
@@ -96,7 +96,7 @@
   .mission-editor-grid { grid-template-columns: 1fr; gap: 6px; }
   .mission-editor-section { padding: 9px; }
   .mission-editor-footer { padding: 8px 12px; }
-  .mission-editor-footer .hud-btn { padding-inline: 10px; font-size: 0.62rem; }
+  .mission-editor-footer .hud-btn { padding-inline: 10px; font-size: 0.78rem; }
   .mission-editor-state { display: none; }
 }
 

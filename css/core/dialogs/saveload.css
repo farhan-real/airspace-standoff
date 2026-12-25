@@ -74,7 +74,7 @@
 }
 
 .save-slot-date {
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   color: var(--color-moon-mist);
   font-family: var(--font-dotdigital);
 }
@@ -86,7 +86,7 @@
 }
 
 .save-slot-badge {
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
   padding: 3px 8px;
@@ -114,7 +114,7 @@
   border: none;
   border-radius: 12px;
   padding: 8px 10px;
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   font-family: var(--font-dotdigital);
   color: var(--color-moon-mist);
 }
@@ -127,7 +127,7 @@
 
 .save-slot-metric b {
   color: #ffffff;
-  font-size: 0.68rem;
+  font-size: 0.81rem;
 }
 
 .saveload-map-card {
@@ -145,7 +145,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font: 700 0.60rem var(--font-dotdigital);
+  font: 700 0.78rem var(--font-dotdigital);
   color: var(--theme-accent);
   letter-spacing: 0.4px;
 }
@@ -197,7 +197,7 @@
   border-radius: var(--radius-badge);
   border-left: 2px solid var(--theme-accent);
   font-family: var(--font-dotdigital);
-  font-size: 0.58rem;
+  font-size: 0.74rem;
 }
 
 .saveload-unit-row.red {
@@ -225,7 +225,7 @@
 
 .saveload-unit-pos {
   color: var(--color-moon-mist);
-  font-size: 0.54rem;
+  font-size: 0.70rem;
 }
 
 .saveload-unit-status {

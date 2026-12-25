@@ -35,7 +35,7 @@
   border-radius: var(--md-shape-full);
   padding: 5px 14px;
   font-family: var(--font-mono);
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--md-primary);
   letter-spacing: 0.04em;
@@ -79,14 +79,14 @@ body.safe-zone-on .rwr-warning-box {
 }
 
 .rwr-label {
-  font-size: 0.52rem;
+  font-size: 0.70rem;
   font-weight: 700;
   font-family: var(--font-mono);
   color: var(--md-on-surface-variant);
 }
 
 .rwr-status {
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   font-family: var(--font-mono);
   padding: 2px 7px;
@@ -99,7 +99,7 @@ body.safe-zone-on .rwr-warning-box {
 .rwr-status.lock { background: var(--md-error-container); color: var(--md-on-error-container); }
 
 .rwr-subtext {
-  font-size: 0.52rem;
+  font-size: 0.70rem;
   font-family: var(--font-mono);
   color: var(--md-on-surface-variant);
 }
@@ -139,7 +139,7 @@ body.safe-zone-on .radar-bottom-controls-dock {
   border: none;
   color: var(--md-on-surface-variant);
   font-family: var(--font-sans);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 700;
   height: 28px;
   min-width: 28px;
@@ -165,7 +165,7 @@ body.safe-zone-on .radar-bottom-controls-dock {
 
 .radar-floating-cam-bar .prominent-cam-btn {
   height: 28px;
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   padding: 0 10px;
   min-width: 84px;
 }
@@ -193,7 +193,7 @@ body.safe-zone-on .mobile-steering-overlay {
   color: var(--md-on-primary-container);
   padding: 0 16px;
   font-family: var(--font-sans);
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   font-weight: 700;
   height: 38px;
   border-radius: var(--md-shape-full);

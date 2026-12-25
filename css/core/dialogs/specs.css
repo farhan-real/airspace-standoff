@@ -26,7 +26,7 @@
 }
 
 .inspect-badge {
-  font-size: 0.59rem;
+  font-size: 0.74rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
   padding: 3px 9px;
@@ -62,7 +62,7 @@
 }
 
 .inspect-cost-tag.roe-alert {
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   color: var(--color-red);
 }
 
@@ -85,7 +85,7 @@
 }
 
 .inspect-kpi-label {
-  font-size: 0.54rem;
+  font-size: 0.70rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   color: var(--color-moon-mist);
@@ -101,7 +101,7 @@
 }
 
 .inspect-kpi-sub {
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   color: var(--color-fog-veil);
   white-space: nowrap;
   overflow: hidden;
@@ -110,7 +110,7 @@
 
 /* Section Headings with Hairline */
 .inspect-sec-head {
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--color-cyan);
   font-family: var(--font-dotdigital);
@@ -147,7 +147,7 @@
   border: none;
   border-radius: 16px;
   padding: 10px 14px;
-  font-size: 0.66rem;
+  font-size: 0.81rem;
 }
 
 .inspect-stat-item {
@@ -169,7 +169,7 @@
   border: none;
   border-radius: 14px;
   padding: 9px 13px;
-  font-size: 0.65rem;
+  font-size: 0.81rem;
 }
 
 .inspect-detail-row {
@@ -188,7 +188,7 @@
 .inspect-detail-row span {
   color: var(--color-fog-veil);
   font-weight: 600;
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   flex-shrink: 0;
 }
 
@@ -196,27 +196,27 @@
   color: var(--color-pure-white);
   text-align: right;
   font-family: var(--font-dotdigital);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
 }
 
 .inspect-stat-item span {
   color: var(--color-fog-veil);
   font-weight: 600;
-  font-size: 0.61rem;
+  font-size: 0.78rem;
   flex-shrink: 0;
 }
 
 .inspect-stat-item b:not([class*="stat-tier"]) {
   color: var(--color-pure-white);
   text-align: right;
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   font-family: var(--font-dotdigital);
 }
 
 .inspect-stat-item b {
   text-align: right;
   font-family: var(--font-dotdigital);
-  font-size: 0.66rem;
+  font-size: 0.81rem;
 }
 
 /* Doctrine / Description Callout */
@@ -236,7 +236,7 @@
 
 .inspect-desc-sub {
   color: var(--color-moon-mist);
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   border-top: 1px dashed rgba(255, 255, 255, 0.12);
   padding-top: 5px;
   margin-top: 2px;
@@ -298,7 +298,7 @@
   border: none;
   color: var(--md-primary);
   font-family: var(--font-untitled-sans);
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   font-weight: 700;
   padding: 3px 9px;
   border-radius: var(--radius-pill);

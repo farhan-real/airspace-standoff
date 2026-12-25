@@ -46,7 +46,7 @@
 
 .inspection-kicker {
   color: var(--md-secondary);
-  font: 700 0.56rem var(--font-mono);
+  font: 700 0.74rem var(--font-mono);
   letter-spacing: 0.05em;
   display: inline-flex;
   align-items: center;
@@ -89,7 +89,7 @@
 
 .inspection-pane-actions .hud-btn {
   padding: 0 10px;
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   height: 28px;
 }
 
@@ -121,7 +121,7 @@
   background: var(--md-surface-container-low);
   border-radius: var(--md-shape-md);
   color: var(--md-on-surface-variant);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   line-height: 1.38;
 }
 
@@ -141,7 +141,7 @@
   border: none;
   border-radius: var(--md-shape-full);
   color: var(--md-on-surface-variant);
-  font: 700 0.58rem var(--font-mono);
+  font: 700 0.74rem var(--font-mono);
   cursor: pointer;
   letter-spacing: 0.03em;
   transition: background var(--md-dur-short) var(--md-spring-effects), color var(--md-dur-short) var(--md-spring-effects);
@@ -179,7 +179,7 @@
   justify-content: space-between;
   padding: 4px 6px;
   color: var(--md-secondary);
-  font: 700 0.60rem var(--font-mono);
+  font: 700 0.78rem var(--font-mono);
 }
 
 .inspection-event-list {
@@ -212,10 +212,10 @@
 
 .inspection-event-row span {
   color: var(--md-on-surface-muted);
-  font: 600 0.54rem var(--font-mono);
+  font: 600 0.70rem var(--font-mono);
 }
 
-.inspection-event-row b { font-size: 0.64rem; font-weight: 600; }
+.inspection-event-row b { font-size: 0.78rem; font-weight: 600; }
 
 @media (max-width: 1024px) and (orientation: landscape), (max-height: 550px) {
   .inspection-layout .cockpit-workspace {
