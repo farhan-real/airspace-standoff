@@ -42,11 +42,17 @@ class AircraftSpotlight {
             const s = window.AIRCRAFT_CATALOG[it.specId];
             if (!s) return '';
             const m = LoadoutMetrics.calculate(s, it.weapons || [], it.upgrades || [], it.chosenGunId, it.isLead);
+            const r = StatEvaluator.rate;
             return `
               <button type="button" class="buy-squad-mini-row ${idx === pm.activeBayIndex ? 'active' : ''}" data-buy-open-cfg="${idx}">
-                <div>
+                <div style="min-width:0;">
                   <div style="font-weight:700;font-size:0.86rem;">#${idx + 1} ${it.callsign || 'Pilot'} &middot; ${s.name}</div>
-                  <div class="modes-section-hint">${(it.weapons || []).length} stores &middot; ${m.wrPercent}% load</div>
+                  <div class="modes-section-hint">
+                    <b class="${r('speed', m.loadedSpeed).colorClass}">M ${m.loadedSpeed.toFixed(2)}</b> &middot;
+                    <b class="${r('agility', m.loadedAgility).colorClass}">AGI ${m.loadedAgility.toFixed(2)}</b> &middot;
+                    <b class="${r('rcs', m.loadedRcs).colorClass}">${m.formatRcs(m.loadedRcs)}m&sup2;</b> &middot;
+                    <b style="color:${m.weightColor};">${m.wrPercent}% load</b>
+                  </div>
                 </div>
                 <span class="m3-chip round primary">Configure</span>
               </button>`;
@@ -92,7 +98,7 @@ class AircraftSpotlight {
           <h2 class="buy-spot-title">${spec.name}</h2>
           <div class="buy-card-role">${spec.role}</div>
           <div class="buy-spot-cost-row">
-            <span class="buy-spot-price">$${spec.cost.toFixed(1)}M</span>
+            <span class="buy-spot-price ${StatEvaluator.rate('cost_airframe', spec.cost).colorClass}">$${spec.cost.toFixed(1)}M</span>
             <span class="m3-chip round ${isOver ? 'error' : 'primary'}">${isOver ? `$${Math.abs(budgetAfter).toFixed(1)}M short` : `$${budgetAfter.toFixed(1)}M left after buy`}</span>
           </div>
         </div>

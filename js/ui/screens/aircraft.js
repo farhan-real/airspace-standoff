@@ -67,18 +67,18 @@ class AircraftBuyScreenController {
             <button type="button" class="buy-card ${isSel ? 'selected' : ''}" data-pick-ac="${spec.id}">
               <div class="buy-card-top">
                 <div class="buy-card-name">${spec.name}</div>
-                <span class="buy-card-cost ${isSel ? '' : rate('cost_airframe', spec.cost).colorClass}">$${spec.cost.toFixed(1)}M</span>
+                <span class="buy-card-cost ${rate('cost_airframe', spec.cost).colorClass}">$${spec.cost.toFixed(1)}M</span>
               </div>
               <div class="buy-card-role">${spec.role}</div>
               <div class="buy-card-stats">
-                <div class="buy-card-stat"><span>MACH</span><b class="${isSel ? '' : rate('speed', spec.S_0).colorClass}">${spec.S_0.toFixed(2)}</b></div>
-                <div class="buy-card-stat"><span>AGI</span><b class="${isSel ? '' : rate('agility', spec.AGI_0).colorClass}">${spec.AGI_0.toFixed(2)}</b></div>
-                <div class="buy-card-stat"><span>RADAR</span><b class="${isSel ? '' : rate('radar_range', spec.R_0).colorClass}">${spec.R_0}km</b></div>
-                <div class="buy-card-stat"><span>RCS</span><b class="${isSel ? '' : rate('rcs', spec.sigma_0).colorClass}">${spec.sigma_0}m&sup2;</b></div>
+                <div class="buy-card-stat"><span>MACH</span><b class="${rate('speed', spec.S_0).colorClass}">${spec.S_0.toFixed(2)}</b></div>
+                <div class="buy-card-stat"><span>AGI</span><b class="${rate('agility', spec.AGI_0).colorClass}">${spec.AGI_0.toFixed(2)}</b></div>
+                <div class="buy-card-stat"><span>RADAR</span><b class="${rate('radar_range', spec.R_0).colorClass}">${spec.R_0}km</b></div>
+                <div class="buy-card-stat"><span>RCS</span><b class="${rate('rcs', spec.sigma_0).colorClass}">${spec.sigma_0}m&sup2;</b></div>
               </div>
               <div class="buy-card-foot">
                 <span class="m3-chip cat-${spec.category.toLowerCase()}">${spec.category}</span>
-                <span class="modes-section-hint">${slotStr} &middot; <b class="${isSel ? '' : rate('hp', spec.hp).colorClass}">${spec.hp}HP</b>${owned > 0 ? ` &middot; ${owned} owned` : ''}</span>
+                <span class="modes-section-hint">${slotStr} &middot; <b class="${rate('hp', spec.hp).colorClass}">${spec.hp}HP</b>${owned > 0 ? ` &middot; ${owned} owned` : ''}</span>
               </div>
             </button>`;
         }).join('');
