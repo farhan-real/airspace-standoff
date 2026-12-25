@@ -129,6 +129,10 @@ class SquadronPresetsModalController {
   }
 
   open() {
+    if (this.pm && this.pm.router && document.getElementById('screen-sqpresets')) {
+      this.pm.router.go('sqpresets');
+      return;
+    }
     this.ensureModal();
     const modal = document.getElementById('squadron-presets-modal');
     if (!modal) return;
@@ -137,9 +141,17 @@ class SquadronPresetsModalController {
     modal.classList.add('active');
   }
 
+  openInScreen() {
+    this.initListeners();
+    this.renderGrid();
+  }
+
   close() {
     const modal = document.getElementById('squadron-presets-modal');
     if (modal) modal.classList.remove('active');
+    if (this.pm.router && this.pm.router.current === 'sqpresets') {
+      this.pm.router.go('squadron');
+    }
     if (this.pm.game.controls) this.pm.game.controls.autoUnpauseOnDialogClose();
   }
 
@@ -251,7 +263,7 @@ class SquadronPresetsModalController {
   }
 
   renderGrid() {
-    this.ensureModal();
+    if (!document.getElementById('squadron-presets-grid')) this.ensureModal();
     const grid = document.getElementById('squadron-presets-grid');
     if (!grid) return;
     grid.replaceChildren();

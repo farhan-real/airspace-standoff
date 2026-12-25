@@ -56,103 +56,33 @@
   <link rel="stylesheet" href="css/procurement/squadron/loadout.css">
   <link rel="stylesheet" href="css/procurement/squadron/hardware.css">
   <link rel="stylesheet" href="css/procurement/squadron/stations.css">
+  <link rel="stylesheet" href="css/screens/components.css">
+  <link rel="stylesheet" href="css/screens/shell.css">
+  <link rel="stylesheet" href="css/screens/home.css">
+  <link rel="stylesheet" href="css/screens/modes.css">
+  <link rel="stylesheet" href="css/screens/difficulties.css">
+  <link rel="stylesheet" href="css/screens/squadron.css">
+  <link rel="stylesheet" href="css/screens/aircraft.css">
+  <link rel="stylesheet" href="css/screens/spotlight.css">
+  <link rel="stylesheet" href="css/screens/configure.css">
+  <link rel="stylesheet" href="css/screens/armory.css">
+  <link rel="stylesheet" href="css/screens/schematic.css">
+  <link rel="stylesheet" href="css/screens/presets.css">
 </head>
 <body>
 <div id="hud-floating-tooltip" class="hud-tooltip-box" role="tooltip"></div>
 <div id="procurement-modal" class="modal-backdrop active">
-  <div class="procurement-window">
-    <div class="procurement-top-scroll" id="procurement-top-scroll">
-      <header class="procurement-header">
-        <div class="title-group">
-          <h1 class="brand-title"><span class="game-name">Airspace Standoff</span><span class="hangar-badge">HANGAR</span></h1>
-          <div class="title-right-group">
-            <button type="button" id="btn-proc-update" class="hud-btn highlight proc-update-btn hidden" title="Reload to apply downloaded update">UPDATE READY</button>
-            <button id="btn-proc-leaderboard" class="hud-btn proc-leaderboard-btn" title="Top 10 High Scores"><img src="icons/leaderboard.svg" class="btn-vector-ico" width="13" height="13" alt="Leaderboard"><span>LEADERBOARD</span></button>
-            <button id="btn-proc-settings" class="hud-btn proc-settings-btn" title="Settings &amp; Controls"><img src="icons/settings.svg" class="btn-vector-ico" width="13" height="13" alt="Settings"><span>SETTINGS</span></button>
-            <button id="btn-open-glossary" class="hud-btn proc-manual-btn"><img src="icons/manual.svg" class="btn-vector-ico" width="13" height="13" alt="Manual"><span>MANUAL</span></button>
-            <button id="btn-edit-squadron-name" class="squad-callsign-tag" title="Click to rename squadron">UNIT: <span id="display-squadron-name">7th Tactical Squadron</span></button>
-          </div>
-        </div>
-        <div class="mode-and-ai-controls">
-          <div id="cdd-gamemode"></div>
-          <div class="ai-config-group" id="ai-config-panel">
-            <div id="cdd-budget"></div>
-            <div id="cdd-difficulty"></div>
-            <div id="cdd-doctrine"></div>
-          </div>
-          <span id="theater-mode-indicator" style="display:none;"></span>
-        </div>
-        <div class="proc-actions-row">
-          <div class="proc-left-actions">
-            <button type="button" id="btn-open-aircraft-presets" class="hud-btn highlight">AIRCRAFT PRESETS</button>
-            <button type="button" id="btn-open-squadron-presets" class="hud-btn highlight">SQUADRON PRESETS</button>
-            <button type="button" id="btn-save-squadron-preset" class="hud-btn">SAVE SQUADRON</button>
-            <button type="button" id="btn-clear-squadron" class="hud-btn alert">CLEAR ALL</button>
-          </div>
-          <div class="proc-right-actions">
-            <button id="btn-open-mission-editor" class="hud-btn mission-editor-open-btn" title="Build a custom, unranked mission"><img src="icons/edit.svg" class="btn-vector-ico" width="13" height="13" alt="Edit"><span>MISSION EDITOR</span></button>
-            <span id="mission-editor-state" class="mission-editor-state">STANDARD MISSION</span>
-            <button id="btn-proc-fullscreen" class="hud-btn" title="Toggle Fullscreen"><img src="icons/fullscreen.svg" class="btn-vector-ico" width="13" height="13" alt="Fullscreen"><span>FULLSCREEN</span></button>
-          </div>
-        </div>
-        <div class="budget-display">
-          <div class="budget-line"><span class="label">BUDGET:</span><span id="budget-counter" class="amount">0.0M / 400.0M CR</span></div>
-          <span id="fleet-count" class="count-tag">0 / 16</span>
-          <span id="proc-budget-subtext" class="proc-subtext-note" style="display:none;"></span>
-        </div>
-      </header>
+  <div class="app-shell">
+    <nav id="nav-rail" class="nav-rail" aria-label="Main navigation"></nav>
+    <div class="screen-stage" id="screen-stage">
+      <section id="screen-home" class="app-screen" tabindex="-1" aria-label="Home screen"></section>
+      <section id="screen-mission" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Mission setup screen"></section>
+      <section id="screen-squadron" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Squadron screen"></section>
+      <section id="screen-aircraft" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Buy aircraft screen"></section>
+      <section id="screen-configure" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Aircraft configure screen"></section>
+      <section id="screen-acpresets" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Aircraft presets screen"></section>
+      <section id="screen-sqpresets" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Squadron presets screen"></section>
     </div>
-    <div class="procurement-mobile-tabs" id="procurement-mobile-tabs">
-      <button type="button" class="p-mob-tab active" id="btn-tab-hanger-shelf" data-target="shelf">ARMORY</button>
-      <button type="button" class="p-mob-tab" id="btn-tab-flight-roster" data-target="roster">SQUADRON (<span id="mob-roster-count">0</span>)</button>
-    </div>
-    <div class="procurement-body">
-      <div class="hanger-shelf" id="proc-hanger-shelf">
-        <div class="shelf-tabs">
-          <button class="shelf-tab-btn active" data-tab="airframes">AIRCRAFT</button>
-          <button class="shelf-tab-btn" data-tab="a2a">AIR-TO-AIR</button>
-          <button class="shelf-tab-btn" data-tab="a2g">AIR-TO-GROUND</button>
-          <button class="shelf-tab-btn" data-tab="guns">GUNS</button>
-          <button class="shelf-tab-btn" data-tab="utility">EW &amp; PODS</button>
-          <button class="shelf-tab-btn" data-tab="upgrades">SYSTEMS</button>
-        </div>
-        <search class="catalog-search-row">
-          <input type="text" id="armory-search-input" class="hud-search-input" placeholder="Search aircraft by designation, radar, or role..." aria-label="Search armory catalog" autocomplete="off">
-          <button type="button" id="btn-armory-search-clear" class="catalog-search-clear hidden" title="Clear search" aria-label="Clear search"><img src="icons/close.svg" width="10" height="10" alt=""></button>
-        </search>
-        <div class="shelf-helper-bar">
-          <span id="shelf-instructions">Select an aircraft to add to squadron. Select a roster slot to equip weapons and systems.</span>
-        </div>
-        <div id="armory-catalog" class="catalog-grid"></div>
-      </div>
-      <div class="flight-roster" id="proc-flight-roster">
-        <div class="roster-header-bar">
-          <h3>SQUADRON ROSTER</h3>
-          <div class="roster-header-controls">
-            <button type="button" id="btn-roster-collapse-all" class="hud-btn small roster-bulk-btn" title="Collapse all aircraft rows" aria-label="Collapse all aircraft rows">
-              <svg class="btn-vector-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="4 3 8 7 12 3"></polyline>
-                <polyline points="4 13 8 9 12 13"></polyline>
-              </svg>
-            </button>
-            <button type="button" id="btn-roster-expand-all" class="hud-btn small roster-bulk-btn" title="Expand all aircraft cards" aria-label="Expand all aircraft cards">
-              <svg class="btn-vector-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="4 6 8 2 12 6"></polyline>
-                <polyline points="4 10 8 14 12 10"></polyline>
-              </svg>
-            </button>
-            <span id="roster-quick-stat" class="subtext">0 AIRCRAFT ASSIGNED</span>
-          </div>
-        </div>
-        <div id="squadron-list" class="squadron-container"></div>
-      </div>
-    </div>
-    <footer class="procurement-footer">
-      <div class="proc-footer-actions">
-        <button type="button" id="btn-proc-load" class="hud-btn highlight proc-load-btn" disabled title="No saved sortie available">RESUME SAVED SORTIE</button>
-        <button id="btn-scramble" class="scramble-btn" disabled>LAUNCH SORTIE</button>
-      </div>
-    </footer>
   </div>
 </div>
 <div id="hud-container" class="hud-container hidden">
@@ -509,6 +439,16 @@
 <script defer src="js/ui/controls/targeting.js"></script>
 <script defer src="js/ui/controls.js"></script>
 <script defer src="js/ui/dropdown.js"></script>
+<script defer src="js/ui/screens/router.js"></script>
+<script defer src="js/ui/screens/shell.js"></script>
+<script defer src="js/ui/screens/schematic.js"></script>
+<script defer src="js/ui/screens/home.js"></script>
+<script defer src="js/ui/screens/modes.js"></script>
+<script defer src="js/ui/screens/squadron.js"></script>
+<script defer src="js/ui/screens/spotlight.js"></script>
+<script defer src="js/ui/screens/aircraft.js"></script>
+<script defer src="js/ui/screens/configure.js"></script>
+<script defer src="js/ui/screens/presets.js"></script>
 <script defer src="js/ui/procurement/dropdowns.js"></script>
 <script defer src="js/ui/procurement.js"></script>
 <script defer src="js/ui/settings.js"></script>

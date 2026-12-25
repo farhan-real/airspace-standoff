@@ -1,0 +1,199 @@
+/* css/screens/aircraft.css - Buy Aircraft screen workspace & catalog cards */
+
+.buy-screen-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 16px;
+}
+
+.buy-mob-switch {
+  display: none;
+  flex-shrink: 0;
+}
+
+.buy-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 430px);
+  gap: 20px;
+  overflow: hidden;
+}
+
+.buy-catalog-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 12px;
+}
+
+.buy-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.buy-search-wrap {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.buy-search-wrap .hud-search-input {
+  height: 40px;
+  background: var(--md-surface-container);
+  border: none;
+  border-radius: var(--md-shape-full);
+  padding: 0 18px;
+  font-size: 0.82rem;
+}
+
+.buy-search-wrap .hud-search-input:focus {
+  background: var(--md-surface-container-high);
+  outline: 2px solid var(--md-primary);
+  outline-offset: -2px;
+}
+
+.buy-filter-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+  padding-bottom: 2px;
+}
+
+.buy-filter-strip::-webkit-scrollbar { display: none; }
+
+.buy-grid-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.buy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.buy-card {
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-lg-inc);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--md-on-surface);
+  transition:
+    background var(--md-dur-short) var(--md-spring-effects),
+    border-radius var(--md-dur-med) var(--md-spring-spatial);
+  contain: layout style;
+}
+
+.buy-card:hover { background: var(--md-surface-container); }
+
+.buy-card.selected {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: var(--md-shape-xxl) var(--md-shape-md) var(--md-shape-xxl) var(--md-shape-md);
+}
+
+.buy-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.buy-card-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.buy-card-cost {
+  font-family: var(--font-mono);
+  font-size: 0.80rem;
+  font-weight: 700;
+  color: var(--md-primary);
+  flex-shrink: 0;
+}
+
+.buy-card.selected .buy-card-cost { color: var(--md-on-primary-container); }
+
+.buy-card-role {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--md-on-surface-variant);
+  line-height: 1.3;
+}
+
+.buy-card.selected .buy-card-role {
+  color: color-mix(in srgb, var(--md-on-primary-container) 82%, transparent);
+}
+
+.buy-card-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: auto;
+}
+
+.buy-card-stat {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-sm);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.buy-card.selected .buy-card-stat {
+  background: color-mix(in srgb, var(--md-surface-0) 24%, var(--md-primary-container));
+}
+
+.buy-card-stat span {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  opacity: 0.72;
+}
+
+.buy-card-stat b {
+  font-family: var(--font-mono);
+  font-size: 0.70rem;
+}
+
+.buy-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+@media (max-width: 1020px) {
+  .buy-workspace { grid-template-columns: minmax(0, 1fr) 340px; }
+}
+
+@media (max-width: 899px) {
+  .buy-mob-switch { display: inline-flex; width: 100%; }
+  .buy-mob-switch .m3-seg-btn { flex: 1 1 50%; }
+  .buy-workspace { grid-template-columns: 1fr; }
+  .buy-workspace[data-mob="catalog"] .buy-right-col { display: none; }
+  .buy-workspace[data-mob="detail"] .buy-catalog-col { display: none; }
+}

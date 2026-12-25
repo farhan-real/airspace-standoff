@@ -1,0 +1,162 @@
+/* css/screens/spotlight.css - Right-hand spotlight and current aircraft panel on Buy Aircraft */
+
+.buy-right-col {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  gap: 14px;
+}
+
+.buy-right-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 4px;
+}
+
+.buy-spot-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.buy-spot-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--md-on-surface);
+  margin: 0;
+}
+
+.buy-spot-cost-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.buy-spot-price {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--md-primary);
+}
+
+.buy-spot-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.buy-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.buy-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--md-on-surface-variant);
+}
+
+.buy-bar-meta b { color: var(--md-on-surface); }
+
+.buy-spot-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.buy-spot-kv {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.buy-spot-kv span {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--md-on-surface-variant);
+  text-transform: uppercase;
+}
+
+.buy-spot-kv b {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--md-on-surface);
+}
+
+.buy-spot-desc {
+  font-family: var(--font-sans);
+  font-size: 0.80rem;
+  line-height: 1.5;
+  color: var(--md-on-surface-variant);
+  margin: 0;
+}
+
+.buy-spot-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.buy-spot-actions .m3-btn-primary { flex: 1 1 auto; }
+
+.buy-current-pin {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-lg);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: none;
+  cursor: pointer;
+  color: var(--md-on-surface);
+  text-align: left;
+  flex-shrink: 0;
+  transition: background var(--md-dur-short) var(--md-spring-effects);
+}
+
+.buy-current-pin:hover { background: var(--md-surface-container-high); }
+
+.buy-squad-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buy-squad-mini-row {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-lg);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  color: var(--md-on-surface);
+}
+
+.buy-squad-mini-row:hover { background: var(--md-surface-container-high); }
+.buy-squad-mini-row.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }

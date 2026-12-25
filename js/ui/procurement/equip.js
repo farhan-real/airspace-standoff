@@ -12,7 +12,8 @@ class ProcurementEquipHandler {
   initDragAndDrop() {
     const catalogEl = document.getElementById('armory-catalog');
     const rosterEl = document.getElementById('squadron-list');
-    if (!catalogEl || !rosterEl) return;
+    if (!catalogEl || !rosterEl || catalogEl._dndBound) return;
+    catalogEl._dndBound = true;
 
     catalogEl.addEventListener('dragstart', (e) => {
       const card = e.target.closest('[data-drag-type]');

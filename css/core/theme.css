@@ -1,135 +1,207 @@
-/* AIRSPACE STANDOFF: Master Theme Tokens - AMOLED Black & Crystal Jewel Glass */
+/* css/core/theme.css - Full Material 3 Expressive color, shape, motion, and typography tokens on AMOLED black */
 
 :root {
   color-scheme: dark;
   accent-color: var(--md-primary);
   interpolate-size: allow-keywords;
 
-  /* True AMOLED Black Base & Material 3 Neutral Surface Hierarchy */
+  /* AMOLED Surface Scale */
   --color-pitch-black: #000000;
   --color-canvas: #000000;
   --color-canvas-subtle: #000000;
   --md-surface-0: #000000;
-  --md-surface-1: #07080b;
-  --md-surface-2: #111319;
-  --md-surface-3: #181b24;
-  --md-surface-4: #222633;
-  --md-well: #08090d;
-  --md-modal-bg: #0c0d12;
-  --md-outline: rgba(255, 255, 255, 0.11);
-  --md-outline-subtle: rgba(255, 255, 255, 0.065);
-  --md-card-border: rgba(255, 255, 255, 0.07);
-  --md-card-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+  --md-surface-1: #07090d;
+  --md-surface-2: #0e1116;
+  --md-surface-3: #141820;
+  --md-surface-4: #1c222c;
+  --md-surface-5: #262d3a;
+  --md-surface-container-lowest: #07090d;
+  --md-surface-container-low: #0e1116;
+  --md-surface-container: #141820;
+  --md-surface-container-high: #1c222c;
+  --md-surface-container-highest: #262d3a;
+  --md-well: #090b10;
+  --md-modal-bg: #0c0f15;
 
-  /* Material You Dynamic Palette (Periwinkle Primary / Lavender Tertiary) */
-  --md-primary: #a8c7fa;
-  --md-on-primary: #062e6f;
-  --md-primary-container: #1b2a44;
-  --md-on-primary-container: #d3e3fd;
-  --md-tertiary: #d0bcff;
-  --md-tertiary-container: #29203d;
-  --md-on-tertiary-container: #eaddff;
+  /* On-Surface Ink & Outlines (outlines reserved for focus rings and sliders) */
+  --md-on-surface: #e4e8f0;
+  --md-on-surface-variant: #9ba5b8;
+  --md-on-surface-muted: #707b90;
+  --md-outline: #525d73;
+  --md-outline-variant: #252c38;
+  --md-outline-subtle: transparent;
+  --md-card-border: transparent;
+  --md-card-shadow: none;
 
-  --theme-primary: #8ab4f8;
-  --theme-primary-hover: #a8c7fa;
-  --theme-primary-active: #c2d9fc;
+  /* Primary: Radar Phosphor Teal-Mint */
+  --md-primary: #6ee7cf;
+  --md-on-primary: #00382e;
+  --md-primary-container: #0f4c41;
+  --md-on-primary-container: #a9f5e4;
+  --md-primary-fixed: #a9f5e4;
+  --md-primary-fixed-dim: #6ee7cf;
+  --md-on-primary-fixed: #00201a;
+
+  /* Secondary: Tactical Sky-Steel */
+  --md-secondary: #a5c8f0;
+  --md-on-secondary: #0b3054;
+  --md-secondary-container: #1d3650;
+  --md-on-secondary-container: #d3e5fa;
+  --md-secondary-fixed: #d3e5fa;
+  --md-secondary-fixed-dim: #a5c8f0;
+  --md-on-secondary-fixed: #051c33;
+
+  /* Tertiary: Warm Cockpit Brass-Amber */
+  --md-tertiary: #f2c97d;
+  --md-on-tertiary: #3d2800;
+  --md-tertiary-container: #4a340d;
+  --md-on-tertiary-container: #ffe3a8;
+  --md-tertiary-fixed: #ffe3a8;
+  --md-tertiary-fixed-dim: #f2c97d;
+  --md-on-tertiary-fixed: #261800;
+
+  /* Error & Destructive */
+  --md-error: #f28b92;
+  --md-on-error: #56161d;
+  --md-error-container: #471b21;
+  --md-on-error-container: #ffd8db;
+
+  /* M3 State Layer Opacities */
+  --md-state-hover: 8%;
+  --md-state-focus: 12%;
+  --md-state-press: 14%;
+  --md-state-drag: 16%;
+
+  /* Aircraft Category Tonal Roles */
+  --md-cat-stealth: #c8b4f8;
+  --md-cat-stealth-container: #2a2142;
+  --md-cat-superiority: #7cd4f5;
+  --md-cat-superiority-container: #143646;
+  --md-cat-multirole: #7be0b5;
+  --md-cat-multirole-container: #12382a;
+  --md-cat-strike: #f5b07c;
+  --md-cat-strike-container: #422714;
+  --md-cat-ew: #a9b4fa;
+  --md-cat-ew-container: #21284f;
+  --md-cat-drones: #f2a2c4;
+  --md-cat-drones-container: #431d2f;
+  --md-cat-experimental: #f2cf7c;
+  --md-cat-experimental-container: #423311;
+
+  /* Compatibility Aliases for Combat HUD & Legacy Dialogs */
+  --theme-primary: #6ee7cf;
+  --theme-primary-hover: #8cf0dc;
+  --theme-primary-active: #a9f5e4;
   --theme-primary-glow: transparent;
-  --theme-primary-dim: rgba(168, 199, 250, 0.14);
-
-  --theme-accent: #a8c7fa;
-  --theme-accent-hover: #d3e3fd;
+  --theme-primary-dim: rgba(110, 231, 207, 0.14);
+  --theme-accent: #a5c8f0;
+  --theme-accent-hover: #d3e5fa;
   --theme-accent-glow: transparent;
 
-  /* Material Ink Scale */
-  --color-ice-highlight: #e8eaed;
-  --color-frost-glow: #cfd5df;
-  --color-moon-mist: #9aa0ad;
-  --color-fog-veil: #686e7a;
-  --color-pure-white: #ffffff;
+  --color-ice-highlight: #e4e8f0;
+  --color-frost-glow: #c8d1e0;
+  --color-moon-mist: #9ba5b8;
+  --color-fog-veil: #707b90;
+  --color-pure-white: #f5f7fb;
 
-  /* Calibrated Material Semantic Palette */
-  --color-cyan: #a8c7fa;
-  --color-blue: #8ab4f8;
-  --color-red: #f26d7d;
-  --color-green: #7cdca6;
-  --color-amber: #f3c874;
-  --color-orange: #f2a66e;
-  --color-purple: #d0bcff;
-  --color-magenta: #f09bc2;
-  --color-gold: #f5d376;
+  --color-cyan: #7cd4f5;
+  --color-blue: #a5c8f0;
+  --color-red: #f28b92;
+  --color-green: #7be0b5;
+  --color-amber: #f2c97d;
+  --color-orange: #f5b07c;
+  --color-purple: #c8b4f8;
+  --color-magenta: #f2a2c4;
+  --color-gold: #f2cf7c;
 
   /* Spec Tier Evaluation Colors */
-  --stat-tier-1: #a8c7fa;
-  --stat-tier-2: #7cdca6;
-  --stat-tier-3: #f3c874;
-  --stat-tier-4: #f2a66e;
-  --stat-tier-5: #f26d7d;
+  --stat-tier-1: #6ee7cf;
+  --stat-tier-2: #7be0b5;
+  --stat-tier-3: #f2c97d;
+  --stat-tier-4: #f5b07c;
+  --stat-tier-5: #f28b92;
 
-  /* Flat Borderless Material 3 Tonal Aliases */
-  --liquid-glass-bg: #111319;
-  --liquid-glass-bg-hover: #181b24;
+  /* Flat Borderless Tonal Surface Aliases */
+  --liquid-glass-bg: #141820;
+  --liquid-glass-bg-hover: #1c222c;
   --liquid-glass-border: transparent;
   --liquid-glass-border-top: transparent;
   --liquid-glass-border-bottom: transparent;
-  --liquid-glass-border-hover: rgba(168, 199, 250, 0.45);
-  --liquid-glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.78);
+  --liquid-glass-border-hover: transparent;
+  --liquid-glass-shadow: none;
   --liquid-glass-filter: none;
 
-  /* Cards & Recessed Wells */
-  --glass-3d-card-bg: #111319;
+  --glass-3d-card-bg: #141820;
   --glass-3d-card-border: transparent;
   --glass-3d-card-shadow: none;
   --glass-3d-card-hover-shadow: none;
 
-  --glass-3d-well-bg: #08090d;
+  --glass-3d-well-bg: #090b10;
   --glass-3d-well-border: transparent;
   --glass-3d-well-shadow: none;
 
-  /* Material 3 Expressive Tonal Buttons */
-  --glass-3d-btn-bg: #181b24;
-  --glass-3d-btn-bg-hover: #222633;
+  --glass-3d-btn-bg: #1c222c;
+  --glass-3d-btn-bg-hover: #262d3a;
   --glass-3d-btn-shadow: none;
   --glass-3d-btn-active-shadow: none;
 
-  /* Material Semantic Containers */
-  --jewel-cyan-bg: #1b2a44;
-  --jewel-cyan-hover: #243759;
-  --jewel-red-bg: #31141c;
-  --jewel-red-hover: #421a25;
-  --jewel-green-bg: #11281d;
-  --jewel-green-hover: #173627;
-  --jewel-amber-bg: #2b210e;
-  --jewel-amber-hover: #3a2c12;
-  --jewel-purple-bg: #29203d;
-  --jewel-purple-hover: #362a52;
+  --jewel-cyan-bg: #143646;
+  --jewel-cyan-hover: #1b4559;
+  --jewel-red-bg: #471b21;
+  --jewel-red-hover: #5c242c;
+  --jewel-green-bg: #0f4c41;
+  --jewel-green-hover: #166153;
+  --jewel-amber-bg: #4a340d;
+  --jewel-amber-hover: #5e4312;
+  --jewel-purple-bg: #2a2142;
+  --jewel-purple-hover: #362b54;
 
-  /* General Surface Aliases */
-  --glass-bg: var(--liquid-glass-bg);
-  --glass-bg-hover: var(--liquid-glass-bg-hover);
-  --glass-bg-elevated: #181b24;
-  --glass-bg-active: #1b2a44;
-  --glass-bg-modal: #0c0d12;
-  --glass-border: var(--md-outline-subtle);
-  --glass-border-hover: var(--md-primary);
-  --glass-border-active: var(--md-primary);
+  --glass-bg: var(--md-surface-container);
+  --glass-bg-hover: var(--md-surface-container-high);
+  --glass-bg-elevated: var(--md-surface-container-high);
+  --glass-bg-active: var(--md-primary-container);
+  --glass-bg-modal: var(--md-modal-bg);
+  --glass-border: transparent;
+  --glass-border-hover: transparent;
+  --glass-border-active: transparent;
   --glass-highlight: none;
-  --glass-shadow: var(--liquid-glass-shadow);
+  --glass-shadow: none;
   --glass-filter: none;
 
-  /* Material 3 Expressive Shape Scale */
-  --radius-btn: 999px;
+  /* M3 Expressive Shape Scale */
+  --md-shape-none: 0px;
+  --md-shape-xs: 4px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-lg-inc: 20px;
+  --md-shape-xl: 28px;
+  --md-shape-xxl: 36px;
+  --md-shape-full: 9999px;
+
+  --radius-btn: 9999px;
   --radius-badge: 8px;
-  --radius-input: 14px;
-  --radius-card: 16px;
-  --radius-modal: 24px;
-  --radius-pill: 999px;
-  --ease-m3: cubic-bezier(0.2, 0, 0, 1);
+  --radius-input: 16px;
+  --radius-card: 20px;
+  --radius-modal: 28px;
+  --radius-pill: 9999px;
+
+  /* M3 Expressive Spring Motion Physics */
+  --md-spring-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --md-spring-spatial-fast: cubic-bezier(0.42, 1.32, 0.28, 1);
+  --md-spring-effects: cubic-bezier(0.31, 0.94, 0.34, 1);
+  --ease-m3: var(--md-spring-effects);
+  --md-dur-short: 180ms;
+  --md-dur-med: 300ms;
+  --md-dur-long: 420ms;
 
   --gradient-ice-highlight: none;
 
   /* Typography */
-  --font-untitled-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-aeonikpro: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-dotdigital: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-mono: var(--font-dotdigital);
+  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-untitled-sans: var(--font-sans);
+  --font-aeonikpro: var(--font-display);
+  --font-dotdigital: var(--font-mono);
 }

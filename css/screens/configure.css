@@ -1,0 +1,122 @@
+/* css/screens/configure.css - Aircraft Configure shell, switcher, and loadout column */
+
+.cfg-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 14px;
+}
+
+.cfg-top-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.cfg-switcher-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cfg-switcher-scroll::-webkit-scrollbar { display: none; }
+
+.cfg-ac-pill {
+  border: none;
+  background: var(--md-surface-container);
+  color: var(--md-on-surface-variant);
+  border-radius: var(--md-shape-full);
+  height: 40px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial);
+}
+
+.cfg-ac-pill:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); }
+
+.cfg-ac-pill.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-radius: var(--md-shape-md);
+}
+
+.cfg-mob-switch {
+  display: none;
+  flex-shrink: 0;
+}
+
+.cfg-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(340px, 0.92fr) minmax(0, 1.18fr);
+  gap: 20px;
+  overflow: hidden;
+}
+
+.cfg-loadout-col {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-right: 4px;
+}
+
+/* Hide redundant accordion toggle & selected badge inside single-aircraft workbench */
+.cfg-loadout-col .btn-toggle-collapse,
+.cfg-loadout-col .active-bay-badge {
+  display: none !important;
+}
+
+.cfg-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cfg-sec-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.cfg-empty-box {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 48px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: auto;
+  max-width: 480px;
+}
+
+@media (max-width: 899px) {
+  .cfg-mob-switch { display: inline-flex; width: 100%; }
+  .cfg-mob-switch .m3-seg-btn { flex: 1 1 50%; }
+  .cfg-workspace { grid-template-columns: 1fr; }
+  .cfg-workspace[data-mob="loadout"] .cfg-armory-col { display: none; }
+  .cfg-workspace[data-mob="armory"] .cfg-loadout-col { display: none; }
+}
