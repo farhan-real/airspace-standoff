@@ -1,77 +1,126 @@
-/* css/screens/difficulties.css - Difficulty tier strip, live AI/IADS stats, and doctrine cards */
+/* css/screens/difficulties.css - Colored difficulty tier strip, manual intel panel, and doctrine cards */
 
 .difficulty-panel {
   background: var(--md-surface-container-low);
   border-radius: var(--md-shape-xl);
-  padding: 24px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .diff-steps-row {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 6px;
+  gap: 5px;
 }
 
 .diff-step-btn {
   border: none;
   background: var(--md-surface-container-high);
   color: var(--md-on-surface-variant);
-  border-radius: var(--md-shape-sm);
-  padding: 10px 6px;
+  border-radius: var(--md-shape-md);
+  padding: 9px 5px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
   font-family: var(--font-mono);
-  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial);
+  transition: background var(--md-dur-short) var(--md-spring-effects), color var(--md-dur-short) var(--md-spring-effects);
 }
-
-.diff-step-btn:first-child { border-radius: var(--md-shape-full) var(--md-shape-sm) var(--md-shape-sm) var(--md-shape-full); }
-.diff-step-btn:last-child { border-radius: var(--md-shape-sm) var(--md-shape-full) var(--md-shape-full) var(--md-shape-sm); }
 
 .diff-step-btn:hover { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
 
 .diff-step-btn.active {
-  background: var(--md-tertiary-container);
-  color: var(--md-on-tertiary-container);
-  border-radius: var(--md-shape-full);
+  background: color-mix(in srgb, var(--step-col, var(--md-tertiary)) 24%, var(--md-surface-container-highest));
+  color: var(--step-col, var(--md-tertiary));
 }
 
 .diff-step-num { font-size: 0.72rem; font-weight: 700; }
-.diff-step-mult { font-size: 0.62rem; opacity: 0.85; }
+.diff-step-name { font-family: var(--font-sans); font-size: 0.58rem; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.diff-step-mult { font-size: 0.60rem; color: var(--step-col, var(--md-tertiary)); font-weight: 700; }
+
+.diff-intel-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-lg);
+  padding: 12px 16px;
+}
+
+.diff-intel-kicker {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: block;
+}
+
+.diff-intel-sub {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--md-on-surface-variant);
+  text-transform: capitalize;
+}
+
+.diff-intel-sub b { color: var(--md-on-surface); }
+
+.diff-stats-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
 
 .diff-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .diff-stat-cell {
   background: var(--md-surface-container);
   border-radius: var(--md-shape-lg);
-  padding: 14px 16px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+.diff-stat-cell.bar { gap: 7px; }
+
+.diff-stat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.70rem;
+}
+
 .diff-stat-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.60rem;
   color: var(--md-on-surface-variant);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .diff-stat-val {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--md-on-surface);
+  line-height: 1.2;
+}
+
+.diff-roles-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .doctrine-grid {
@@ -84,16 +133,14 @@
   background: var(--md-surface-container-low);
   border: none;
   border-radius: var(--md-shape-lg-inc);
-  padding: 18px 20px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   text-align: left;
   cursor: pointer;
   color: var(--md-on-surface);
-  transition:
-    background var(--md-dur-short) var(--md-spring-effects),
-    border-radius var(--md-dur-med) var(--md-spring-spatial);
+  transition: background var(--md-dur-short) var(--md-spring-effects);
 }
 
 .doctrine-card:hover { background: var(--md-surface-container); }
@@ -101,19 +148,18 @@
 .doctrine-card.selected {
   background: var(--md-secondary-container);
   color: var(--md-on-secondary-container);
-  border-radius: var(--md-shape-xl);
 }
 
 .doctrine-card-name {
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 1.00rem;
   font-weight: 700;
 }
 
 .doctrine-card-desc {
   font-family: var(--font-sans);
   font-size: 0.78rem;
-  line-height: 1.45;
+  line-height: 1.44;
   color: var(--md-on-surface-variant);
   margin: 0;
 }
@@ -130,13 +176,11 @@
 }
 
 @media (max-width: 1120px) {
+  .diff-stats-bars,
   .diff-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 720px) {
   .diff-steps-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .diff-step-btn:first-child,
-  .diff-step-btn:last-child { border-radius: var(--md-shape-sm); }
-  .diff-step-btn.active { border-radius: var(--md-shape-full); }
-  .difficulty-panel { padding: 18px; }
+  .difficulty-panel { padding: 14px; }
 }
