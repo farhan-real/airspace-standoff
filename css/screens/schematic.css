@@ -1,46 +1,12 @@
-/* css/screens/schematic.css - Flat parametric SVG planform & interactive hardpoint schematic */
+/* css/screens/schematic.css - Interactive hardpoint bay selector buttons */
 
 .schematic-box {
   background: var(--md-surface-container-lowest);
   border-radius: var(--md-shape-lg-inc);
-  padding: 16px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.schematic-svg-wrap {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.schematic-svg-wrap svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.schematic-hull {
-  fill: var(--md-surface-container-high);
-  stroke: var(--md-outline);
-  stroke-width: 1.5;
-}
-
-.schematic-radar-cone {
-  fill: color-mix(in srgb, var(--md-primary) 12%, transparent);
-  stroke: color-mix(in srgb, var(--md-primary) 45%, transparent);
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
-}
-
-.schematic-ring {
-  fill: none;
-  stroke: var(--md-outline-variant);
-  stroke-width: 1;
+  gap: 8px;
 }
 
 .schematic-station-btn-row {

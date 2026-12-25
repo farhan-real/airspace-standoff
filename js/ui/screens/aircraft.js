@@ -178,8 +178,6 @@ class AircraftBuyScreenController {
     if (specsBtn && this.selectedId) {
       specsBtn.onclick = () => this.pm.specs.openInspectModal('airframe', this.selectedId);
     }
-    const pinBtn = root.querySelector('#buy-pin-current');
-    if (pinBtn) pinBtn.onclick = () => this.pm.openConfigureScreen(this.pm.activeBayIndex || 0);
   }
 
   _setMobView(view) {
