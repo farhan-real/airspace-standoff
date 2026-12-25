@@ -13,10 +13,12 @@
 
 .tool-tabs-row {
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
   gap: 2px;
   flex-wrap: nowrap;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
   flex-shrink: 0;
   align-self: flex-start;
@@ -40,6 +42,7 @@
   font-family: var(--font-sans);
   font-size: 0.80rem;
   font-weight: 600;
+  text-align: center;
   cursor: pointer;
   white-space: nowrap;
   transition:
