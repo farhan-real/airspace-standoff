@@ -1,5 +1,5 @@
 /**
- * js/ui/screens/spotlight.js - Right-hand spotlight & current squadron panel for Buy Aircraft screen.
+ * js/ui/screens/spotlight.js - Right-hand spotlight panel for Buy Aircraft screen.
  */
 
 class AircraftSpotlight {
@@ -7,15 +7,12 @@ class AircraftSpotlight {
     return `var(--stat-tier-${Math.min(5, Math.max(1, tier || 3))})`;
   }
 
-  static buildBarRow(label, valText, pct, comparePct, tier = 3) {
+  static buildBarRow(label, valText, pct, tier = 3) {
     const col = this.tierColorVar(tier);
-    const marker = comparePct !== null
-      ? `<span class="m3-meter-marker" style="left:${Math.min(100, Math.max(0, comparePct))}%;" title="Current active aircraft"></span>`
-      : '';
     return `
       <div class="buy-bar-row">
         <div class="buy-bar-meta"><span>${label}</span><b style="color:${col};">${valText}</b></div>
-        <div class="m3-meter"><div class="m3-meter-fill" style="transform:translateX(${Math.min(100, Math.max(4, pct)) - 100}%);background:${col};"></div>${marker}</div>
+        <div class="m3-meter"><div class="m3-meter-fill" style="transform:translateX(${Math.min(100, Math.max(4, pct)) - 100}%);background:${col};"></div></div>
       </div>`;
   }
 
@@ -29,40 +26,8 @@ class AircraftSpotlight {
       || activeSpec
       || Object.values(window.AIRCRAFT_CATALOG || {})[0];
 
-    const toggleHtml = `
-      <div class="m3-connected-group" role="tablist">
-        <button type="button" class="m3-seg-btn ${controller.rightTab === 'selected' ? 'active' : ''}" data-right-tab="selected">Selected</button>
-        <button type="button" class="m3-seg-btn ${controller.rightTab === 'squadron' ? 'active' : ''}" data-right-tab="squadron">Current (${sq.length})</button>
-      </div>`;
-
-    if (controller.rightTab === 'squadron') {
-      const rows = sq.length === 0
-        ? '<p class="buy-spot-desc">Your squadron is empty. Select an aircraft on the left and press Add to Squadron.</p>'
-        : sq.map((it, idx) => {
-            const s = window.AIRCRAFT_CATALOG[it.specId];
-            if (!s) return '';
-            const m = LoadoutMetrics.calculate(s, it.weapons || [], it.upgrades || [], it.chosenGunId, it.isLead);
-            const r = StatEvaluator.rate;
-            return `
-              <button type="button" class="buy-squad-mini-row ${idx === pm.activeBayIndex ? 'active' : ''}" data-buy-open-cfg="${idx}">
-                <div style="min-width:0;">
-                  <div style="font-weight:700;font-size:0.86rem;">#${idx + 1} ${it.callsign || 'Pilot'} &middot; ${s.name}</div>
-                  <div class="modes-section-hint">
-                    <b class="${r('speed', m.loadedSpeed).colorClass}">M ${m.loadedSpeed.toFixed(2)}</b> &middot;
-                    <b class="${r('agility', m.loadedAgility).colorClass}">AGI ${m.loadedAgility.toFixed(2)}</b> &middot;
-                    <b class="${r('rcs', m.loadedRcs).colorClass}">${m.formatRcs(m.loadedRcs)}m&sup2;</b> &middot;
-                    <b style="color:${m.weightColor};">${m.wrPercent}% load</b>
-                  </div>
-                </div>
-                <span class="m3-chip round primary">Configure</span>
-              </button>`;
-          }).join('');
-
-      return `${toggleHtml}<div class="buy-right-scroll"><div class="buy-squad-mini-list">${rows}</div></div>`;
-    }
-
     if (!spec) {
-      return `${toggleHtml}<div class="buy-right-scroll"><p class="buy-spot-desc">Select an aircraft to view details.</p></div>`;
+      return '<div class="buy-right-scroll"><p class="buy-spot-desc">Select an aircraft to view details.</p></div>';
     }
 
     const maxUnits = game.getMaxSquadronSize();
@@ -71,13 +36,11 @@ class AircraftSpotlight {
     const isOver = budgetAfter < 0;
     const canAdd = !isFull && !isOver;
     const addLabel = isFull ? `Squadron Full (${maxUnits})` : (isOver ? 'Over Budget' : `Add to Squadron ($${spec.cost.toFixed(1)}M)`);
-    const cmp = (activeSpec && activeSpec.id !== spec.id) ? activeSpec : null;
     const specialHtml = (window.BehaviorCodex && typeof window.BehaviorCodex.renderCardSummaryHtml === 'function')
       ? window.BehaviorCodex.renderCardSummaryHtml('airframe', spec) : '';
     const rcsPct = (v) => Math.max(4, Math.min(100, (1 - Math.log10(Math.max(0.00008, v) / 0.00008) / 5.5) * 100));
 
     return `
-      ${toggleHtml}
       <div class="buy-right-scroll">
         <div class="buy-spot-head">
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -94,12 +57,12 @@ class AircraftSpotlight {
         </div>
 
         <div class="buy-spot-bars">
-          ${this.buildBarRow('Sprint Speed', `M ${spec.S_0.toFixed(2)}`, (spec.S_0 / 2.5) * 100, cmp ? (cmp.S_0 / 2.5) * 100 : null, StatEvaluator.rate('speed', spec.S_0).tier)}
-          ${this.buildBarRow('Turn Agility', `${spec.AGI_0.toFixed(2)} (${spec.G_limit}G)`, (spec.AGI_0 / 1.6) * 100, cmp ? (cmp.AGI_0 / 1.6) * 100 : null, StatEvaluator.rate('agility', spec.AGI_0).tier)}
-          ${this.buildBarRow('Radar Range', `${spec.R_0} km`, (spec.R_0 / 120) * 100, cmp ? (cmp.R_0 / 120) * 100 : null, StatEvaluator.rate('radar_range', spec.R_0).tier)}
-          ${this.buildBarRow('Stealth (low RCS)', `${spec.sigma_0} m2`, rcsPct(spec.sigma_0), cmp ? rcsPct(cmp.sigma_0) : null, StatEvaluator.rate('rcs', spec.sigma_0).tier)}
-          ${this.buildBarRow('Hull Armor', `${spec.hp} HP`, (spec.hp / 10) * 100, cmp ? (cmp.hp / 10) * 100 : null, StatEvaluator.rate('hp', spec.hp).tier)}
-          ${this.buildBarRow('Payload Limit', `${(spec.M_max || 0).toLocaleString()} kg`, (spec.M_max / 32000) * 100, cmp ? (cmp.M_max / 32000) * 100 : null, StatEvaluator.rate('payload_capacity', spec.M_max).tier)}
+          ${this.buildBarRow('Sprint Speed', `M ${spec.S_0.toFixed(2)}`, (spec.S_0 / 2.5) * 100, StatEvaluator.rate('speed', spec.S_0).tier)}
+          ${this.buildBarRow('Turn Agility', `${spec.AGI_0.toFixed(2)} (${spec.G_limit}G)`, (spec.AGI_0 / 1.6) * 100, StatEvaluator.rate('agility', spec.AGI_0).tier)}
+          ${this.buildBarRow('Radar Range', `${spec.R_0} km`, (spec.R_0 / 120) * 100, StatEvaluator.rate('radar_range', spec.R_0).tier)}
+          ${this.buildBarRow('Stealth (low RCS)', `${spec.sigma_0} m2`, rcsPct(spec.sigma_0), StatEvaluator.rate('rcs', spec.sigma_0).tier)}
+          ${this.buildBarRow('Hull Armor', `${spec.hp} HP`, (spec.hp / 10) * 100, StatEvaluator.rate('hp', spec.hp).tier)}
+          ${this.buildBarRow('Payload Limit', `${(spec.M_max || 0).toLocaleString()} kg`, (spec.M_max / 32000) * 100, StatEvaluator.rate('payload_capacity', spec.M_max).tier)}
         </div>
 
         <div class="buy-spot-specs">
