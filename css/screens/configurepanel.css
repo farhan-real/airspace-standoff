@@ -34,8 +34,8 @@
 
 .cfgp-callsign-btn {
   border: none;
-  background: var(--md-tertiary-container);
-  color: var(--md-on-tertiary-container);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
   height: 28px;
   padding: 0 11px;
   border-radius: var(--md-shape-full);

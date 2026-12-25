@@ -21,7 +21,7 @@
 .sq-overview-card:hover { background: var(--md-surface-container); }
 
 .sq-overview-card.is-lead {
-  background: color-mix(in srgb, var(--md-tertiary-container) 36%, var(--md-surface-container-low));
+  background: color-mix(in srgb, var(--md-primary-container) 42%, var(--md-surface-container-low));
 }
 
 .sq-ov-top {

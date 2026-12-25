@@ -52,7 +52,7 @@ class SquadronOverviewCard {
             <div class="sq-ov-kicker">
               <span class="sq-ov-num">#${sIdx + 1}</span>
               <span class="m3-chip ${catClass}">${spec.category}</span>
-              ${item.isLead ? '<span class="m3-chip tertiary round">Lead</span>' : ''}
+              ${item.isLead ? '<span class="m3-chip primary round">Lead</span>' : ''}
               <span class="m3-chip round">${item.callsign || `Viper ${sIdx + 1}`}</span>
             </div>
             <div class="sq-ov-name">${spec.name}</div>

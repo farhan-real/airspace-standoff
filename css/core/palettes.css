@@ -40,7 +40,7 @@
   --md-on-tertiary-fixed: #002126;
 }
 
-/* Vibrant: Electric Violet / Bright Cyan / Vivid Berry */
+/* Vibrant: Electric Violet / Bright Cyan / Electric Mint */
 :root[data-theme="vibrant"] {
   --md-surface-1: #08070f;
   --md-surface-2: #0f0d1a;
@@ -71,13 +71,13 @@
   --md-secondary-fixed-dim: #66ddff;
   --md-on-secondary-fixed: #001f2b;
 
-  --md-tertiary: #ff8cb6;
-  --md-on-tertiary: #520d29;
-  --md-tertiary-container: #591a34;
-  --md-on-tertiary-container: #ffd6e6;
-  --md-tertiary-fixed: #ffd6e6;
-  --md-tertiary-fixed-dim: #ff8cb6;
-  --md-on-tertiary-fixed: #36051a;
+  --md-tertiary: #6ff2c5;
+  --md-on-tertiary: #003828;
+  --md-tertiary-container: #104032;
+  --md-on-tertiary-container: #c8fae9;
+  --md-tertiary-fixed: #c8fae9;
+  --md-tertiary-fixed-dim: #6ff2c5;
+  --md-on-tertiary-fixed: #002117;
 }
 
 /* Crimson Night: Signal Coral / Steel Cobalt / Soft Plum (legacy amber alias) */
