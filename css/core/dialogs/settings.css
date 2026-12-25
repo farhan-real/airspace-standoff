@@ -216,35 +216,68 @@
 }
 
 .settings-slider {
+  --slider-track-size: 6px;
+  --slider-thumb-size: 18px;
+  --slider-track-color: var(--md-surface-container-highest);
+  --slider-fill-color: var(--md-primary);
+  --attr-min: 0;
+  --attr-max: 100;
+  --control-value: 50;
+  --slider-progress: calc((var(--control-value) - var(--attr-min)) / max(1, (var(--attr-max) - var(--attr-min))) * 100%);
   -webkit-appearance: none;
   appearance: none;
-  width: 124px;
-  height: 6px;
-  background: var(--md-surface-4);
+  width: 140px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
   border: none;
-  outline: none;
   cursor: pointer;
-  border-radius: var(--radius-pill);
+}
+
+.settings-slider::-webkit-slider-runnable-track {
+  height: var(--slider-track-size);
+  border-radius: var(--md-shape-full);
+  background: linear-gradient(to right, var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
 }
 
 .settings-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
-  background: var(--md-primary);
-  border: 2px solid var(--md-surface-2);
-  border-radius: var(--radius-pill);
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  margin-top: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  background: var(--slider-fill-color);
+  border: 0;
+  border-radius: var(--md-shape-full);
   cursor: pointer;
 }
 
+.settings-slider::-moz-range-track {
+  height: var(--slider-track-size);
+  border-radius: var(--md-shape-full);
+  background: var(--slider-track-color);
+}
+
+.settings-slider::-moz-range-progress {
+  height: var(--slider-track-size);
+  border-radius: var(--md-shape-full);
+  background: var(--slider-fill-color);
+}
+
 .settings-slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  background: var(--md-primary);
-  border: 2px solid var(--md-surface-2);
-  border-radius: var(--radius-pill);
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  background: var(--slider-fill-color);
+  border: 0;
+  border-radius: var(--md-shape-full);
   cursor: pointer;
+}
+
+.settings-slider:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 4px;
+  border-radius: var(--md-shape-full);
 }
 
 @media (max-width: 768px) {

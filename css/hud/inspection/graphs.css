@@ -26,20 +26,41 @@
 }
 
 .inspection-graph-select {
-  background: var(--glass-3d-well-bg);
-  border: 1px solid var(--glass-3d-well-border);
-  border-radius: var(--radius-badge);
-  color: var(--color-pure-white);
-  font: 600 0.58rem var(--font-dotdigital);
-  padding: 3px 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--md-surface-container-high) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239da6ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+  border: none;
+  border-radius: var(--md-shape-full);
+  color: var(--md-on-surface);
+  font: 600 0.64rem var(--font-sans);
+  padding: 5px 26px 5px 12px;
   outline: none;
   cursor: pointer;
-  max-width: 170px;
+  max-width: 185px;
 }
 
+.inspection-graph-select:hover { background-color: var(--md-surface-container-highest); }
+
 .inspection-graph-select option {
-  background: #000000;
-  color: #ffffff;
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+}
+
+@supports (appearance: base-select) {
+  .inspection-graph-select,
+  .inspection-graph-select::picker(select) {
+    appearance: base-select;
+  }
+  .inspection-graph-select { background-image: none; padding-right: 12px; }
+  .inspection-graph-select::picker(select) {
+    background: var(--md-surface-container);
+    border: none;
+    border-radius: var(--md-shape-lg);
+    padding: 4px;
+    color: var(--md-on-surface);
+  }
+  .inspection-graph-select option { padding: 6px 10px; border-radius: var(--md-shape-sm); }
+  .inspection-graph-select option:hover { background: var(--md-surface-container-highest); }
 }
 
 .inspection-graph-canvas-wrap { width: 100%; position: relative; background: #000000; border: 1px solid var(--md-outline-subtle); border-radius: 12px; overflow: hidden; }

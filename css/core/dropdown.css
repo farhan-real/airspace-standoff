@@ -100,10 +100,10 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  background: #0e1016;
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: var(--md-surface-container);
+  border: none;
   border-radius: 16px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
   z-index: 6500;
   flex-direction: column;
   padding: 6px;

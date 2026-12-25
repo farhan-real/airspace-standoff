@@ -58,7 +58,49 @@
 .aar-replay-slider {
   flex: 1 1 90px;
   min-width: 60px;
-  accent-color: var(--theme-accent);
+  height: 28px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+.aar-replay-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+}
+
+.aar-replay-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-primary);
+  border: 0;
+}
+
+.aar-replay-slider::-moz-range-track {
+  height: 6px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+}
+
+.aar-replay-slider::-moz-range-progress {
+  height: 6px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-primary);
+}
+
+.aar-replay-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-primary);
+  border: 0;
 }
 
 .aar-replay-clock {
