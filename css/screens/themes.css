@@ -14,6 +14,7 @@
 .theme-dd-trigger {
   appearance: none;
   border: none;
+  outline: none;
   background: var(--md-surface-container);
   color: var(--md-on-surface);
   height: 38px;
@@ -77,6 +78,7 @@
   max-width: min(290px, calc(100vw - 24px));
   background: var(--md-surface-container-high);
   border: none;
+  outline: none;
   border-radius: var(--md-shape-lg-inc);
   padding: 6px;
   flex-direction: column;
@@ -107,6 +109,7 @@
 .theme-dd-opt {
   appearance: none;
   border: none;
+  outline: none;
   background: transparent;
   color: var(--md-on-surface);
   border-radius: var(--md-shape-md);

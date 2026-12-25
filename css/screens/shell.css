@@ -37,6 +37,7 @@
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   background: var(--md-surface-0);
+  outline: none;
   padding: clamp(20px, 3vw, 40px) clamp(20px, 3.5vw, 48px) clamp(24px, 3vw, 40px);
 }
 
