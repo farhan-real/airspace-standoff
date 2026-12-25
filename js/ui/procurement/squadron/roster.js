@@ -38,10 +38,22 @@ class ProcurementRoster {
     });
 
     this.lastRenderKey = this.buildRenderKey(pm, pm.game.procurementSquadron);
+    this.restoreScrollIfIdle(container, prevScroll, () => { pm._suppressHeaderScroll = false; });
+  }
+
+  restoreScrollIfIdle(container, prevScroll, done) {
     container.scrollTop = prevScroll;
+    let userMoved = false;
+    const onMove = () => { userMoved = true; };
+    container.addEventListener('touchstart', onMove, { passive: true, once: true });
+    container.addEventListener('wheel', onMove, { passive: true, once: true });
+    container.addEventListener('pointerdown', onMove, { passive: true, once: true });
     requestAnimationFrame(() => {
-      if (container) container.scrollTop = prevScroll;
-      pm._suppressHeaderScroll = false;
+      container.removeEventListener('touchstart', onMove);
+      container.removeEventListener('wheel', onMove);
+      container.removeEventListener('pointerdown', onMove);
+      if (!userMoved && container) container.scrollTop = prevScroll;
+      if (done) done();
     });
   }
 
@@ -89,11 +101,7 @@ class ProcurementRoster {
     });
 
     this.lastRenderKey = this.buildRenderKey(pm, pm.game.procurementSquadron);
-    container.scrollTop = prevScroll;
-    requestAnimationFrame(() => {
-      if (container) container.scrollTop = prevScroll;
-      pm._suppressHeaderScroll = false;
-    });
+    this.restoreScrollIfIdle(container, prevScroll, () => { pm._suppressHeaderScroll = false; });
     if (pm.shelf) pm.shelf.syncActiveAircraft();
   }
 
@@ -125,11 +133,7 @@ class ProcurementRoster {
     }
 
     this.lastRenderKey = this.buildRenderKey(pm, pm.game.procurementSquadron);
-    container.scrollTop = prevScroll;
-    requestAnimationFrame(() => {
-      if (container) container.scrollTop = prevScroll;
-      pm._suppressHeaderScroll = false;
-    });
+    this.restoreScrollIfIdle(container, prevScroll, () => { pm._suppressHeaderScroll = false; });
 
     this.updateSummaryHeader(pm);
     if (pm.shelf) pm.shelf.syncActiveAircraft();
@@ -255,11 +259,7 @@ class ProcurementRoster {
       container.replaceChildren();
     }
 
-    container.scrollTop = prevScroll;
-    requestAnimationFrame(() => {
-      if (container) container.scrollTop = prevScroll;
-      this.pm._suppressHeaderScroll = false;
-    });
+    this.restoreScrollIfIdle(container, prevScroll, () => { this.pm._suppressHeaderScroll = false; });
   }
 }
 

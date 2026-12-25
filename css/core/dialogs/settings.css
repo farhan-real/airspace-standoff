@@ -92,6 +92,9 @@
   grid-row: 2;
   padding: 14px 16px;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   display: flex;
   flex-direction: column;
   gap: 9px;

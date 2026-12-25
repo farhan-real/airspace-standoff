@@ -15,8 +15,6 @@
   gap: 14px;
   transition: background-color var(--md-dur-short) var(--md-spring-effects);
   contain: layout style;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 280px;
 }
 
 .sq-overview-card:hover { background: var(--md-surface-container); }

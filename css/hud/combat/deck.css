@@ -42,6 +42,9 @@ body.safe-zone-on .maneuver-deck-bay {
   gap: 8px;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
   align-items: stretch;
   padding-bottom: 2px;
   scrollbar-width: none;
@@ -202,9 +205,9 @@ body.safe-zone-on .maneuver-deck-bay {
 
 @media (max-width: 1200px) and (orientation: landscape), (max-height: 600px) and (orientation: landscape) {
   .maneuver-deck-bay {
-    height: 56px !important;
-    min-height: 56px !important;
-    max-height: 56px !important;
+    height: var(--deck-h, 52px) !important;
+    min-height: var(--deck-h, 52px) !important;
+    max-height: var(--deck-h, 52px) !important;
     padding: 4px 8px !important;
   }
   html.safe-zone-on .maneuver-deck-bay,

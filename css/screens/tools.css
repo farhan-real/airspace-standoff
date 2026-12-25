@@ -19,6 +19,9 @@
   flex-wrap: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
   scrollbar-width: none;
   flex-shrink: 0;
   align-self: flex-start;
@@ -72,6 +75,9 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   background: var(--md-surface-container-low);
   border-radius: var(--md-shape-xl);
   padding: 20px 22px;
@@ -95,6 +101,9 @@
   padding: 18px 20px;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   border: none;
 }
 

@@ -9,8 +9,9 @@
 .app-shell {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-columns: var(--nav-rail-w, 88px) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   background: var(--md-surface-0);
   overflow: hidden;
@@ -35,12 +36,13 @@
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   background: var(--md-surface-0);
   outline: none;
-  contain: layout style paint;
-  padding: clamp(20px, 3vw, 40px) clamp(20px, 3.5vw, 48px) clamp(24px, 3vw, 40px);
+  contain: layout style;
+  padding: var(--ui-pad-y, 24px) var(--ui-pad-x, 28px);
 }
 
 .app-screen.inactive {
@@ -76,6 +78,6 @@ body.safe-zone-on .app-shell {
 
   .app-screen {
     order: 1;
-    padding: 18px 16px 24px;
+    padding: var(--ui-pad-y, 12px) var(--ui-pad-x, 12px) calc(var(--ui-pad-y, 12px) + 6px);
   }
 }

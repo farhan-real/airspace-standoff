@@ -9,6 +9,9 @@
   background: var(--md-surface-container-high);
   flex-wrap: nowrap;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
   scrollbar-width: none;
   max-width: 100%;
   contain: layout style;

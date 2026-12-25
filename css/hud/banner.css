@@ -224,7 +224,9 @@ body.has-touch .banner-cam-controls { display: none !important; }
   .hud-banner {
     overflow-x: auto !important;
     overflow-y: hidden !important;
+    overscroll-behavior-x: contain !important;
     -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x !important;
     scrollbar-width: none !important;
     padding: 4px 8px 0 !important;
   }
@@ -233,5 +235,5 @@ body.has-touch .banner-cam-controls { display: none !important; }
 }
 
 @media (max-width: 1024px) and (orientation: landscape), (max-height: 550px) and (max-width: 1024px) {
-  .hud-banner { height: 42px !important; padding: 0 8px !important; gap: 6px !important; }
+  .hud-banner { height: var(--banner-h, 38px) !important; padding: 0 8px !important; gap: 6px !important; }
 }
