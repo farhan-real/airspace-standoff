@@ -103,8 +103,7 @@
 }
 
 body.has-touch .mobile-steering-overlay,
-.is-android .mobile-steering-overlay,
-.is-android-apk .mobile-steering-overlay {
+.is-android .mobile-steering-overlay {
   display: flex !important;
 }
 

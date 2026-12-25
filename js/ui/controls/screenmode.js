@@ -1,7 +1,7 @@
 /**
  * AIRSPACE STANDOFF: Fullscreen Controls Handler
- * Detects native Android APK vs browser, handles mobile browser vendor prefixes,
- * provides CSS pseudo-fullscreen fallback for iOS and unsupported mobile devices.
+ * Handles web and PWA fullscreen display modes, vendor prefixes,
+ * and CSS pseudo-fullscreen fallback for browsers without native support.
  */
 
 class FullscreenHandler {
@@ -9,18 +9,6 @@ class FullscreenHandler {
     this.sys = controlsSys;
     this.game = controlsSys ? controlsSys.game : null;
     this.isPseudoFullscreen = false;
-  }
-
-  isAndroidApk() {
-    try {
-      if (typeof window.AndroidAppBridge !== 'undefined') return true;
-      if (typeof window.AndroidApp !== 'undefined') return true;
-      const ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
-      if (ua.includes('AirspaceStandoffAPK') || ua.includes('AirspaceStandoffApp')) return true;
-      const href = (window.location && window.location.href) ? window.location.href : '';
-      if (href.startsWith('file:///android_asset/')) return true;
-    } catch (e) {}
-    return false;
   }
 
   isFullscreenDisplayMode() {
@@ -52,7 +40,7 @@ class FullscreenHandler {
   }
 
   shouldHideFullscreenControls() {
-    return this.isAndroidApk() || this.isFullscreenDisplayMode();
+    return this.isFullscreenDisplayMode();
   }
 
   hasNativeSupport() {
@@ -293,13 +281,6 @@ class FullscreenHandler {
   }
 
   init() {
-    if (this.isAndroidApk()) {
-      if (document.documentElement) document.documentElement.classList.add('is-android-apk');
-      if (document.body) document.body.classList.add('is-android-apk');
-      this.updateUI();
-      return;
-    }
-
     if (this.isFullscreenDisplayMode()) {
       if (document.documentElement) document.documentElement.classList.add('is-pwa', 'is-pwa-fullscreen');
       if (document.body) document.body.classList.add('is-pwa', 'is-pwa-fullscreen');

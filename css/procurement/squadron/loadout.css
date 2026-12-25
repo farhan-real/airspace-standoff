@@ -370,20 +370,17 @@
 
 .squad-unit-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
-.is-android .squadron-container,
-.is-android-apk .squadron-container {
+.is-android .squadron-container {
   grid-template-columns: minmax(0, 1fr);
   padding-right: 0;
 }
 
-.is-android .squad-unit-card,
-.is-android-apk .squad-unit-card {
+.is-android .squad-unit-card {
   padding: 7px 8px;
   gap: 6px;
 }
 
-.is-android .squad-unit-card.collapsed,
-.is-android-apk .squad-unit-card.collapsed {
+.is-android .squad-unit-card.collapsed {
   padding: 6px 8px;
   gap: 3px;
 }

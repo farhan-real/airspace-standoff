@@ -250,6 +250,9 @@ class AirspaceStandoffGame {
     if (procModal) { procModal.classList.remove('hidden'); procModal.classList.add('active'); }
     if (this.procurement) this.procurement.updateUI();
     if (typeof SaveGameManager !== 'undefined') SaveGameManager.updateHangarLoadButton();
+    if (window.PwaController && window.PwaController.isUpdateReady() && window.PwaController.canAutoReload()) {
+      window.PwaController.applyUpdate(false);
+    }
   }
 
   scrambleFlight() {

@@ -10,6 +10,7 @@
   "orientation": "landscape",
   "background_color": "#000000",
   "theme_color": "#000000",
+  "categories": ["games", "strategy", "simulation"],
   "icons": [
     {
       "src": "icons/icon-192.png",
