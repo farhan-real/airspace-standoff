@@ -70,7 +70,7 @@
 
 .cfgp-stats-strip {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(150px, 1.4fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -82,6 +82,7 @@
   flex-direction: column;
   gap: 3px;
   min-width: 0;
+  overflow: hidden;
 }
 
 .cfgp-stat > span {
@@ -93,17 +94,28 @@
   display: flex;
   justify-content: space-between;
   gap: 4px;
+  min-width: 0;
 }
 
 .cfgp-stat .dual-val,
 .cfgp-stat > b {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.25;
+  white-space: normal;
+  flex-wrap: wrap;
+  row-gap: 1px;
+  max-width: 100%;
 }
 
-.cfgp-stat.load { justify-content: center; gap: 6px; }
+.cfgp-stat .dual-val > b { white-space: nowrap; }
+
+.cfgp-stat.load {
+  grid-column: 1 / -1;
+  justify-content: center;
+  gap: 6px;
+}
 
 .cfgp-columns {
   display: grid;
@@ -226,9 +238,11 @@
 .cfgp-store-btn:hover { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 .cfgp-store-btn.danger { background: var(--md-error-container); color: var(--md-on-error-container); }
 
+@media (min-width: 1700px) {
+  .cfgp-stats-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
 @media (max-width: 1200px) {
-  .cfgp-stats-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cfgp-stat.load { grid-column: 1 / -1; }
   .cfgp-columns { grid-template-columns: 1fr; }
 }
 
