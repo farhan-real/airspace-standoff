@@ -162,8 +162,6 @@
 .home-stat-tile { padding: 0.6875rem 0.8125rem; border-radius: 0.875rem; gap: 0.1875rem; }
 
 .nav-rail { padding: 0.625rem 0.25rem; gap: 0.25rem; }
-.nav-rail-brand { width: 2.375rem; height: 2.375rem; margin-bottom: 0.25rem; border-radius: 0.625rem; }
-.nav-rail-brand svg { width: 1.5rem; height: 1.5rem; }
 .nav-indicator { width: 3rem; height: 1.875rem; }
 .nav-indicator svg { width: 1.5rem; height: 1.5rem; }
 .nav-dest { font-size: 0.70rem; gap: 0.125rem; padding: 0.125rem 0; }
