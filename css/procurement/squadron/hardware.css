@@ -127,27 +127,26 @@
 }
 
 .station-slot-pill.int-pill {
-  background: rgba(0, 245, 160, 0.16);
-  border: 1px solid rgba(0, 245, 160, 0.40);
-  color: var(--stat-tier-2);
+  background: var(--md-primary-container);
+  border: none;
+  color: var(--md-on-primary-container);
 }
 
 .station-slot-pill.ext-pill {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  color: #ffffff;
+  background: var(--md-secondary-container);
+  border: none;
+  color: var(--md-on-secondary-container);
 }
 
 .station-slot-pill.ctr-pill {
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.38);
-  color: #fde047;
+  background: var(--md-tertiary-container);
+  border: none;
+  color: var(--md-on-tertiary-container);
 }
 
 .station-slot-pill.ctr-pill.occupied {
-  background: rgba(250, 204, 21, 0.28);
-  border-color: #fde047;
-  color: #ffffff;
+  background: var(--md-tertiary);
+  color: var(--md-on-tertiary);
 }
 
 .weight-bar-bg {

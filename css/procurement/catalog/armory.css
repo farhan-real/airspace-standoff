@@ -1,23 +1,63 @@
 /* css/procurement/catalog/armory.css - Armory Catalog Shelf & Crystal Cards */
 
+/* Global M3 Expressive filter bar and category pills (used across Ordnance, Presets, and Armory) */
+.airframe-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+  padding: 2px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.airframe-filter-bar::-webkit-scrollbar { display: none; }
+
+.cat-pill-btn {
+  appearance: none;
+  border: none;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: var(--md-shape-full);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--md-dur-short) var(--md-spring-effects), color var(--md-dur-short) var(--md-spring-effects);
+}
+
+.cat-pill-btn:hover { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
+
+.cat-pill-btn.active {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-weight: 700;
+}
+
 .shelf-tabs { flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
 
 .shelf-tab-btn {
-  background: #141720;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  color: var(--color-moon-mist);
-  font-family: var(--font-untitled-sans);
-  font-size: 0.66rem;
+  background: var(--md-surface-container-high);
+  border: none;
+  color: var(--md-on-surface-variant);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 5px 13px;
-  border-radius: var(--radius-pill);
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--md-shape-full);
   cursor: pointer;
-  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
+  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3);
 }
 
-.shelf-tab-btn:hover { background: var(--md-surface-3); border-color: rgba(255, 255, 255, 0.12); color: #ffffff; }
+.shelf-tab-btn:hover { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
 
-.shelf-tab-btn.active { background: var(--md-primary); color: var(--md-on-primary); font-weight: 700; }
+.shelf-tab-btn.active { background: var(--md-primary-container); color: var(--md-on-primary-container); font-weight: 700; }
 
 .catalog-search-row {
   display: flex;
@@ -138,8 +178,7 @@
 
 .catalog-item-card.selected,
 .catalog-item-card:active {
-  border-color: rgba(0, 229, 255, 0.58);
-  background: var(--liquid-glass-bg-hover);
+  background: var(--md-surface-container-high);
 }
 
 .catalog-item-card[draggable="true"],
@@ -148,7 +187,6 @@
 .catalog-item-card.dragging,
 .airframe-dense-card.dragging {
   opacity: 0.55;
-  border-color: var(--color-cyan);
 }
 
 .cic-top {

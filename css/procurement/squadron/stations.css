@@ -62,21 +62,21 @@
 }
 
 .station-tag.stealth-tag {
-  background: rgba(0, 245, 160, 0.2);
-  border: 1px solid rgba(0, 245, 160, 0.45);
-  color: #00f5a0;
+  background: var(--md-primary-container);
+  border: none;
+  color: var(--md-on-primary-container);
 }
 
 .station-tag.external-tag {
-  background: rgba(2, 132, 199, 0.22);
-  border: 1px solid var(--glass-border);
-  color: var(--theme-accent);
+  background: var(--md-secondary-container);
+  border: none;
+  color: var(--md-on-secondary-container);
 }
 
 .station-tag.centerline-tag {
-  background: rgba(245, 158, 11, 0.2);
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  color: #fbbf24;
+  background: var(--md-tertiary-container);
+  border: none;
+  color: var(--md-on-tertiary-container);
 }
 
 .station-items-container {
