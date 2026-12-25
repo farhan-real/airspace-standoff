@@ -38,6 +38,10 @@ class ProcurementManager {
 
   openPreconfiguredAircraftModal() { this.router.go('acpresets'); }
   openSquadronPresetsModal() { this.router.go('sqpresets'); }
+  openOrdnanceScreen(tab = null) {
+    this.router.go('ordnance', tab ? { tab } : {});
+    if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+  }
 
   openConfigureScreen(sIdx = null) {
     if (typeof sIdx === 'number' && sIdx >= 0 && sIdx < (this.game.procurementSquadron || []).length) {
@@ -209,6 +213,9 @@ class ProcurementManager {
         if (upgMap[id]) spent += Number(upgMap[id].cost || 0);
       });
     });
+    if (typeof HangarStorage !== 'undefined') {
+      spent += HangarStorage.getTotalValue(this.game);
+    }
     this.game.budgetRemaining = this.game.budgetMax - spent;
     return spent;
   }
@@ -221,11 +228,14 @@ class ProcurementManager {
 
     if (window.ScreenShell) {
       window.ScreenShell.syncBadge((this.game.procurementSquadron || []).length);
+      if (typeof window.ScreenShell.syncStartButton === 'function') {
+        window.ScreenShell.syncStartButton(this.game);
+      }
     }
 
     if (this.router && this.router.current) {
       const cur = this.router.current;
-      if (cur === 'home' || cur === 'mission' || cur === 'squadron' || cur === 'aircraft' || cur === 'configure') {
+      if (cur === 'home' || cur === 'mission' || cur === 'squadron' || cur === 'aircraft' || cur === 'ordnance' || cur === 'configure') {
         this.router.refreshCurrent();
       }
     }

@@ -90,6 +90,8 @@ class AirspaceStandoffGame {
     this.inspection = new InspectionModeController(this);
     this.procurement = new ProcurementManager(this);
     this.procurementSquadron = [];
+    this.procurementStorage = (window.Persistence && typeof window.Persistence.getStorage === 'function')
+      ? window.Persistence.getStorage() : { weapons: {}, upgrades: {} };
 
     this._booting = true;
     const lastSquadron = window.Persistence ? window.Persistence.getLastSquadron() : null;

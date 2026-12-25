@@ -74,6 +74,11 @@ class ProcurementActionDispatcher {
   }
 
   static clearSquadron(procurementManager) {
+    if (typeof HangarStorage !== 'undefined') {
+      (procurementManager.game.procurementSquadron || []).forEach(it => {
+        HangarStorage.returnLoadoutToStorage(procurementManager.game, it);
+      });
+    }
     procurementManager.game.procurementSquadron = [];
     procurementManager.activeBayIndex = 0;
     if (procurementManager.expandedBays) procurementManager.expandedBays.clear();

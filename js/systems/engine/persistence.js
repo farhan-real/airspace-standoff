@@ -108,6 +108,20 @@ class PersistenceEngine {
   getGameplaySettings() {
     return this.get('GAMEPLAY_SETTINGS', null);
   }
+
+  saveStorage(storage) {
+    if (!storage || typeof storage !== 'object') return;
+    this.set('STORAGE', storage);
+  }
+
+  getStorage() {
+    const raw = this.get('STORAGE', null);
+    if (!raw || typeof raw !== 'object') return { weapons: {}, upgrades: {} };
+    return {
+      weapons: (raw.weapons && typeof raw.weapons === 'object') ? raw.weapons : {},
+      upgrades: (raw.upgrades && typeof raw.upgrades === 'object') ? raw.upgrades : {}
+    };
+  }
 }
 
 window.Persistence = new PersistenceEngine();

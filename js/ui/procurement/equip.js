@@ -194,9 +194,21 @@ class ProcurementEquipHandler {
       this.pm.showAlertModal('LIMIT REACHED', `Maximum squadron capacity of ${maxUnits} aircraft reached for the $${this.pm.game.budgetMax.toFixed(0)}M budget tier.`);
       return;
     }
+    const spec = (window.AIRCRAFT_CATALOG || {})[item.specId];
+    const baseCost = spec ? Number(spec.cost || 0) : 0;
+    const shortfall = (typeof HangarStorage !== 'undefined')
+      ? HangarStorage.getLoadoutShortfallCost(this.pm.game, item.weapons || [], item.upgrades || [])
+      : 0;
+    if (this.pm.game.budgetRemaining < baseCost + shortfall - 1e-6) {
+      this.pm.showAlertModal('INSUFFICIENT FUNDS', `Cloning this aircraft needs $${(baseCost + shortfall).toFixed(1)}M (${shortfall > 0 ? `$${shortfall.toFixed(1)}M for unstored gear` : 'airframe cost'}), exceeding remaining budget.`);
+      return;
+    }
+    if (typeof HangarStorage !== 'undefined') {
+      HangarStorage.pullLoadoutFromStorage(this.pm.game, item.weapons || [], item.upgrades || []);
+    }
     const clonedWeapons = (item.weapons || []).map(w => (typeof w === 'object' && w !== null) ? { ...w } : w);
     this.pm.game.procurementSquadron.push({
-      specId: item.specId, chosenGunId: item.chosenGunId, weapons: clonedWeapons, upgrades: [...item.upgrades], isLead: false
+      specId: item.specId, chosenGunId: item.chosenGunId, weapons: clonedWeapons, upgrades: [...(item.upgrades || [])], isLead: false
     });
     this.pm.activeBayIndex = this.pm.game.procurementSquadron.length - 1;
     if (typeof this.pm.expandOnlyBay === 'function') this.pm.expandOnlyBay(this.pm.activeBayIndex);
@@ -279,6 +291,12 @@ class ProcurementEquipHandler {
         }
       }
 
+      if (typeof HangarStorage !== 'undefined' && !itemData.skipStorage) {
+        if (!HangarStorage.takeFromStorage(this.pm.game, 'weapon', itemData.id)) {
+          this.pm.showAlertModal('NOT IN STORAGE', `${wpn.name} is not in hangar storage. Open Buy Ordnance to purchase it first.`);
+          return;
+        }
+      }
       item.weapons.push({ id: itemData.id, station: assignedStation });
 
       const updatedMetrics = LoadoutMetrics.calculate(spec, item.weapons, item.upgrades, item.chosenGunId, item.isLead);
@@ -303,6 +321,12 @@ class ProcurementEquipHandler {
       if (upg && upg.isAllowed && !upg.isAllowed(specU)) {
         this.pm.showAlertModal('RESTRICTED SYSTEM', `${upg.name} is not compatible with this airframe class.`);
         return;
+      }
+      if (typeof HangarStorage !== 'undefined' && !itemData.skipStorage) {
+        if (!HangarStorage.takeFromStorage(this.pm.game, 'upgrade', itemData.id)) {
+          this.pm.showAlertModal('NOT IN STORAGE', `${upg ? upg.name : itemData.id} is not in hangar storage. Open Buy Ordnance & Systems to purchase it first.`);
+          return;
+        }
       }
       item.upgrades.push(itemData.id);
     }
