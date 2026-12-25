@@ -341,7 +341,7 @@ class SettingsManager {
       </div>
       <div class="settings-form-row">
         <div class="settings-label-group"><label>VIEWPORT ZOOM</label><span class="settings-hint">Current radar magnification scale</span></div>
-        <span class="slider-num" style="color:#a8c7fa;">${curZoom}x</span>
+        <span class="slider-num" style="color:var(--md-primary);">${curZoom}x</span>
       </div>
       <div class="settings-form-row">
         <div class="settings-label-group"><label>CENTER ACTIVE AIRCRAFT</label><span class="settings-hint">Lock camera tracking directly onto selected fighter</span></div>
