@@ -9,6 +9,7 @@ class ScreenShell {
     squadron: '<path d="M12 4l2.5 5.5 6 .6-4.5 4 1.3 5.9L12 17l-5.3 3 1.3-5.9-4.5-4 6-.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
     aircraft: '<path d="M12 3l1.8 6.2L20 12.5l-1 1.5-5.2-1.3-.4 4.2 2.2 1.8-.6 1.3-3-1-3 1-.6-1.3 2.2-1.8-.4-4.2L5 14l-1-1.5 6.2-3.3z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>',
     configure: '<path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    start: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
     more: '<circle cx="6" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18" cy="12" r="1.7" fill="currentColor"/>'
   };
 
@@ -50,6 +51,10 @@ class ScreenShell {
           </span>
           <span>More</span>
         </button>
+        <button type="button" id="btn-nav-start" class="nav-start-btn" title="Start Sortie" aria-label="Start Sortie">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">${this.ICONS.start}</svg>
+          <span>Start</span>
+        </button>
       </div>
       <div class="nav-rail-spacer"></div>
       <div class="nav-rail-utils">
@@ -81,36 +86,32 @@ class ScreenShell {
       };
     });
 
-    const lbBtn = document.getElementById('btn-proc-leaderboard');
-    if (lbBtn) {
-      lbBtn.onclick = (e) => {
-        e.preventDefault();
-        if (typeof LeaderboardUI !== 'undefined' && typeof LeaderboardUI.open === 'function') {
-          LeaderboardUI.open();
+    const startBtn = document.getElementById('btn-nav-start');
+    if (startBtn) {
+      startBtn.onclick = () => {
+        if (pm && typeof pm.handleScrambleClick === 'function') {
+          pm.handleScrambleClick();
           if (typeof AudioSys !== 'undefined') AudioSys.playClick();
         }
       };
     }
 
-    const manBtn = document.getElementById('btn-open-glossary');
-    if (manBtn) {
-      manBtn.onclick = (e) => {
-        e.preventDefault();
-        if (typeof window.openFlightManual === 'function') {
-          window.openFlightManual(e);
-        }
-      };
-    }
-
-    const setBtn = document.getElementById('btn-proc-settings');
-    if (setBtn) {
-      setBtn.onclick = (e) => {
-        e.preventDefault();
-        if (pm && pm.game && pm.game.settings && typeof pm.game.settings.open === 'function') {
-          pm.game.settings.open();
-        }
-      };
-    }
+    const bindUtil = (id, fn) => {
+      const el = document.getElementById(id);
+      if (el) el.onclick = (e) => { e.preventDefault(); fn(e); };
+    };
+    bindUtil('btn-proc-leaderboard', () => {
+      if (typeof LeaderboardUI !== 'undefined' && typeof LeaderboardUI.open === 'function') {
+        LeaderboardUI.open();
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      }
+    });
+    bindUtil('btn-open-glossary', (e) => {
+      if (typeof window.openFlightManual === 'function') window.openFlightManual(e);
+    });
+    bindUtil('btn-proc-settings', () => {
+      if (pm && pm.game && pm.game.settings && typeof pm.game.settings.open === 'function') pm.game.settings.open();
+    });
 
     const fsBtn = document.getElementById('btn-proc-fullscreen');
     if (fsBtn && pm && pm.game && pm.game.controls && pm.game.controls.fullscreen) {
@@ -133,14 +134,9 @@ class ScreenShell {
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         const sheet = document.getElementById('mobile-more-sheet');
-        if (sheet && !sheet.classList.contains('hidden')) {
-          sheet.classList.add('hidden');
-          return;
-        }
+        if (sheet && !sheet.classList.contains('hidden')) { sheet.classList.add('hidden'); return; }
         const activeModals = document.querySelectorAll('.modal-backdrop.active');
-        for (const el of activeModals) {
-          if (el.id !== 'procurement-modal') return;
-        }
+        for (const el of activeModals) { if (el.id !== 'procurement-modal') return; }
         const proc = document.getElementById('procurement-modal');
         if (!proc || !proc.classList.contains('active') || proc.classList.contains('hidden')) return;
         if (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
@@ -158,6 +154,7 @@ class ScreenShell {
 
     this.syncActive(router.current);
     this.syncBadge(pm.game ? (pm.game.procurementSquadron || []).length : 0);
+    this.syncStartButton(pm.game);
     this.syncUpdateUi();
   }
 
@@ -168,6 +165,7 @@ class ScreenShell {
         <div class="mobile-more-sheet">
           <div class="mobile-more-title">Menu</div>
           <button type="button" class="mobile-more-item primary hidden" id="mob-more-update"><span>Update Ready (Reload)</span></button>
+          <button type="button" class="mobile-more-item" id="mob-more-ordnance"><span>Buy Ordnance &amp; Systems</span></button>
           <button type="button" class="mobile-more-item" id="mob-more-leaderboard"><span>Leaderboard</span></button>
           <button type="button" class="mobile-more-item" id="mob-more-manual"><span>Flight Manual</span></button>
           <button type="button" class="mobile-more-item" id="mob-more-settings"><span>Settings &amp; Controls</span></button>
@@ -180,6 +178,7 @@ class ScreenShell {
     const close = () => sheet.classList.add('hidden');
     sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
     document.getElementById('mob-more-close').onclick = close;
+    document.getElementById('mob-more-ordnance').onclick = () => { close(); router.go('ordnance'); };
     document.getElementById('mob-more-leaderboard').onclick = () => { close(); router.openFromAnywhere('leaderboard'); };
     document.getElementById('mob-more-manual').onclick = () => { close(); router.openFromAnywhere('manual'); };
     document.getElementById('mob-more-settings').onclick = () => { close(); router.openFromAnywhere('settings'); };
@@ -201,9 +200,26 @@ class ScreenShell {
     if (mobUpd) mobUpd.classList.toggle('hidden', !ready);
   }
 
+  static syncStartButton(game) {
+    const btn = document.getElementById('btn-nav-start');
+    if (!btn || !game) return;
+    const editorRandom = Boolean(window.MissionEditor && window.MissionEditor.canProvideRandomSquadron(game));
+    const count = (game.procurementSquadron || []).length;
+    const maxUnits = game.getMaxSquadronSize();
+    const isOver = game.budgetRemaining < 0;
+    const isOverCap = count > maxUnits;
+    const ready = editorRandom || (count > 0 && !isOver && !isOverCap);
+    btn.classList.toggle('blocked', !ready);
+    btn.title = ready
+      ? 'Start Sortie'
+      : (count === 0 ? 'Add at least 1 aircraft first' : (isOverCap ? 'Squadron limit exceeded' : 'Over budget'));
+    btn.setAttribute('aria-label', btn.title);
+  }
+
   static syncActive(screenId) {
     let mapped = screenId;
     if (screenId === 'acpresets' || screenId === 'sqpresets' || screenId === 'saveload' || screenId === 'specs') mapped = 'squadron';
+    if (screenId === 'ordnance') mapped = 'aircraft';
     if (screenId === 'editor') mapped = 'mission';
     document.querySelectorAll('.nav-dest').forEach(btn => {
       const isActive = btn.getAttribute('data-nav-target') === mapped;
