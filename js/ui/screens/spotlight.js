@@ -74,17 +74,7 @@ class AircraftSpotlight {
     const cmp = (activeSpec && activeSpec.id !== spec.id) ? activeSpec : null;
     const specialHtml = (window.BehaviorCodex && typeof window.BehaviorCodex.renderCardSummaryHtml === 'function')
       ? window.BehaviorCodex.renderCardSummaryHtml('airframe', spec) : '';
-    const svg = window.AirframeSchematic ? window.AirframeSchematic.buildSvg(spec, null) : '';
     const rcsPct = (v) => Math.max(4, Math.min(100, (1 - Math.log10(Math.max(0.00008, v) / 0.00008) / 5.5) * 100));
-
-    const pinnedHtml = activeItem && activeSpec ? `
-      <button type="button" class="buy-current-pin" id="buy-pin-current">
-        <div>
-          <span class="home-stat-label">Current Aircraft</span>
-          <div style="font-weight:700;font-size:0.86rem;">#${pm.activeBayIndex + 1} ${activeItem.callsign || 'Pilot'} &middot; ${activeSpec.name}</div>
-        </div>
-        <span class="m3-chip round secondary">Configure</span>
-      </button>` : '';
 
     return `
       ${toggleHtml}
@@ -102,8 +92,6 @@ class AircraftSpotlight {
             <span class="m3-chip round ${isOver ? 'error' : 'primary'}">${isOver ? `$${Math.abs(budgetAfter).toFixed(1)}M short` : `$${budgetAfter.toFixed(1)}M left after buy`}</span>
           </div>
         </div>
-
-        <div class="schematic-box"><div class="schematic-svg-wrap">${svg}</div></div>
 
         <div class="buy-spot-bars">
           ${this.buildBarRow('Sprint Speed', `M ${spec.S_0.toFixed(2)}`, (spec.S_0 / 2.5) * 100, cmp ? (cmp.S_0 / 2.5) * 100 : null, StatEvaluator.rate('speed', spec.S_0).tier)}
@@ -131,7 +119,6 @@ class AircraftSpotlight {
         <button type="button" class="m3-btn-tonal neutral" id="buy-btn-specs">Specs</button>
         <button type="button" class="m3-btn-primary" id="buy-btn-add" ${canAdd ? '' : 'disabled'}>${addLabel}</button>
       </div>
-      ${pinnedHtml}
     `;
   }
 

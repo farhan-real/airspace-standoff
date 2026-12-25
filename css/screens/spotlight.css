@@ -119,24 +119,6 @@
 
 .buy-spot-actions .m3-btn-primary { flex: 1 1 auto; }
 
-.buy-current-pin {
-  background: var(--md-surface-container);
-  border-radius: var(--md-shape-lg);
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border: none;
-  cursor: pointer;
-  color: var(--md-on-surface);
-  text-align: left;
-  flex-shrink: 0;
-  transition: background var(--md-dur-short) var(--md-spring-effects);
-}
-
-.buy-current-pin:hover { background: var(--md-surface-container-high); }
-
 .buy-squad-mini-list {
   display: flex;
   flex-direction: column;
