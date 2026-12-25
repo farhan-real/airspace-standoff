@@ -1,17 +1,17 @@
-/* css/screens/configure.css - Aircraft Configure shell, switcher, and loadout column */
+/* css/screens/configure.css - Wide Configure workbench shell + compact Stored Inventory column */
 
 .cfg-shell {
   display: flex;
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  gap: 14px;
+  gap: 12px;
 }
 
 .cfg-top-strip {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: nowrap;
   flex-shrink: 0;
 }
@@ -33,39 +33,36 @@
   background: var(--md-surface-container);
   color: var(--md-on-surface-variant);
   border-radius: var(--md-shape-full);
-  height: 40px;
+  height: 38px;
   padding: 0 14px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial);
+  transition: background var(--md-dur-short) var(--md-spring-effects);
 }
 
 .cfg-ac-pill:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); }
 
 .cfg-ac-pill.active {
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
-  border-radius: var(--md-shape-md);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
 
-.cfg-mob-switch {
-  display: none;
-  flex-shrink: 0;
-}
+.cfg-mob-switch { display: none; flex-shrink: 0; }
 
+/* Wide aircraft stage left, compact stored inventory right */
 .cfg-workspace {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(340px, 0.92fr) minmax(0, 1.18fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  gap: 16px;
   overflow: hidden;
 }
 
@@ -73,31 +70,136 @@
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
   padding-right: 4px;
 }
 
-/* Hide redundant accordion toggle & selected badge inside single-aircraft workbench */
-.cfg-loadout-col .btn-toggle-collapse,
-.cfg-loadout-col .active-bay-badge {
-  display: none !important;
+.cfg-stored-col {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
-.cfg-sec-head {
+.stored-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
 .cfg-sec-title {
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 1.00rem;
   font-weight: 700;
   color: var(--md-on-surface);
+}
+
+.stored-tabs { flex-shrink: 0; }
+.stored-tabs .m3-seg-btn { height: 34px; padding: 0 11px; font-size: 0.72rem; }
+
+.stored-search {
+  height: 36px;
+  background: var(--md-surface-container);
+  border: none;
+  border-radius: var(--md-shape-full);
+  padding: 0 14px;
+  flex-shrink: 0;
+}
+
+.stored-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.stored-card {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-lg);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stored-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.stored-card-name {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.stored-qty {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  flex-shrink: 0;
+}
+
+.stored-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+}
+
+.stored-wez {
+  position: relative;
+  height: 4px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+  overflow: hidden;
+}
+
+.stored-wez span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--md-shape-full);
+  background: var(--md-primary);
+}
+
+.stored-card-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stored-equip-btn { flex: 1 1 auto; }
+
+.stored-empty {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-lg);
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--md-on-surface-variant);
+  font-size: 0.80rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
 .cfg-empty-box {
@@ -113,10 +215,14 @@
   max-width: 480px;
 }
 
+@media (max-width: 1080px) {
+  .cfg-workspace { grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr); }
+}
+
 @media (max-width: 899px) {
   .cfg-mob-switch { display: inline-flex; width: 100%; }
   .cfg-mob-switch .m3-seg-btn { flex: 1 1 50%; }
   .cfg-workspace { grid-template-columns: 1fr; }
-  .cfg-workspace[data-mob="loadout"] .cfg-armory-col { display: none; }
-  .cfg-workspace[data-mob="armory"] .cfg-loadout-col { display: none; }
+  .cfg-workspace[data-mob="loadout"] .cfg-stored-col { display: none; }
+  .cfg-workspace[data-mob="stored"] .cfg-loadout-col { display: none; }
 }
