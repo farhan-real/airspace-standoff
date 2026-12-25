@@ -101,7 +101,7 @@
 .proc-manual-btn,
 .proc-leaderboard-btn,
 .proc-settings-btn,
-.proc-exit-btn {
+.proc-update-btn {
   font-size: 0.72rem;
   font-family: var(--font-untitled-sans);
   font-weight: 600;
@@ -130,7 +130,7 @@
   color: var(--color-frost-glow);
 }
 
-.proc-exit-btn { background: var(--jewel-red-bg); border-color: rgba(242, 109, 125, 0.24); color: #ffd8de; }
+.proc-update-btn { background: var(--jewel-green-bg); border-color: rgba(124, 220, 166, 0.34); color: #c4eed0; }
 
 .proc-manual-btn:hover,
 .proc-settings-btn:hover {
@@ -148,10 +148,10 @@
   transform: translateY(-1px);
 }
 
-.proc-exit-btn:hover {
-  background: var(--jewel-red-hover);
+.proc-update-btn:hover {
+  background: var(--jewel-green-hover);
   color: #ffffff;
-  border-color: var(--color-red);
+  border-color: var(--color-green);
   transform: translateY(-1px);
 }
 
@@ -212,8 +212,6 @@
   border-color: var(--color-cyan);
 }
 
-.is-android-apk #btn-proc-fullscreen,
-.is-android-apk #btn-fullscreen-toggle,
 .is-pwa-fullscreen #btn-proc-fullscreen,
 .is-pwa-fullscreen #btn-fullscreen-toggle {
   display: none !important;
@@ -273,7 +271,7 @@
   }
   .title-group::-webkit-scrollbar,
   .proc-actions-row::-webkit-scrollbar { display: none; }
-  .squad-callsign-tag, .proc-leaderboard-btn, .proc-settings-btn, .proc-manual-btn, .proc-exit-btn {
+  .squad-callsign-tag, .proc-leaderboard-btn, .proc-settings-btn, .proc-manual-btn, .proc-update-btn {
     padding: 3px 8px;
     font-size: 0.66rem;
     height: 26px;

@@ -164,8 +164,7 @@
 
 @media (max-width: 768px), (max-height: 550px) {
   .airframes-dense-grid,
-  .is-android .airframes-dense-grid,
-  .is-android-apk .airframes-dense-grid {
+  .is-android .airframes-dense-grid {
     grid-template-columns: 1fr;
     gap: 6px;
   }

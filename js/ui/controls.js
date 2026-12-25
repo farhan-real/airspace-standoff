@@ -15,37 +15,13 @@ class ControlsSystem {
     this.initModeSelectors();
     this.initMobileControls();
     this.initTimeWarpControls();
-    this.initExitButtons();
     this.initLeaderboardModal();
     if (window.MissionEditor && typeof window.MissionEditor.init === 'function') window.MissionEditor.init(this.game);
     if (this.fullscreen && this.fullscreen.init) this.fullscreen.init();
   }
 
-  initExitButtons() {
-    const procExit = document.getElementById('btn-proc-exit');
-    if (procExit) procExit.onclick = () => this.exitGame();
-  }
-
   initLeaderboardModal() {
     if (window.LeaderboardUI && typeof window.LeaderboardUI.init === 'function') window.LeaderboardUI.init();
-  }
-
-  exitGame() {
-    const doExit = () => {
-      try {
-        if (typeof window.AndroidAppBridge !== 'undefined' && typeof window.AndroidAppBridge.exitApp === 'function') {
-          window.AndroidAppBridge.exitApp();
-          return;
-        }
-      } catch (e) {}
-      try { window.close(); } catch (e) {}
-      document.body.innerHTML = `
-        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;background:#000000;color:#00f0ff;font-family:ui-monospace,monospace;text-align:center;padding:20px;">
-          <h1 style="letter-spacing:1px;margin-bottom:12px;">SIMULATION ENDED</h1>
-          <p style="color:#8494ab;font-size:0.9rem;">You may now close this application window or browser tab.</p>
-        </div>`;
-    };
-    this.game.procurement.showConfirmModal('EXIT', 'Are you sure you want to exit the application?', doExit, { confirmText: 'EXIT', isAlert: true });
   }
 
   initTimeWarpControls() {

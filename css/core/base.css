@@ -262,15 +262,7 @@ textarea:focus-visible {
 .is-android #hud-container .radar-uplink-banner,
 .is-android #hud-container .radar-floating-cam-bar,
 .is-android #hud-container .inspection-pane,
-.is-android .hud-tooltip-box,
-.is-android-apk #hud-container .hud-banner,
-.is-android-apk #hud-container .maneuver-deck-bay,
-.is-android-apk #hud-container .rfh-panel,
-.is-android-apk #hud-container .rwr-warning-box,
-.is-android-apk #hud-container .radar-uplink-banner,
-.is-android-apk #hud-container .radar-floating-cam-bar,
-.is-android-apk #hud-container .inspection-pane,
-.is-android-apk .hud-tooltip-box {
+.is-android .hud-tooltip-box {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }

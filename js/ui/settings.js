@@ -10,6 +10,7 @@ class SettingsManager {
     this.recordingAction = null;
     this.isRecordingKey = false;
     this._modalBound = false;
+    this._updateUnsub = null;
     this.loadFromStorage();
     if (this.frameRate) {
       this.frameRate.detectRefreshRate(() => this.syncFpsSliderUI());
@@ -121,6 +122,10 @@ class SettingsManager {
   close() {
     const modal = document.getElementById('settings-modal');
     if (modal) modal.classList.remove('active');
+    if (this._updateUnsub) {
+      this._updateUnsub();
+      this._updateUnsub = null;
+    }
     this.cancelRecording();
     if (this.game.controls) this.game.controls.autoUnpauseOnDialogClose();
   }
@@ -177,6 +182,10 @@ class SettingsManager {
 
   renderTabContent() {
     this.ensureModal();
+    if (this._updateUnsub) {
+      this._updateUnsub();
+      this._updateUnsub = null;
+    }
     const container = document.getElementById('settings-tab-content');
     if (!container) return;
     container.replaceChildren();
@@ -356,6 +365,7 @@ class SettingsManager {
   renderDataTab(container) {
     if (typeof DataExchange === 'undefined') throw new Error('DataExchange is not loaded.');
     const summary = DataExchange.getGameDataSummary(this.game);
+    const updateReady = Boolean(window.PwaController && window.PwaController.isUpdateReady());
 
     container.innerHTML = `
       <div class="settings-data-summary">
@@ -365,6 +375,10 @@ class SettingsManager {
         <div class="settings-data-stat"><span class="sd-label">LEADERBOARD</span><b class="sd-val">${summary.topSortiesCount}</b></div>
         <div class="settings-data-stat"><span class="sd-label">SORTIE HISTORY</span><b class="sd-val">${summary.historyCount}</b></div>
         <div class="settings-data-stat"><span class="sd-label">ACTIVE SAVE</span><b class="sd-val">${summary.hasSavedSortie ? 'PRESENT' : 'NONE'}</b></div>
+      </div>
+      <div class="settings-form-row">
+        <div class="settings-label-group"><label>APP UPDATES</label><span class="settings-hint">${updateReady ? 'A new version is downloaded. Reload to apply it.' : 'Check for a newer version of the game'}</span></div>
+        <button type="button" id="btn-check-pwa-update" class="hud-btn small ${updateReady ? 'highlight' : ''}">${updateReady ? 'RELOAD TO UPDATE' : 'CHECK FOR UPDATES'}</button>
       </div>
       <div class="settings-form-row">
         <div class="settings-label-group"><label>EXPORT GAME DATA</label><span class="settings-hint">Download keybinds, audio, presets, templates, leaderboard, and saved sortie as JSON</span></div>
@@ -390,6 +404,59 @@ class SettingsManager {
         setStatus(msg, true);
       }
     };
+
+    const updBtn = container.querySelector('#btn-check-pwa-update');
+    if (updBtn) {
+      updBtn.onclick = async () => {
+        if (window.PwaController && window.PwaController.isUpdateReady()) {
+          window.PwaController.applyUpdate(true);
+          return;
+        }
+        if (!window.PwaController || typeof window.PwaController.checkForUpdate !== 'function') {
+          setStatus('Updates are unavailable here.', true);
+          return;
+        }
+        updBtn.disabled = true;
+        updBtn.textContent = 'CHECKING...';
+        const status = await window.PwaController.checkForUpdate();
+        updBtn.disabled = false;
+        if (status === 'ready') {
+          this.renderTabContent();
+          const refreshed = document.getElementById('settings-data-status');
+          if (refreshed) {
+            refreshed.textContent = 'Update ready. Click Reload to apply.';
+            refreshed.className = 'settings-data-status ok';
+          }
+        } else if (status === 'downloading') {
+          updBtn.textContent = 'DOWNLOADING...';
+          setStatus('Downloading update...');
+          if (this._updateUnsub) this._updateUnsub();
+          this._updateUnsub = window.PwaController.onUpdateReady(() => {
+            if (this._updateUnsub) {
+              this._updateUnsub();
+              this._updateUnsub = null;
+            }
+            if (this.currentTab === 'data' && container.isConnected) {
+              this.renderTabContent();
+              const refreshed = document.getElementById('settings-data-status');
+              if (refreshed) {
+                refreshed.textContent = 'Update ready. Click Reload to apply.';
+                refreshed.className = 'settings-data-status ok';
+              }
+            }
+          });
+        } else if (status === 'uptodate') {
+          updBtn.textContent = 'CHECK FOR UPDATES';
+          setStatus('You have the latest version.');
+        } else if (status === 'offline') {
+          updBtn.textContent = 'CHECK FOR UPDATES';
+          setStatus('Offline. Connect to check for updates.', true);
+        } else {
+          updBtn.textContent = 'CHECK FOR UPDATES';
+          setStatus('Updates are unavailable here.', true);
+        }
+      };
+    }
 
     const expBtn = container.querySelector('#btn-export-gamedata');
     if (expBtn) {

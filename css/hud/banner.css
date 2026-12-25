@@ -247,7 +247,6 @@ body.safe-zone-on .hud-banner {
 }
 
 .is-android .banner-cam-controls,
-.is-android-apk .banner-cam-controls,
 body.has-touch .banner-cam-controls {
   display: none !important;
 }
