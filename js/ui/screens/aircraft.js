@@ -8,7 +8,9 @@ class AircraftBuyScreenController {
     this.router = router;
     this.el = document.getElementById('screen-aircraft');
     this.category = 'ALL';
-    this.sort = 'COST_ASC';
+    const savedSort = (() => { try { return localStorage.getItem('AIRSPACE_STANDOFF_BUY_SORT'); } catch (_) { return null; } })();
+    const validSorts = ['COST_ASC', 'COST_DESC', 'SPEED', 'AGILITY', 'RADAR', 'RCS', 'ARMOR', 'SLOTS'];
+    this.sort = validSorts.includes(savedSort) ? savedSort : 'COST_ASC';
     this.search = '';
     this.selectedId = null;
     this.rightTab = 'selected';
@@ -213,7 +215,7 @@ class AircraftBuyScreenController {
           { value: 'ARMOR', text: 'Armor HP' },
           { value: 'SLOTS', text: 'Hardpoint Slots' }
         ],
-        onChange: (val) => { this.sort = val; this._renderGridOnly(); }
+        onChange: (val) => { this.sort = val; try { localStorage.setItem('AIRSPACE_STANDOFF_BUY_SORT', val); } catch (_) {} this._renderGridOnly(); }
       });
     }
 

@@ -14,7 +14,9 @@ class OrdnanceBuyScreenController {
     this.tab = 'a2a';
     this.sub = 'ALL';
     this.search = '';
-    this.sort = 'COST_ASC';
+    const savedSort = (() => { try { return localStorage.getItem('AIRSPACE_STANDOFF_ORD_SORT'); } catch (_) { return null; } })();
+    const validSorts = ['COST_ASC', 'COST_DESC', 'RANGE', 'DAMAGE', 'OWNED'];
+    this.sort = validSorts.includes(savedSort) ? savedSort : 'COST_ASC';
     this._lastRenderKey = null;
   }
 
@@ -231,7 +233,7 @@ class OrdnanceBuyScreenController {
           { value: 'DAMAGE', text: 'Damage' },
           { value: 'OWNED', text: 'Stored First' }
         ],
-        onChange: (v) => { this.sort = v; this._renderGridOnly(); }
+        onChange: (v) => { this.sort = v; try { localStorage.setItem('AIRSPACE_STANDOFF_ORD_SORT', v); } catch (_) {} this._renderGridOnly(); }
       });
     }
 
