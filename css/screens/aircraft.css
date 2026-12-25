@@ -56,9 +56,8 @@
 }
 
 .buy-search-wrap .hud-search-input:focus {
-  background: var(--md-surface-container-high);
-  outline: 2px solid var(--md-primary);
-  outline-offset: -2px;
+  background: var(--md-surface-container-highest);
+  outline: none;
 }
 
 .buy-filter-strip {

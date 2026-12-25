@@ -103,6 +103,7 @@
   background: var(--md-surface-container-high);
   border: none;
   border-radius: 16px;
+  outline: none;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52);
   z-index: 6500;
   flex-direction: column;
@@ -141,6 +142,7 @@
 .custom-dropdown-opt {
   background: transparent;
   border: none;
+  outline: none;
   color: var(--color-moon-mist);
   font-family: var(--font-untitled-sans);
   font-size: 0.68rem;

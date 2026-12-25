@@ -86,9 +86,10 @@
 }
 
 .manual-search-input:focus {
-  border-color: var(--md-primary);
-  background: var(--md-surface-3);
+  border-color: transparent;
+  background: var(--md-surface-container-highest);
   box-shadow: none;
+  outline: none;
 }
 
 .manual-search-actions {

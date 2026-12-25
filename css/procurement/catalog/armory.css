@@ -85,7 +85,7 @@
   touch-action: auto !important;
 }
 
-.hud-search-input:focus { border-color: var(--md-primary); background: var(--md-surface-3); }
+.hud-search-input:focus { border-color: transparent; background: var(--md-surface-container-highest); outline: none; }
 
 .catalog-search-clear {
   background: var(--md-error-container);

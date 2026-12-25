@@ -236,15 +236,21 @@ body.pseudo-fullscreen #procurement-modal,
   color: var(--color-pure-white);
 }
 
+.hud-btn:focus,
 .hud-btn:focus-visible,
+button:focus,
 button:focus-visible,
+a:focus,
 a:focus-visible,
+summary:focus,
 summary:focus-visible,
+input:focus,
 input:focus-visible,
+select:focus,
 select:focus-visible,
+textarea:focus,
 textarea:focus-visible {
-  outline: 2px solid var(--md-primary);
-  outline-offset: 2px;
+  outline: none;
 }
 
 /* Directional View Transitions for screen navigation */
