@@ -3,7 +3,7 @@
  */
 
 class ScreenRouter {
-  static ORDER = ['home', 'mission', 'squadron', 'aircraft', 'ordnance', 'configure', 'acpresets', 'sqpresets', 'editor', 'leaderboard', 'manual', 'settings', 'specs', 'saveload'];
+  static ORDER = ['home', 'mission', 'squadron', 'aircraft', 'ordnance', 'configure', 'acpresets', 'sqpresets', 'editor', 'leaderboard', 'manual', 'settings', 'specs', 'saveload', 'debrief'];
 
   constructor(pm) {
     this.pm = pm;
@@ -82,6 +82,13 @@ class ScreenRouter {
     const direction = options.direction || this.getDirection(prevId, targetId);
 
     const applySwitch = () => {
+      if (!isSame && prevId) {
+        const prevCtrl = this.screens.get(prevId);
+        if (prevCtrl && typeof prevCtrl.onLeave === 'function') {
+          prevCtrl.onLeave(targetId);
+        }
+      }
+
       document.querySelectorAll('.app-screen').forEach(el => {
         const isActive = el.id === `screen-${targetId}`;
         el.classList.toggle('inactive', !isActive);

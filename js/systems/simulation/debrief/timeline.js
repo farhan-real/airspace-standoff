@@ -100,7 +100,7 @@ class AfterActionReportTimeline {
         const isVictory = ev.type === 'victory';
         const isBlue = (ev.team === 'friendly');
         const teamClass = isBlue ? 'team-blue' : 'team-red';
-        const col = isVictory ? '#38bdf8' : (ev.type === 'ace-kill' ? (isBlue ? '#ffd700' : '#f97316') : (isTimeBonus ? '#00f5a0' : (isKill ? (isBlue ? '#38bdf8' : '#f43f5e') : (isRoe ? '#f97316' : (isHit ? (isBlue ? '#38bdf8' : '#f43f5e') : '#94a3b8')))));
+        const col = isVictory ? 'var(--stat-tier-2)' : (ev.type === 'ace-kill' ? (isBlue ? 'var(--md-secondary)' : 'var(--md-error)') : (isTimeBonus ? 'var(--md-tertiary)' : (isKill ? (isBlue ? 'var(--md-primary)' : 'var(--md-error)') : (isRoe ? 'var(--md-error)' : (isHit ? (isBlue ? 'var(--md-primary)' : 'var(--md-error)') : 'var(--md-on-surface-variant)')))));
         const teamStr = isVictory ? 'VICTORY' : (isTimeBonus ? 'TIME BONUS' : (ev.type === 'ace-kill' ? 'LEADER DOWN' : (ev.team ? (isBlue ? 'BLUE' : 'RED') : '')));
 
         if (isVictory) {
@@ -108,25 +108,25 @@ class AfterActionReportTimeline {
             <div class="timeline-entry victory-entry">
               <div class="timeline-main-info">
                 <span class="timeline-time">[${ev.time}]</span>
-                <b style="color:#38bdf8;">[MISSION COMPLETE]</b>
+                <b style="color:var(--stat-tier-2);">[MISSION COMPLETE]</b>
                 <span class="timeline-combatant"><b>${ev.source}</b> secured theater air dominance</span>
               </div>
-              <b style="color:#38bdf8;white-space:nowrap;">AIR DOMINANCE</b>
+              <b style="color:var(--stat-tier-2);white-space:nowrap;">AIR DOMINANCE</b>
             </div>
           `;
         } else if (isTimeBonus) {
           return `
-            <div class="timeline-entry" style="background:rgba(0,245,160,0.08);border-left:3px solid #00f5a0;">
+            <div class="timeline-entry time-bonus-entry">
               <div class="timeline-main-info">
                 <span class="timeline-time">[${ev.time}]</span>
-                <b style="color:#00f5a0;">[SPEED BONUS]</b>
+                <b style="color:var(--md-tertiary);">[SPEED BONUS]</b>
                 <span>Rapid air neutralization speed bonus</span>
               </div>
-              <b style="color:#00f5a0;white-space:nowrap;">+${ev.points} VP</b>
+              <b style="color:var(--md-tertiary);white-space:nowrap;">+${ev.points} VP</b>
             </div>
           `;
         } else if (isKill) {
-          const salvoBadge = ev.isSalvo ? `<span class="timeline-salvo-badge" style="color:${isBlue ? '#38bdf8' : '#fca5a5'};font-size:0.56rem;margin-left:4px;">[Salvo: ${ev.salvoBreakdown || ('x' + ev.salvoCount)}]</span>` : '';
+          const salvoBadge = ev.isSalvo ? `<span class="timeline-salvo-badge" style="color:${isBlue ? 'var(--md-primary)' : 'var(--md-error)'};font-size:0.56rem;margin-left:4px;">[Salvo: ${ev.salvoBreakdown || ('x' + ev.salvoCount)}]</span>` : '';
           return `
             <div class="timeline-entry ${ev.type === 'ace-kill' ? 'ace-kill' : 'kill'} ${teamClass}">
               <div class="timeline-main-info">
@@ -142,7 +142,7 @@ class AfterActionReportTimeline {
             </div>
           `;
         } else if (isHit) {
-          const salvoBadge = ev.isSalvo ? `<span class="timeline-salvo-badge" style="color:${isBlue ? '#38bdf8' : '#fca5a5'};font-size:0.56rem;margin-left:4px;">[Salvo: ${ev.salvoBreakdown || ('x' + ev.salvoCount)}]</span>` : '';
+          const salvoBadge = ev.isSalvo ? `<span class="timeline-salvo-badge" style="color:${isBlue ? 'var(--md-primary)' : 'var(--md-error)'};font-size:0.56rem;margin-left:4px;">[Salvo: ${ev.salvoBreakdown || ('x' + ev.salvoCount)}]</span>` : '';
           const dmg = (typeof ev.damage === 'number' && Number.isFinite(ev.damage)) ? Number(ev.damage.toFixed(1)) : (ev.damage || 2);
           return `
             <div class="timeline-entry hit ${teamClass}">
@@ -155,7 +155,7 @@ class AfterActionReportTimeline {
                 <span class="timeline-weapon-tag">with <b>${ev.weapon || 'Missile'}</b> (-${dmg} HP)</span>
                 ${salvoBadge}
               </div>
-              <b style="color:${isBlue ? '#64748b' : '#9f1239'};white-space:nowrap;">STRIKE</b>
+              <b style="color:${isBlue ? 'var(--md-on-surface-variant)' : 'var(--md-error)'};white-space:nowrap;">STRIKE</b>
             </div>
           `;
         } else if (isRoe) {
@@ -164,10 +164,10 @@ class AfterActionReportTimeline {
             <div class="timeline-entry roe">
               <div class="timeline-main-info">
                 <span class="timeline-time">[${ev.time}]</span>
-                <b style="color:#f97316;">[ROE PENALTY]</b>
+                <b style="color:var(--md-error);">[ROE PENALTY]</b>
                 <span>${ev.source ? `<b>${ev.source}</b>: ` : ''}${reasonText}</span>
               </div>
-              <b style="color:#ff3366;white-space:nowrap;">${ev.points} VP</b>
+              <b style="color:var(--md-error);white-space:nowrap;">${ev.points} VP</b>
             </div>
           `;
         } else {

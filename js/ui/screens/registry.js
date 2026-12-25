@@ -19,7 +19,8 @@ class ScreenRegistry {
       manual: new ManualScreenController(pm, r),
       settings: new SettingsScreenController(pm, r),
       specs: new SpecsScreenController(pm, r),
-      saveload: new SaveLoadScreenController(pm, r)
+      saveload: new SaveLoadScreenController(pm, r),
+      debrief: new DebriefScreenController(pm, r)
     };
     Object.entries(map).forEach(([id, ctrl]) => {
       pm[`${id}Screen`] = ctrl;

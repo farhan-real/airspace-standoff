@@ -1,25 +1,24 @@
-/* AIRSPACE STANDOFF: Sortie Replay and Performance Evaluation */
+/* css/debrief/replay.css - Flat M3 Expressive sortie replay controls and canvas */
 
 .aar-replay-container {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
   max-width: 100%;
   flex-shrink: 0;
   overflow: clip;
-  background: var(--md-surface-2);
-  border: 1px solid var(--md-card-border);
-  border-radius: 16px;
-  padding: 12px 15px;
-  box-shadow: var(--md-card-shadow);
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-xl);
+  padding: 18px 20px;
 }
 
 .aar-replay-heading,
 .aar-replay-controls {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
   flex-wrap: wrap;
 }
@@ -29,8 +28,8 @@
 }
 
 .aar-replay-status {
-  color: var(--color-moon-mist);
-  font: 700 0.58rem var(--font-dotdigital);
+  color: var(--md-on-surface-variant);
+  font: 600 0.62rem var(--font-mono);
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
@@ -44,13 +43,14 @@
   max-width: 100%;
   min-width: 0;
   flex-shrink: 0;
-  height: clamp(170px, 27vh, 270px);
-  height: clamp(170px, 27dvh, 270px);
-  border: 1px solid var(--md-outline);
-  border-radius: 12px;
+  height: clamp(190px, 28dvh, 270px);
+  border: none;
+  border-radius: var(--md-shape-lg);
   background: #000000;
 }
 
+.aar-replay-controls .m3-btn-primary,
+.aar-replay-controls .m3-btn-tonal,
 .aar-replay-controls .hud-btn {
   flex: 0 0 auto;
 }
@@ -63,6 +63,7 @@
   -webkit-appearance: none;
   background: transparent;
   cursor: pointer;
+  outline: none;
   margin: 0;
 }
 
@@ -104,306 +105,70 @@
 }
 
 .aar-replay-clock {
-  color: var(--color-ice-highlight);
-  font: 700 0.62rem var(--font-dotdigital);
+  color: var(--md-on-surface);
+  font: 700 0.68rem var(--font-mono);
   white-space: nowrap;
 }
 
 .aar-replay-events {
   display: flex;
-  gap: 5px;
+  gap: 6px;
   width: 100%;
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
-  padding: 1px 0 3px;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.aar-replay-events::-webkit-scrollbar {
+  display: none;
 }
 
 .aar-replay-event {
   flex: 0 0 auto;
-  max-width: 220px;
+  max-width: 240px;
   overflow: hidden;
-  padding: 4px 8px;
-  border: 1px solid var(--glass-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
-  border-radius: 4px;
-  background: var(--glass-3d-btn-bg);
-  color: var(--color-moon-mist);
-  font: 700 0.56rem var(--font-dotdigital);
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+  font: 600 0.62rem var(--font-mono);
   text-overflow: ellipsis;
   white-space: nowrap;
-  box-shadow: var(--glass-3d-btn-shadow);
-  transition: all 0.14s ease;
+  cursor: pointer;
+  transition: background var(--md-dur-short) var(--md-spring-effects), color var(--md-dur-short) var(--md-spring-effects);
 }
 
 .aar-replay-event:hover {
-  border-color: var(--theme-accent);
-  color: #ffffff;
-  transform: translateY(-1px);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
 }
 
 .aar-replay-no-events {
-  color: #8494ab;
-  font: 0.60rem var(--font-dotdigital);
+  color: var(--md-on-surface-muted);
+  font: 0.66rem var(--font-mono);
 }
 
-.aar-report-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  min-width: 0;
-}
-
-.aar-report-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
-  width: 100%;
-  min-width: 0;
-}
-
-.aar-report-card {
-  background: var(--md-surface-2);
-  border: 1px solid var(--md-card-border);
-  border-radius: 16px;
-  padding: 12px 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-  overflow: clip;
-  box-shadow: var(--md-card-shadow);
-}
-
-.aar-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--md-outline-variant);
-  padding-bottom: 6px;
-  margin-bottom: 4px;
-}
-
-.aar-card-title {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.5px;
-  font-family: var(--font-aeonikpro), var(--font-untitled-sans);
-}
-
-.aar-card-badge {
-  font-size: 0.58rem;
-  font-weight: 700;
-  font-family: var(--font-dotdigital);
-  padding: 2px 8px;
-  border-radius: var(--md-shape-full);
-  background: var(--md-secondary-container);
-  color: var(--md-on-secondary-container);
-  border: none;
-  letter-spacing: 0.4px;
-}
-
-.aar-card-badge.highlight {
-  color: var(--md-on-primary-container);
-  background: var(--md-primary-container);
-  border: none;
-}
-
-.aar-metrics-table {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.aar-metric-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2px 8px;
-  min-width: 0;
-  font-size: 0.65rem;
-  font-family: var(--font-dotdigital);
-  padding: 2px 0;
-}
-
-.aar-metric-row span {
-  color: #94a3b8;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  min-width: 0;
-}
-
-.aar-metric-row b {
-  font-weight: 700;
-  font-family: var(--font-dotdigital);
-  letter-spacing: 0.3px;
-  min-width: 0;
-  text-align: right;
-  margin-left: auto;
-}
-
-.aar-score-banner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  min-width: 0;
-  background: var(--jewel-green-bg);
-  border: none;
-  border-radius: 18px;
-  padding: 14px 20px;
-}
-
-.aar-score-banner.defeat { background: var(--jewel-red-bg); }
-
-.aar-score-banner.victory { background: var(--jewel-green-bg); }
-
-.aar-banner-lead {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.aar-banner-status {
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--color-green);
-  font-family: var(--font-aeonikpro), var(--font-untitled-sans);
-  letter-spacing: 0.5px;
-}
-
-.aar-score-banner.defeat .aar-banner-status {
-  color: #f43f5e;
-}
-
-.aar-banner-sub {
-  font-size: 0.62rem;
-  color: #94a3b8;
-  font-family: var(--font-dotdigital);
-}
-
-.aar-banner-score {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-}
-
-.aar-score-num { font-size: 1.55rem; font-weight: 800; color: #ffffff; font-family: var(--font-dotdigital); letter-spacing: 0.6px; }
-
-.aar-score-unit {
-  font-size: 0.72rem;
-  font-weight: 800;
-  font-family: var(--font-dotdigital);
-  color: #ffffff;
-}
-
-@media (max-width: 1024px), (max-height: 550px), (hover: none) and (pointer: coarse) {
+@media (max-width: 720px) {
   .aar-replay-container {
-    grid-column: 1 / -1;
-    padding: 8px 10px;
-    border-radius: 12px;
-    gap: 6px;
-  }
-
-  .aar-replay-heading,
-  .aar-replay-controls {
-    gap: 5px;
-  }
-
-  .aar-replay-status {
-    font-size: 0.52rem;
-  }
-
-  .aar-replay-canvas {
-    height: clamp(135px, 34vh, 200px);
-    height: clamp(135px, 34dvh, 200px);
-    border-radius: 10px;
-  }
-
-  .aar-replay-clock {
-    font-size: 0.54rem;
-  }
-
-  .aar-replay-event {
-    padding: 3px 6px;
-    font-size: 0.52rem;
-  }
-
-  .aar-report-section {
-    gap: 6px;
-  }
-
-  .aar-report-grid {
-    gap: 6px;
-  }
-
-  .aar-report-card {
-    padding: 8px 10px;
-    border-radius: 12px;
-    gap: 4px;
-  }
-
-  .aar-card-head {
-    padding-bottom: 4px;
-    margin-bottom: 2px;
-  }
-
-  .aar-card-title {
-    font-size: 0.64rem;
-  }
-
-  .aar-card-badge {
-    font-size: 0.50rem;
-    padding: 1px 5px;
-  }
-
-  .aar-metrics-table {
-    gap: 2px;
-  }
-
-  .aar-metric-row {
-    font-size: 0.57rem;
-    padding: 1px 0;
-  }
-
-  .aar-score-banner {
-    padding: 8px 12px;
-    border-radius: 12px;
+    padding: 14px 16px;
+    border-radius: var(--md-shape-lg-inc);
     gap: 8px;
   }
 
-  .aar-banner-status {
-    font-size: 0.74rem;
-  }
-
-  .aar-banner-sub {
-    font-size: 0.54rem;
-  }
-
-  .aar-score-num {
-    font-size: 1.15rem;
-  }
-
-  .aar-score-unit {
-    font-size: 0.60rem;
-  }
-}
-
-@media (max-height: 550px) {
   .aar-replay-canvas {
-    height: clamp(120px, 36vh, 165px);
-    height: clamp(120px, 36dvh, 165px);
+    height: clamp(160px, 32dvh, 210px);
   }
-}
 
-@media (max-width: 640px) {
-  .aar-report-grid { grid-template-columns: minmax(0, 1fr); }
-  .aar-replay-controls { flex-wrap: wrap; }
-  .aar-replay-slider { order: 2; flex-basis: 100%; }
-  .aar-replay-clock { margin-left: auto; }
+  .aar-replay-slider {
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  .aar-replay-clock {
+    margin-left: auto;
+    font-size: 0.62rem;
+  }
 }

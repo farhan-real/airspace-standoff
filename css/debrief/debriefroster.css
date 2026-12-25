@@ -1,25 +1,23 @@
-/* AIRSPACE STANDOFF: Debriefing Participating Roster & Table Styles */
+/* css/debrief/debriefroster.css - Flat M3 Expressive participating aircraft table */
 
 .aar-full-roster-box {
-  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
   max-width: 100%;
   overflow: clip;
-  background: var(--md-surface-2);
-  border: 1px solid var(--md-card-border);
-  border-radius: 16px;
-  padding: 12px 15px;
-  box-shadow: var(--md-card-shadow);
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-xl);
+  padding: 18px 20px;
 }
 
 .aar-roster-toggle-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
   width: 100%;
 }
@@ -28,10 +26,12 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  max-height: 180px;
+  max-height: 280px;
   overflow-y: auto;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container);
 }
 
 .aar-roster-content.hidden {
@@ -42,80 +42,83 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.66rem;
-  font-family: var(--font-untitled-sans);
+  font-size: 0.72rem;
+  font-family: var(--font-sans);
 }
 
-.debrief-table thead { position: sticky; top: 0; z-index: 2; background: var(--md-surface-3); }
+.debrief-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--md-surface-container-high);
+}
 
 .debrief-table th {
   text-align: left;
-  padding: 6px 7px;
+  padding: 9px 10px;
   background: transparent;
-  color: var(--color-ice-highlight);
-  font-family: var(--font-dotdigital);
-  font-size: 0.60rem;
+  color: var(--md-on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.4);
+  letter-spacing: 0.04em;
+  border: none;
   white-space: nowrap;
 }
 
 .debrief-table td {
-  padding: 5px 7px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  color: var(--color-moon-mist);
+  padding: 8px 10px;
+  border: none;
+  color: var(--md-on-surface-variant);
   white-space: nowrap;
-  transition: background-color 0.14s ease;
+  transition: background-color var(--md-dur-short) var(--md-spring-effects);
 }
 
 .debrief-table tr.team-blue td {
-  background: rgba(56, 189, 248, 0.08);
+  background: color-mix(in srgb, var(--md-primary-container) 22%, transparent);
 }
 
 .debrief-table tr.team-red td {
-  background: rgba(244, 63, 94, 0.09);
+  background: color-mix(in srgb, var(--md-error-container) 24%, transparent);
 }
 
 .debrief-table tr.team-blue.top-scoring-row td {
-  background: rgba(56, 189, 248, 0.18) !important;
+  background: color-mix(in srgb, var(--md-primary-container) 48%, transparent);
 }
 
 .debrief-table tr.team-red.top-scoring-row td {
-  background: rgba(244, 63, 94, 0.20) !important;
+  background: color-mix(in srgb, var(--md-error-container) 50%, transparent);
 }
 
-.debrief-table tbody tr.team-blue:hover td,
-.debrief-table tr.team-blue:hover td {
-  background: rgba(56, 189, 248, 0.22) !important;
+.debrief-table tbody tr.team-blue:hover td {
+  background: color-mix(in srgb, var(--md-primary-container) 56%, transparent);
 }
 
-.debrief-table tbody tr.team-red:hover td,
-.debrief-table tr.team-red:hover td {
-  background: rgba(244, 63, 94, 0.22) !important;
+.debrief-table tbody tr.team-red:hover td {
+  background: color-mix(in srgb, var(--md-error-container) 56%, transparent);
 }
 
-@media (max-width: 1024px), (max-height: 550px), (hover: none) and (pointer: coarse) {
+@media (max-width: 720px) {
   .aar-full-roster-box {
-    padding: 8px 10px;
-    border-radius: 12px;
-    gap: 6px;
+    padding: 14px 16px;
+    border-radius: var(--md-shape-lg-inc);
+    gap: 8px;
   }
 
   .aar-roster-content {
-    max-height: 150px;
+    max-height: 220px;
   }
 
   .debrief-table {
-    font-size: 0.58rem;
+    font-size: 0.64rem;
   }
 
   .debrief-table th {
-    padding: 4px 6px;
-    font-size: 0.52rem;
+    padding: 7px 8px;
+    font-size: 0.56rem;
   }
 
   .debrief-table td {
-    padding: 4px 6px;
+    padding: 6px 8px;
   }
 }

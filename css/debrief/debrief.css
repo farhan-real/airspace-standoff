@@ -1,100 +1,17 @@
-/* AIRSPACE STANDOFF: Mission Debrief and After Action Report with 3D Depth */
-
-.game-over-dialog {
-  background: var(--md-modal-bg);
-  border: 1px solid var(--md-outline);
-  border-radius: var(--radius-modal);
-  width: 95vw;
-  max-width: 1120px;
-  height: 92vh;
-  height: 92dvh;
-  max-height: 92vh;
-  max-height: 92dvh;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.90);
-  font-family: var(--font-untitled-sans);
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-.after-action-header {
-  padding: 13px 20px;
-  background: var(--md-modal-bg);
-  border-bottom: 1px solid var(--md-outline-subtle);
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.after-action-header h2 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  font-family: var(--font-aeonikpro);
-}
-
-.after-action-subtitle {
-  font-size: 0.64rem;
-  color: var(--color-moon-mist);
-  font-weight: 600;
-}
-
-.after-action-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  min-width: 0;
-  width: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  padding: 14px 18px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-auto-rows: max-content;
-  align-content: start;
-  gap: 12px;
-  box-sizing: border-box;
-}
-
-.after-action-body > * {
-  min-width: 0;
-  max-width: 100%;
-}
-
-#game-over-stats {
-  order: -1;
-  grid-column: 1 / -1;
-}
-
-.after-action-footer {
-  flex-shrink: 0;
-  min-width: 0;
-  background: var(--md-modal-bg);
-  border-top: 1px solid var(--md-outline-subtle);
-  padding: 11px 20px;
-}
+/* css/debrief/debrief.css - Flat M3 Expressive podium and fleet power card styles */
 
 .ace-podium-section,
 .aar-fleet-power-box {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
   max-width: 100%;
   overflow: clip;
-  background: var(--md-surface-2);
-  border: 1px solid var(--md-card-border);
-  border-radius: 16px;
-  padding: 12px 15px;
-  box-shadow: var(--md-card-shadow);
-}
-
-.ace-podium-section {
-  grid-column: 1 / -1;
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-xl);
+  padding: 18px 20px;
 }
 
 .aar-fleet-power-box .inspection-graph-canvas-wrap {
@@ -102,6 +19,8 @@
   min-width: 0;
   flex-shrink: 0;
   overflow: hidden;
+  border: none;
+  border-radius: var(--md-shape-lg);
 }
 
 .aar-fleet-power-box canvas {
@@ -111,65 +30,81 @@
 }
 
 .aar-fleet-power-box .inspection-graph-canvas {
-  height: 185px;
+  height: clamp(190px, 28dvh, 270px);
 }
 
 .ace-podium-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
   min-width: 0;
 }
 
 .ace-card {
-  background: var(--md-well);
+  background: var(--md-surface-container);
   border: none;
-  border-radius: 14px;
-  padding: 9px 11px;
+  border-radius: var(--md-shape-lg-inc);
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   position: relative;
   min-width: 0;
 }
 
-.ace-card.team-blue { background: #131c2b !important; border: none !important; }
+.ace-card.team-blue {
+  background: color-mix(in srgb, var(--md-primary-container) 48%, var(--md-surface-container));
+}
 
-.ace-card.team-blue.rank-1 { border: 1.5px solid var(--color-amber) !important; background: var(--jewel-amber-bg) !important; }
+.ace-card.team-blue.rank-1 {
+  background: color-mix(in srgb, var(--md-primary-container) 82%, var(--md-surface-container));
+}
 
-.ace-card.team-blue.rank-2 { border: none !important; background: var(--md-primary-container) !important; }
+.ace-card.team-blue.rank-2 {
+  background: color-mix(in srgb, var(--md-secondary-container) 56%, var(--md-surface-container));
+}
 
-.ace-card.team-blue.rank-3 { border: none !important; background: var(--md-surface-3) !important; }
+.ace-card.team-red {
+  background: color-mix(in srgb, var(--md-error-container) 50%, var(--md-surface-container));
+}
 
-.ace-card.team-red { background: #261217 !important; border: none !important; }
+.ace-card.team-red.rank-1 {
+  background: color-mix(in srgb, var(--md-error-container) 84%, var(--md-surface-container));
+}
 
-.ace-card.team-red.rank-1 { border: 1.5px solid var(--color-amber) !important; background: var(--jewel-amber-bg) !important; }
-
-.ace-card.team-red.rank-2 { border: none !important; background: var(--jewel-red-bg) !important; }
-
-.ace-card.team-red.rank-3 { border: none !important; background: var(--md-surface-3) !important; }
+.ace-card.team-red.rank-2 {
+  background: color-mix(in srgb, var(--md-error-container) 64%, var(--md-surface-container));
+}
 
 .ace-team-badge {
-  font-size: 0.54rem;
-  font-family: var(--font-dotdigital);
+  font-size: 0.58rem;
+  font-family: var(--font-mono);
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: var(--radius-badge);
+  padding: 2px 8px;
+  border-radius: var(--md-shape-full);
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.04em;
   flex-shrink: 0;
   white-space: nowrap;
 }
 
-.ace-team-badge.blue { background: var(--md-primary-container); border: none; color: var(--md-on-primary-container); }
+.ace-team-badge.blue {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
 
-.ace-team-badge.red { background: var(--jewel-red-bg); border: none; color: #ffd8de; }
+.ace-team-badge.red {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
 
 .ace-rank-title {
   font-size: 0.62rem;
+  font-family: var(--font-mono);
   font-weight: 700;
+  color: var(--md-on-surface-variant);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -178,20 +113,20 @@
 }
 
 .ace-callsign {
-  font-size: 0.88rem;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
   font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.ace-card.team-blue .ace-callsign { color: var(--color-cyan); }
-
-.ace-card.team-red .ace-callsign { color: var(--color-red); }
+.ace-card.team-blue .ace-callsign { color: var(--md-primary); }
+.ace-card.team-red .ace-callsign { color: var(--md-error); }
 
 .ace-sub {
-  font-size: 0.62rem;
-  color: var(--color-moon-mist);
+  font-size: 0.70rem;
+  color: var(--md-on-surface-variant);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -201,162 +136,34 @@
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 3px 8px;
-  font-size: 0.65rem;
-  border-top: 1px solid var(--glass-border);
-  padding-top: 4px;
-  margin-top: 2px;
-  font-family: var(--font-dotdigital);
+  gap: 4px 10px;
+  font-size: 0.66rem;
+  font-family: var(--font-mono);
+  color: var(--md-on-surface-variant);
+  background: var(--md-surface-container-lowest);
+  border: none;
+  border-radius: var(--md-shape-md);
+  padding: 7px 10px;
+  margin-top: auto;
 }
 
-.ace-card.team-red .ace-stats {
-  border-top-color: rgba(244, 63, 94, 0.35);
-  color: #fecdd3;
-}
+.ace-stats b { color: var(--md-on-surface); }
 
-.ace-card.team-blue .ace-stats {
-  border-top-color: rgba(56, 189, 248, 0.35);
-  color: #bae6fd;
-}
-
-html.safe-zone-on #game-over-modal,
-body.safe-zone-on #game-over-modal {
-  padding-top: max(6px, var(--safe-top, 0px));
-  padding-right: max(6px, var(--safe-right, 0px));
-  padding-bottom: max(6px, var(--safe-bottom, 0px));
-  padding-left: max(6px, var(--safe-left, 0px));
-}
-
-@media (max-width: 1024px), (max-height: 550px), (hover: none) and (pointer: coarse) {
-  #game-over-modal {
-    padding: 4px;
-  }
-
-  .game-over-dialog {
-    width: 100%;
-    height: 100%;
-    max-height: 100%;
-    border-radius: 12px;
-  }
-
-  .after-action-header {
-    padding: 6px 12px;
-    gap: 2px;
-  }
-
-  .after-action-header h2 {
-    font-size: 0.82rem;
-  }
-
-  .after-action-subtitle {
-    font-size: 0.56rem;
-  }
-
-  .after-action-body {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 8px 10px;
+@media (max-width: 720px) {
+  .ace-podium-section,
+  .aar-fleet-power-box {
+    padding: 14px 16px;
+    border-radius: var(--md-shape-lg-inc);
     gap: 8px;
   }
 
-  .ace-podium-section,
-  .aar-fleet-power-box {
-    grid-column: 1 / -1;
-    padding: 8px 10px;
-    border-radius: 12px;
-    gap: 6px;
-  }
-
   .aar-fleet-power-box .inspection-graph-canvas {
-    height: 145px;
-  }
-
-  .game-over-dialog .strip-subhead {
-    font-size: 0.54rem;
-    padding: 2px 0;
-  }
-
-  .game-over-dialog .hud-btn.small {
-    height: 26px;
-    min-height: 26px;
-    padding: 2px 8px;
-    font-size: 0.58rem;
-  }
-
-  .ace-podium-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
-    gap: 6px;
+    height: 165px;
   }
 
   .ace-card {
-    padding: 6px 8px;
-    border-radius: 10px;
-    gap: 2px;
-  }
-
-  .ace-rank-title {
-    font-size: 0.54rem;
-  }
-
-  .ace-team-badge {
-    font-size: 0.48rem;
-    padding: 1px 5px;
-  }
-
-  .ace-callsign {
-    font-size: 0.74rem;
-  }
-
-  .ace-sub {
-    font-size: 0.54rem;
-  }
-
-  .ace-stats {
-    font-size: 0.56rem;
-    padding-top: 3px;
-    margin-top: 1px;
-  }
-
-  .after-action-footer {
-    padding: 6px 10px;
-  }
-
-  .after-action-footer .scramble-btn {
-    height: 32px;
-    padding: 4px 12px;
-    font-size: 0.70rem;
-  }
-}
-
-@media (max-height: 550px) {
-  .after-action-header {
-    padding: 5px 10px;
-    gap: 1px;
-  }
-
-  .after-action-header h2 {
-    font-size: 0.78rem;
-  }
-
-  .after-action-subtitle {
-    font-size: 0.54rem;
-  }
-
-  .after-action-body {
-    padding: 6px 8px;
-    gap: 6px;
-  }
-
-  .aar-fleet-power-box .inspection-graph-canvas {
-    height: 140px;
-  }
-
-  .after-action-footer {
-    padding: 5px 10px;
-  }
-
-  .after-action-footer .scramble-btn {
-    height: 30px;
-    font-size: 0.68rem;
+    padding: 12px 14px;
+    border-radius: var(--md-shape-lg);
   }
 }
 
