@@ -1,6 +1,6 @@
 /* Service worker for offline caching (network-first on localhost and LAN dev) */
 
-const CACHE_NAME = 'airspace-standoff-app-v34';
+const CACHE_NAME = 'airspace-standoff-app-v35';
 const CACHE_PREFIX = 'airspace-standoff-app-';
 const FONT_CACHE = 'airspace-standoff-fonts-v1';
 const MANIFEST_KEY = './__as_manifest__';

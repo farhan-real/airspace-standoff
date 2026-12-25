@@ -81,10 +81,10 @@
 
   /* Compact bottom nav bar */
   .nav-rail { padding: 3px 4px calc(3px + env(safe-area-inset-bottom, 0px)); }
-  .nav-dest { min-width: 36px; font-size: 0.68rem; gap: 1px; }
-  .nav-indicator { width: 28px; height: 19px; }
-  .nav-indicator svg { width: 16px; height: 16px; }
-  .nav-start-btn { width: auto; min-height: 28px; padding: 0 9px; font-size: 0.72rem; margin-top: 0; }
+  .nav-dest { min-width: 38px; font-size: 0.68rem; gap: 1px; }
+  .nav-indicator { width: 34px; height: 24px; }
+  .nav-indicator svg { width: 20px; height: 20px; }
+  .nav-start-btn { width: auto; min-height: 30px; padding: 0 9px; font-size: 0.72rem; margin-top: 0; }
 
   /* Compact combat HUD controls */
   .time-btn,
