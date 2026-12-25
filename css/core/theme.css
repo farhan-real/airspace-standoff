@@ -33,7 +33,7 @@
   --md-card-border: transparent;
   --md-card-shadow: none;
 
-  /* Default Theme: Expressive (Cobalt Sky / Orchid Lavender / Rose Coral) */
+  /* Default Theme: Expressive (Cobalt Sky / Orchid Lavender / Seafoam Teal) */
   --md-primary: #8ab4ff;
   --md-on-primary: #06204d;
   --md-primary-container: #163366;
@@ -50,13 +50,13 @@
   --md-secondary-fixed-dim: #cbb5ff;
   --md-on-secondary-fixed: #1b0d3d;
 
-  --md-tertiary: #ff9ec2;
-  --md-on-tertiary: #52102c;
-  --md-tertiary-container: #521b36;
-  --md-on-tertiary-container: #ffd9e7;
-  --md-tertiary-fixed: #ffd9e7;
-  --md-tertiary-fixed-dim: #ff9ec2;
-  --md-on-tertiary-fixed: #36081c;
+  --md-tertiary: #6de0cc;
+  --md-on-tertiary: #003830;
+  --md-tertiary-container: #0f4038;
+  --md-on-tertiary-container: #b8f5e9;
+  --md-tertiary-fixed: #b8f5e9;
+  --md-tertiary-fixed-dim: #6de0cc;
+  --md-on-tertiary-fixed: #00211c;
 
   /* Error & Destructive */
   --md-error: #ff8593;
@@ -113,7 +113,7 @@
   --color-blue: #8ab4ff;
   --color-red: #ff6b81;
   --color-green: #6be09d;
-  --color-amber: #ff9ec2;
+  --color-amber: var(--md-tertiary);
   --color-orange: #ff997a;
   --color-purple: #c7adff;
   --color-magenta: #ff94c8;

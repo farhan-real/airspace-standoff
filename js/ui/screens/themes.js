@@ -7,9 +7,9 @@ class UiThemes {
   static _globalBound = false;
 
   static THEMES = [
-    { id: 'expressive', label: 'Expressive', tone: 'Cobalt · Orchid · Rose', swatches: ['#8ab4ff', '#cbb5ff', '#ff9ec2'] },
+    { id: 'expressive', label: 'Expressive', tone: 'Cobalt · Orchid · Teal', swatches: ['#8ab4ff', '#cbb5ff', '#6de0cc'] },
     { id: 'tonalspot', label: 'Tonal Spot', tone: 'Glacial · Slate · Aqua', swatches: ['#8ec8ff', '#a7bce8', '#78dde8'] },
-    { id: 'vibrant', label: 'Vibrant', tone: 'Violet · Cyan · Berry', swatches: ['#c89eff', '#66ddff', '#ff8cb6'] },
+    { id: 'vibrant', label: 'Vibrant', tone: 'Violet · Cyan · Mint', swatches: ['#c89eff', '#66ddff', '#6ff2c5'] },
     { id: 'crimson', label: 'Crimson Night', tone: 'Coral · Cobalt · Plum', swatches: ['#ff8e9e', '#9ab8ff', '#d6a6ff'] },
     { id: 'phosphor', label: 'Radar Teal', tone: 'Teal · Sky · Iris', swatches: ['#6ce8cf', '#8ec5fc', '#b6b3ff'] }
   ];
