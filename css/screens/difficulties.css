@@ -33,7 +33,7 @@
 .diff-step-btn:hover { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
 
 .diff-step-btn.active {
-  background: color-mix(in srgb, var(--step-col, var(--md-tertiary)) 24%, var(--md-surface-container-highest));
+  background: color-mix(in oklab, var(--step-col, var(--md-tertiary)) 22%, var(--md-surface-container-highest));
   color: var(--step-col, var(--md-tertiary));
 }
 
@@ -165,7 +165,7 @@
 }
 
 .doctrine-card.selected .doctrine-card-desc {
-  color: color-mix(in srgb, var(--md-on-secondary-container) 86%, transparent);
+  color: color-mix(in oklab, var(--md-on-secondary-container) 86%, transparent);
 }
 
 .doctrine-mods {
