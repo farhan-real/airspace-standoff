@@ -1,0 +1,237 @@
+/* css/screens/configurepanel.css - New wide M3 Expressive aircraft loadout panel styles */
+
+.cfgp-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 12px;
+}
+
+.cfgp-hero {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cfgp-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cfgp-id-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cfgp-callsign-btn {
+  border: none;
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--md-shape-full);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cfgp-model {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.cfgp-hero-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cfgp-cost {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.cfgp-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(150px, 1.4fr);
+  gap: 8px;
+}
+
+.cfgp-stat {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-md);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cfgp-stat > span {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  color: var(--md-on-surface-variant);
+  letter-spacing: 0.04em;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.cfgp-stat .dual-val,
+.cfgp-stat > b {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cfgp-stat.load { justify-content: center; gap: 6px; }
+
+.cfgp-columns {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.92fr) minmax(0, 1.15fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.cfgp-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cfgp-card {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cfgp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.90rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.cfgp-gun-dd,
+.cfgp-gun-dd .custom-dropdown { width: 100%; }
+.cfgp-gun-dd .custom-dropdown-trigger { width: 100%; justify-content: space-between; }
+
+.cfgp-gun-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--md-on-surface-variant);
+}
+
+.cfgp-sockets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cfgp-socket {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-md);
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: none;
+  color: var(--md-on-surface);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+}
+
+.cfgp-socket.empty {
+  justify-content: center;
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface-variant);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cfgp-socket.empty:hover {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.cfgp-socket-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cfgp-socket-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cfgp-socket-acts,
+.cfgp-mount-acts {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cfgp-store-btn {
+  border: none;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cfgp-store-btn:hover { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.cfgp-store-btn.danger { background: var(--md-error-container); color: var(--md-on-error-container); }
+
+@media (max-width: 1200px) {
+  .cfgp-stats-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cfgp-stat.load { grid-column: 1 / -1; }
+  .cfgp-columns { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .cfgp-stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
