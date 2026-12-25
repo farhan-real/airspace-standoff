@@ -36,7 +36,6 @@ class OrdnanceCards {
     const mounted = HangarStorage.getMountedCount(game, 'weapon', wpn.id);
     const cost = Number(wpn.cost || 0);
     const canBuy1 = game.budgetRemaining >= cost - 1e-6;
-    const canBuy4 = game.budgetRemaining >= cost * 4 - 1e-6;
     const ratings = ['Type S', 'Type M', 'Type H', 'Type X'];
     const pylonBad = activeSpec && ratings.indexOf(wpn.minRating) > ratings.indexOf(activeSpec.maxPylonRating);
     const frameBad = activeSpec && wpn.allowedAirframes && !wpn.allowedAirframes.includes(activeSpec.id);
@@ -118,7 +117,6 @@ class OrdnanceCards {
         <div class="ord-card-actions">
           <button type="button" class="spec-inspect-btn" data-inspect-type="weapon" data-inspect-id="${wpn.id}">Specs</button>
           ${stored > 0 ? `<button type="button" class="m3-btn-tonal neutral m3-btn-sm" data-ord-sell="weapon:${wpn.id}:1">-1</button>` : ''}
-          <button type="button" class="m3-btn-tonal m3-btn-sm" data-ord-buy="weapon:${wpn.id}:4" ${canBuy4 ? '' : 'disabled'}>+4</button>
           <button type="button" class="m3-btn-primary m3-btn-sm ord-buy-one" data-ord-buy="weapon:${wpn.id}:1" ${canBuy1 ? '' : 'disabled'}>Buy $${cost.toFixed(1)}M</button>
         </div>
       </article>`;
