@@ -117,7 +117,8 @@ class StoredInventoryPane {
         ${miniBar}
         <div class="stored-card-acts">
           <button type="button" class="spec-inspect-btn small" data-inspect-type="${entry.type}" data-inspect-id="${entry.id}">Specs</button>
-          <button type="button" class="cfgp-store-btn danger" data-st-del="${entry.type}:${entry.id}" title="Delete from storage and refund">Delete</button>
+          ${entry.qty > 1 ? `<button type="button" class="cfgp-store-btn" data-st-sell="${entry.type}:${entry.id}" title="Sell 1 from storage and refund">-1</button>` : ''}
+          <button type="button" class="cfgp-store-btn danger" data-st-del-all="${entry.type}:${entry.id}" title="Delete from storage and refund">${entry.qty > 1 ? 'Del All' : 'Delete'}</button>
           <button type="button" class="m3-btn-primary m3-btn-sm stored-equip-btn" data-st-eq="${entry.type}:${entry.id}" ${fitOk && activeSpec ? '' : 'disabled'}>${!fitOk ? 'No fit' : `Equip #${activeIdx + 1}`}</button>
         </div>
       </div>`;
@@ -186,12 +187,20 @@ class StoredInventoryPane {
         this.render(host, pm, controller);
       };
     });
-    host.querySelectorAll('[data-st-del]').forEach(b => {
+    host.querySelectorAll('[data-st-sell]').forEach(b => {
       b.onclick = () => {
-        const [type, id] = b.dataset.stDel.split(':');
-        const have = HangarStorage.getCount(game, type, id);
-        if (have <= 0) return;
+        const [type, id] = b.dataset.stSell.split(':');
+        if (HangarStorage.getCount(game, type, id) <= 0) return;
         HangarStorage.sell(game, type, id, 1);
+        pm.updateUI();
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
+    });
+    host.querySelectorAll('[data-st-del-all]').forEach(b => {
+      b.onclick = () => {
+        const [type, id] = b.dataset.stDelAll.split(':');
+        if (HangarStorage.getCount(game, type, id) <= 0) return;
+        HangarStorage.deleteAll(game, type, id);
         pm.updateUI();
         if (typeof AudioSys !== 'undefined') AudioSys.playClick();
       };
