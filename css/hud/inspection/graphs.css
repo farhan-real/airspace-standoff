@@ -21,7 +21,7 @@
 
 .inspection-graph-title {
   color: var(--md-secondary);
-  font: 700 0.66rem var(--font-display);
+  font: 700 0.81rem var(--font-display);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   margin: 0;
@@ -41,7 +41,7 @@
   border: none;
   border-radius: var(--md-shape-full);
   color: var(--md-on-surface);
-  font: 600 0.64rem var(--font-sans);
+  font: 600 0.78rem var(--font-sans);
   padding: 5px 26px 5px 12px;
   outline: none;
   cursor: pointer;
@@ -90,7 +90,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font: 600 0.58rem var(--font-mono);
+  font: 600 0.74rem var(--font-mono);
   color: var(--md-on-surface-variant);
   flex-wrap: wrap;
   gap: 4px;
@@ -112,7 +112,7 @@
   padding: 5px 8px;
   border-radius: var(--md-shape-sm);
   background: var(--md-surface-container);
-  font: 600 0.56rem var(--font-mono);
+  font: 600 0.74rem var(--font-mono);
 }
 
 .threat-radar-row.locked {

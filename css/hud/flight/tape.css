@@ -35,7 +35,7 @@ body.safe-zone-on .radar-flight-hud {
 }
 
 .rfh-label {
-  font-size: 0.52rem;
+  font-size: 0.70rem;
   color: var(--md-on-surface-variant);
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -56,7 +56,7 @@ body.safe-zone-on .radar-flight-hud {
 }
 
 .rfh-arrow { font-size: 0.72rem; font-weight: 700; }
-.rfh-sub { font-size: 0.56rem; color: var(--md-primary); font-weight: 700; }
+.rfh-sub { font-size: 0.74rem; color: var(--md-primary); font-weight: 700; }
 
 .rfh-alt,
 .rfh-speed {
@@ -100,7 +100,7 @@ body.safe-zone-on .radar-flight-hud {
 }
 
 .rfh-hp-pill {
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: var(--md-shape-full);
@@ -110,7 +110,7 @@ body.safe-zone-on .radar-flight-hud {
 }
 
 .rfh-model {
-  font-size: 0.54rem;
+  font-size: 0.70rem;
   color: var(--md-on-surface-variant);
   font-weight: 600;
   overflow: hidden;
@@ -139,7 +139,7 @@ body.safe-zone-on .radar-flight-hud {
 }
 
 .rfh-pill {
-  font-size: 0.52rem;
+  font-size: 0.70rem;
   padding: 2px 8px;
   border-radius: var(--md-shape-full);
   background: var(--md-surface-container-high);

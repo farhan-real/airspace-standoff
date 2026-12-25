@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.81rem;
   color: var(--md-on-surface-variant);
   text-transform: uppercase;
 }
@@ -51,7 +51,7 @@
 
 .cfgp-mount-info { flex: 1 1 auto; min-width: 0; }
 .cfgp-mount-name { font-size: 0.78rem; font-weight: 700; color: var(--md-on-surface); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cfgp-mount-meta { font-family: var(--font-mono); font-size: 0.62rem; color: var(--md-on-surface-variant); margin-top: 1px; }
+.cfgp-mount-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--md-on-surface-variant); margin-top: 1px; }
 .cfgp-seeker { color: var(--md-secondary); }
 
 .cfgp-empty-bay {

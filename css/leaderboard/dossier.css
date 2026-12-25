@@ -51,7 +51,7 @@
 
 .dossier-score-unit {
   color: var(--stat-tier-2);
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.8px;
   font-family: var(--font-dotdigital);
@@ -97,7 +97,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.63rem;
+  font-size: 0.78rem;
   color: var(--color-moon-mist);
   padding: 2px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
@@ -165,7 +165,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   font-weight: 700;
 }
 
@@ -178,7 +178,7 @@
 }
 
 .dossier-podium-sub {
-  font-size: 0.54rem;
+  font-size: 0.70rem;
   color: var(--color-moon-mist);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -189,7 +189,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   border-top: 1px solid var(--glass-border);
   padding-top: 3px;
   margin-top: 2px;
@@ -241,7 +241,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.65rem;
+  font-size: 0.81rem;
   padding: 5px 9px;
   border-radius: 10px;
   background: var(--md-surface-2);

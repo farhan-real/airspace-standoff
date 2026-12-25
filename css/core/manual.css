@@ -104,7 +104,7 @@
 }
 
 .manual-search-count {
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   font-family: var(--font-dotdigital);
   color: var(--color-frost-glow);
   font-weight: 600;
@@ -117,7 +117,7 @@
   border: none;
   color: var(--color-frost-glow);
   font-family: var(--font-dotdigital);
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   font-weight: 700;
   height: 26px;
   min-width: 26px;
@@ -185,7 +185,7 @@ mark.manual-search-hl.current { background: var(--md-tertiary-container); color:
   border: none;
   color: var(--color-moon-mist);
   font-family: var(--font-untitled-sans);
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   font-weight: 600;
   padding: 7px 12px;
   border-radius: 12px;
@@ -269,7 +269,7 @@ mark.manual-search-hl.current { background: var(--md-tertiary-container); color:
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
   font-family: var(--font-dotdigital);
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   padding: 3px 10px;
@@ -283,7 +283,7 @@ mark.manual-search-hl.current { background: var(--md-tertiary-container); color:
 }
 
 .manual-classified-badge, .manual-ref-badge {
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
   letter-spacing: 0.6px;
@@ -428,7 +428,7 @@ mark.manual-search-hl.current { background: var(--md-tertiary-container); color:
   background: transparent;
   color: var(--md-on-primary-container);
   font-family: var(--font-dotdigital);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 700;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   letter-spacing: 0.4px;
@@ -479,7 +479,7 @@ mark.manual-search-hl.current { background: var(--md-tertiary-container); color:
   padding: 2px 7px;
   color: var(--md-on-primary-container);
   font-family: var(--font-dotdigital);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 

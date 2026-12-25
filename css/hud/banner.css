@@ -36,7 +36,7 @@ body.safe-zone-on .hud-banner {
 .pvp-team-btn {
   border: none;
   font-family: var(--font-sans);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   padding: 4px 11px;
   border-radius: var(--md-shape-full);
@@ -70,7 +70,7 @@ body.safe-zone-on .hud-banner {
 }
 
 .timer-label {
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   color: var(--md-on-surface-variant);
   font-weight: 700;
 }
@@ -97,7 +97,7 @@ body.safe-zone-on .hud-banner {
   border: none;
   color: var(--md-on-surface-variant);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   padding: 3px 9px;
   height: 26px;
@@ -134,9 +134,9 @@ body.safe-zone-on .hud-banner {
   line-height: 1;
 }
 
-.token-label { font-size: 0.50rem; color: var(--md-on-surface-variant); font-weight: 700; }
-.token-digits { font-size: 0.66rem; font-weight: 700; color: var(--stat-tier-2); }
-.token-rate { font-size: 0.50rem; font-weight: 600; color: var(--md-primary); }
+.token-label { font-size: 0.70rem; color: var(--md-on-surface-variant); font-weight: 700; }
+.token-digits { font-size: 0.81rem; font-weight: 700; color: var(--stat-tier-2); }
+.token-rate { font-size: 0.70rem; font-weight: 600; color: var(--md-primary); }
 
 .token-bar-track {
   width: 100%;
@@ -167,7 +167,7 @@ body.safe-zone-on .hud-banner {
 }
 
 .vp-group { display: flex; align-items: baseline; gap: 4px; }
-.vp-tag { font-size: 0.60rem; font-weight: 700; letter-spacing: 0.04em; }
+.vp-tag { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
 .vp-group.ally .vp-tag { color: var(--md-primary); }
 .vp-group.hostile .vp-tag { color: var(--md-error); }
 .vp-value { font-size: 1.04rem; font-weight: 700; color: var(--md-on-surface); }
@@ -180,7 +180,7 @@ body.safe-zone-on .hud-banner {
   border: none;
   color: var(--md-on-surface);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   height: 30px;
   min-width: 30px;
@@ -209,7 +209,7 @@ body.safe-zone-on .hud-banner {
 .top-quick-actions .hud-btn {
   height: 30px;
   min-height: 30px;
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   padding: 0 11px;
 }
 

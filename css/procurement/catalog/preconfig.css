@@ -116,7 +116,7 @@
 .pc-template-name { font-size: 0.88rem; font-weight: 700; color: var(--color-ice-highlight); font-family: var(--font-aeonikpro); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .pc-spec-name {
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   color: var(--color-moon-mist);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -132,7 +132,7 @@
 }
 
 .pc-role-badge {
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
   padding: 2px 6px;
@@ -145,7 +145,7 @@
   box-shadow: none;
 }
 
-.pc-stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 5px; background: var(--md-well); border: none; border-radius: 12px; padding: 6px 8px; font-size: 0.58rem; font-family: var(--font-dotdigital); }
+.pc-stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 5px; background: var(--md-well); border: none; border-radius: 12px; padding: 6px 8px; font-size: 0.74rem; font-family: var(--font-dotdigital); }
 
 .pc-stat-cell {
   display: flex;
@@ -158,7 +158,7 @@
   gap: 3px;
 }
 
-.pc-stat-cell .dual-val { font-size: 0.58rem; }
+.pc-stat-cell .dual-val { font-size: 0.74rem; }
 .pc-stat-cell b:not([class*="stat-tier"]) { color: var(--color-pure-white); }
 
 .pc-loadout-summary { display: flex; flex-direction: column; gap: 3px; background: var(--md-well); border: none; border-radius: 12px; padding: 6px 9px; }
@@ -167,7 +167,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   font-family: var(--font-dotdigital);
   flex-wrap: wrap;
 }
@@ -179,7 +179,7 @@
 }
 
 .pc-item-pill {
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   padding: 2px 5px;
   border-radius: var(--radius-badge);
   font-weight: 700;
@@ -193,7 +193,7 @@
 .pc-item-pill.gun { background: var(--md-tertiary-container); border: none; color: var(--md-on-tertiary-container); }
 
 .pc-desc-box {
-  font-size: 0.68rem;
+  font-size: 0.81rem;
   color: var(--color-moon-mist);
   line-height: 1.4;
   border-left: 2px solid var(--theme-accent);
@@ -210,7 +210,7 @@
 .pc-footer .btn-delete-tpl,
 .pc-footer .btn-deploy-tpl {
   height: 26px;
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   font-family: var(--font-untitled-sans);
   font-weight: 600;
   letter-spacing: 0.3px;

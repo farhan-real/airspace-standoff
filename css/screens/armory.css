@@ -7,7 +7,7 @@
   background: var(--md-tertiary-container);
   color: var(--md-on-tertiary-container);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: var(--md-shape-full);
@@ -53,6 +53,6 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   color: var(--md-on-surface-variant);
 }

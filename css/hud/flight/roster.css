@@ -53,7 +53,7 @@
 }
 
 .score-log-entry {
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-family: var(--font-mono);
   color: var(--md-on-surface-variant);
   display: flex;
@@ -124,12 +124,12 @@
 
 .tcard-model {
   color: var(--md-on-surface-variant);
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   font-weight: 500;
 }
 
 .tcard-hp {
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-family: var(--font-mono);
   color: var(--stat-tier-2);
   font-weight: 700;
@@ -156,7 +156,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 3px 8px;
   width: 100%;
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-family: var(--font-mono);
   background: var(--md-surface-container);
   border-radius: var(--md-shape-sm);
@@ -174,8 +174,8 @@
   color: var(--md-on-surface-variant);
 }
 
-.tcard-metric-cell span { font-size: 0.52rem; font-weight: 700; }
-.tcard-metric-cell b { font-size: 0.58rem; font-weight: 700; color: var(--md-on-surface); }
+.tcard-metric-cell span { font-size: 0.70rem; font-weight: 700; }
+.tcard-metric-cell b { font-size: 0.74rem; font-weight: 700; color: var(--md-on-surface); }
 
 @media (max-width: 1024px) {
   .units-list {
@@ -186,9 +186,9 @@
     flex: 1 1 auto;
   }
   .flight-card { padding: 7px 8px; gap: 4px; }
-  .tcard-callsign { font-size: 0.64rem; }
-  .tcard-model { font-size: 0.52rem; }
-  .tcard-hp { font-size: 0.58rem; }
-  .tcard-metrics { font-size: 0.54rem; padding: 4px 6px; gap: 2px 4px; }
-  .tcard-metric-cell b { font-size: 0.54rem; }
+  .tcard-callsign { font-size: 0.78rem; }
+  .tcard-model { font-size: 0.70rem; }
+  .tcard-hp { font-size: 0.74rem; }
+  .tcard-metrics { font-size: 0.70rem; padding: 4px 6px; gap: 2px 4px; }
+  .tcard-metric-cell b { font-size: 0.70rem; }
 }

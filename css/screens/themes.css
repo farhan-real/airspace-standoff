@@ -44,7 +44,7 @@
 
 .theme-dd-label {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--md-primary);
   text-transform: uppercase;
@@ -148,7 +148,7 @@
 
 .theme-dd-opt-sub {
   font-family: var(--font-mono);
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   opacity: 0.78;
   line-height: 1.2;
   white-space: nowrap;

@@ -73,7 +73,7 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.81rem;
   color: var(--md-on-surface-variant);
 }
 
@@ -96,7 +96,7 @@
 
 .buy-spot-kv span {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   color: var(--md-on-surface-variant);
   text-transform: uppercase;
 }

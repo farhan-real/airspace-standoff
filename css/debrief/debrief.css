@@ -77,7 +77,7 @@
 }
 
 .ace-team-badge {
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-family: var(--font-mono);
   font-weight: 700;
   padding: 2px 8px;
@@ -101,7 +101,7 @@
 }
 
 .ace-rank-title {
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-family: var(--font-mono);
   font-weight: 700;
   color: var(--md-on-surface-variant);
@@ -137,7 +137,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 10px;
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   font-family: var(--font-mono);
   color: var(--md-on-surface-variant);
   background: var(--md-surface-container-lowest);

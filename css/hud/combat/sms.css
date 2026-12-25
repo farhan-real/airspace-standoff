@@ -17,7 +17,7 @@
 .target-solution-box.no-target {
   background: var(--md-surface-container-low);
   color: var(--md-on-surface-muted);
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   text-align: center;
 }
 
@@ -55,7 +55,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3px 6px;
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   color: var(--md-on-surface-variant);
 }
 
@@ -99,7 +99,7 @@
 .autocannon-auto-badge {
   display: flex;
   justify-content: space-between;
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   font-family: var(--font-mono);
   color: var(--md-on-surface-variant);
 }
@@ -113,7 +113,7 @@
 }
 
 .pylon-station-tag {
-  font-size: 0.52rem;
+  font-size: 0.70rem;
   font-family: var(--font-mono);
   font-weight: 700;
   padding: 2px 7px;
@@ -166,21 +166,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   color: var(--md-on-surface-variant);
   width: 100%;
   gap: 4px;
 }
 
 .pylon-sub-row {
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-family: var(--font-mono);
 }
 
 .pylon-ammo-counter {
   color: var(--stat-tier-2);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -211,7 +211,7 @@
   background: var(--md-primary-container);
   border: none;
   color: var(--md-on-primary-container);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   font-family: var(--font-sans);
   padding: 6px 12px;

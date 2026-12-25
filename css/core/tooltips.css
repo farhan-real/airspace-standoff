@@ -9,7 +9,7 @@
   padding: 12px 14px;
   color: var(--color-ice-highlight);
   font-family: var(--font-untitled-sans);
-  font-size: 0.66rem;
+  font-size: 0.81rem;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58);
   width: 280px;
   min-width: 240px;
@@ -38,7 +38,7 @@ body.has-touch .hud-tooltip-box.touch-pinned {
 body.has-touch .tt-touch-close-bar { display: flex; }
 
 .tt-touch-title {
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   color: var(--color-cyan);
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -49,7 +49,7 @@ body.has-touch .tt-touch-close-bar { display: flex; }
   border: none;
   color: #ffd8de;
   font-family: var(--font-untitled-sans);
-  font-size: 0.58rem;
+  font-size: 0.74rem;
   font-weight: 600;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
@@ -82,13 +82,13 @@ body.has-touch .tt-touch-close-bar { display: flex; }
   border-bottom: none;
   padding-bottom: 4px;
   margin-bottom: 8px;
-  font-size: 0.60rem;
+  font-size: 0.78rem;
 }
 
 .tt-role-text { color: var(--color-moon-mist); font-weight: 500; }
 
 .tt-badge {
-  font-size: 0.56rem;
+  font-size: 0.74rem;
   padding: 2px 6px;
   border-radius: var(--radius-badge);
   font-weight: 700;
@@ -120,7 +120,7 @@ body.has-touch .tt-touch-close-bar { display: flex; }
   margin-bottom: 6px;
 }
 
-.tt-cell { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--color-moon-mist); }
+.tt-cell { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--color-moon-mist); }
 .tt-cell b { font-family: var(--font-dotdigital); font-weight: 700; color: #ffffff; }
 
 .tt-trait-pill {
@@ -128,7 +128,7 @@ body.has-touch .tt-touch-close-bar { display: flex; }
   border: none;
   border-radius: 10px;
   padding: 6px 9px;
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   color: var(--md-on-primary-container);
   margin-bottom: 4px;
   line-height: 1.4;
@@ -139,13 +139,13 @@ body.has-touch .tt-touch-close-bar { display: flex; }
   border: none;
   border-radius: 10px;
   padding: 6px 9px;
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   color: #ffd8de;
   margin-bottom: 4px;
   line-height: 1.4;
 }
 
-.tt-footer-desc { font-size: 0.64rem; color: var(--color-moon-mist); line-height: 1.45; }
+.tt-footer-desc { font-size: 0.78rem; color: var(--color-moon-mist); line-height: 1.45; }
 
 @media (max-width: 1024px) {
   body.has-touch .hud-tooltip-box.touch-pinned {

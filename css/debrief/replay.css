@@ -29,7 +29,7 @@
 
 .aar-replay-status {
   color: var(--md-on-surface-variant);
-  font: 600 0.62rem var(--font-mono);
+  font: 600 0.78rem var(--font-mono);
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
@@ -106,7 +106,7 @@
 
 .aar-replay-clock {
   color: var(--md-on-surface);
-  font: 700 0.68rem var(--font-mono);
+  font: 700 0.81rem var(--font-mono);
   white-space: nowrap;
 }
 
@@ -134,7 +134,7 @@
   border-radius: var(--md-shape-full);
   background: var(--md-surface-container-high);
   color: var(--md-on-surface-variant);
-  font: 600 0.62rem var(--font-mono);
+  font: 600 0.78rem var(--font-mono);
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
@@ -148,7 +148,7 @@
 
 .aar-replay-no-events {
   color: var(--md-on-surface-muted);
-  font: 0.66rem var(--font-mono);
+  font: 0.81rem var(--font-mono);
 }
 
 @media (max-width: 720px) {
@@ -169,6 +169,6 @@
 
   .aar-replay-clock {
     margin-left: auto;
-    font-size: 0.62rem;
+    font-size: 0.78rem;
   }
 }

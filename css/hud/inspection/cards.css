@@ -10,7 +10,7 @@
 .inspection-card h3 {
   margin: 0 0 6px;
   color: var(--md-secondary);
-  font: 700 0.66rem var(--font-display);
+  font: 700 0.81rem var(--font-display);
   letter-spacing: 0.02em;
   display: flex;
   justify-content: space-between;
@@ -21,7 +21,7 @@
 .inspection-muted {
   margin: 0;
   color: var(--md-on-surface-variant);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   line-height: 1.42;
 }
 
@@ -43,7 +43,7 @@
 
 .inspection-empty span {
   color: var(--md-on-surface-variant);
-  font-size: 0.64rem;
+  font-size: 0.78rem;
 }
 
 .insp-armor-bar {
@@ -89,12 +89,12 @@
 
 .inspection-metric-label {
   color: var(--md-on-surface-variant);
-  font: 700 0.56rem var(--font-mono);
+  font: 700 0.74rem var(--font-mono);
 }
 
 .inspection-metric-value {
   color: var(--md-on-surface);
-  font: 700 0.68rem var(--font-mono);
+  font: 700 0.81rem var(--font-mono);
 }
 
 .inspection-meter {
@@ -120,14 +120,14 @@
   display: block;
   margin-top: 3px;
   color: var(--md-on-surface-muted);
-  font-size: 0.56rem;
+  font-size: 0.74rem;
 }
 
 .inspection-rcs-bar {
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 700 0.64rem var(--font-mono);
+  font: 700 0.78rem var(--font-mono);
   color: var(--md-on-surface-variant);
 }
 
@@ -157,13 +157,13 @@
 }
 
 .inspection-formula-code {
-  font: 600 0.64rem var(--font-mono);
+  font: 600 0.78rem var(--font-mono);
   color: var(--md-primary);
   word-break: break-all;
 }
 
 .inspection-formula-note {
-  font-size: 0.60rem;
+  font-size: 0.78rem;
   color: var(--md-on-surface-variant);
   line-height: 1.32;
 }
@@ -186,7 +186,7 @@
 
 .inspection-probability-head b {
   color: var(--md-on-surface);
-  font: 700 0.68rem var(--font-display);
+  font: 700 0.81rem var(--font-display);
 }
 
 .inspection-probability-value {
