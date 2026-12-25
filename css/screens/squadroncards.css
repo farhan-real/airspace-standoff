@@ -70,8 +70,12 @@
 
 .sq-ov-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+}
+
+.sq-ov-loadbar {
+  height: 6px;
 }
 
 .sq-ov-stat {

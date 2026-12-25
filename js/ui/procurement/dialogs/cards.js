@@ -85,8 +85,8 @@ class PreconfigCardsRenderer {
       ${specialLineHtml}
       <div class="pc-loadout-summary">
         <div class="pc-loadout-line"><span class="pc-tag-label">GUN:</span>${gunHtml}</div>
-        <div class="pc-loadout-line"><span class="pc-tag-label">WEAPONS:</span>${weaponsListHtml || '<span style="color:#64748b;">NONE</span>'}</div>
-        <div class="pc-loadout-line"><span class="pc-tag-label">SYSTEMS:</span>${upgradesListHtml || '<span style="color:#64748b;">NONE</span>'}</div>
+        <div class="pc-loadout-line"><span class="pc-tag-label">WEAPONS:</span>${weaponsListHtml || '<span class="modes-section-hint">NONE</span>'}</div>
+        <div class="pc-loadout-line"><span class="pc-tag-label">SYSTEMS:</span>${upgradesListHtml || '<span class="modes-section-hint">NONE</span>'}</div>
       </div>
       <div class="pc-desc-box">${tpl.desc || spec.desc || ''}</div>
       <div class="pc-footer">

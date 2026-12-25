@@ -3,14 +3,19 @@
  */
 
 class AircraftSpotlight {
-  static buildBarRow(label, valText, pct, comparePct, fillClass = '') {
+  static tierColorVar(tier) {
+    return `var(--stat-tier-${Math.min(5, Math.max(1, tier || 3))})`;
+  }
+
+  static buildBarRow(label, valText, pct, comparePct, tier = 3) {
+    const col = this.tierColorVar(tier);
     const marker = comparePct !== null
       ? `<span class="m3-meter-marker" style="left:${Math.min(100, Math.max(0, comparePct))}%;" title="Current active aircraft"></span>`
       : '';
     return `
       <div class="buy-bar-row">
-        <div class="buy-bar-meta"><span>${label}</span><b>${valText}</b></div>
-        <div class="m3-meter"><div class="m3-meter-fill ${fillClass}" style="width:${Math.min(100, Math.max(4, pct))}%;"></div>${marker}</div>
+        <div class="buy-bar-meta"><span>${label}</span><b style="color:${col};">${valText}</b></div>
+        <div class="m3-meter"><div class="m3-meter-fill" style="width:${Math.min(100, Math.max(4, pct))}%;background:${col};"></div>${marker}</div>
       </div>`;
   }
 
@@ -95,21 +100,21 @@ class AircraftSpotlight {
         <div class="schematic-box"><div class="schematic-svg-wrap">${svg}</div></div>
 
         <div class="buy-spot-bars">
-          ${this.buildBarRow('Sprint Speed', `M ${spec.S_0.toFixed(2)}`, (spec.S_0 / 2.5) * 100, cmp ? (cmp.S_0 / 2.5) * 100 : null)}
-          ${this.buildBarRow('Turn Agility', `${spec.AGI_0.toFixed(2)} (${spec.G_limit}G)`, (spec.AGI_0 / 1.6) * 100, cmp ? (cmp.AGI_0 / 1.6) * 100 : null, 'secondary')}
-          ${this.buildBarRow('Radar Range', `${spec.R_0} km`, (spec.R_0 / 120) * 100, cmp ? (cmp.R_0 / 120) * 100 : null)}
-          ${this.buildBarRow('Stealth (low RCS)', `${spec.sigma_0} m2`, rcsPct(spec.sigma_0), cmp ? rcsPct(cmp.sigma_0) : null, 'tertiary')}
-          ${this.buildBarRow('Hull Armor', `${spec.hp} HP`, (spec.hp / 10) * 100, cmp ? (cmp.hp / 10) * 100 : null, 'secondary')}
-          ${this.buildBarRow('Payload Limit', `${(spec.M_max || 0).toLocaleString()} kg`, (spec.M_max / 32000) * 100, cmp ? (cmp.M_max / 32000) * 100 : null)}
+          ${this.buildBarRow('Sprint Speed', `M ${spec.S_0.toFixed(2)}`, (spec.S_0 / 2.5) * 100, cmp ? (cmp.S_0 / 2.5) * 100 : null, StatEvaluator.rate('speed', spec.S_0).tier)}
+          ${this.buildBarRow('Turn Agility', `${spec.AGI_0.toFixed(2)} (${spec.G_limit}G)`, (spec.AGI_0 / 1.6) * 100, cmp ? (cmp.AGI_0 / 1.6) * 100 : null, StatEvaluator.rate('agility', spec.AGI_0).tier)}
+          ${this.buildBarRow('Radar Range', `${spec.R_0} km`, (spec.R_0 / 120) * 100, cmp ? (cmp.R_0 / 120) * 100 : null, StatEvaluator.rate('radar_range', spec.R_0).tier)}
+          ${this.buildBarRow('Stealth (low RCS)', `${spec.sigma_0} m2`, rcsPct(spec.sigma_0), cmp ? rcsPct(cmp.sigma_0) : null, StatEvaluator.rate('rcs', spec.sigma_0).tier)}
+          ${this.buildBarRow('Hull Armor', `${spec.hp} HP`, (spec.hp / 10) * 100, cmp ? (cmp.hp / 10) * 100 : null, StatEvaluator.rate('hp', spec.hp).tier)}
+          ${this.buildBarRow('Payload Limit', `${(spec.M_max || 0).toLocaleString()} kg`, (spec.M_max / 32000) * 100, cmp ? (cmp.M_max / 32000) * 100 : null, StatEvaluator.rate('payload_capacity', spec.M_max).tier)}
         </div>
 
         <div class="buy-spot-specs">
-          <div class="buy-spot-kv"><span>Internal Bay</span><b>${spec.internalSlots} slots</b></div>
-          <div class="buy-spot-kv"><span>External Pylons</span><b>${spec.externalSlots} slots</b></div>
-          <div class="buy-spot-kv"><span>Centerline</span><b>${spec.hasCenterline ? `${spec.centerlineSlots || 6} slots` : 'None'}</b></div>
-          <div class="buy-spot-kv"><span>System Sockets</span><b>${spec.upgradeSockets} sockets</b></div>
-          <div class="buy-spot-kv"><span>IR Exhaust</span><b>${Number(spec.thermalBloom ?? 1).toFixed(2)}x bloom</b></div>
-          <div class="buy-spot-kv"><span>Clutter Filter</span><b>+${Math.round((spec.lookDownBonus || 0) * 100)}%</b></div>
+          <div class="buy-spot-kv"><span>Internal Bay</span><b class="${StatEvaluator.rate('pylon_slots', spec.internalSlots).colorClass}">${spec.internalSlots} slots</b></div>
+          <div class="buy-spot-kv"><span>External Pylons</span><b class="${StatEvaluator.rate('pylon_slots', spec.externalSlots).colorClass}">${spec.externalSlots} slots</b></div>
+          <div class="buy-spot-kv"><span>Centerline</span><b class="${spec.hasCenterline ? 'stat-tier-2' : 'stat-tier-4'}">${spec.hasCenterline ? `${spec.centerlineSlots || 6} slots` : 'None'}</b></div>
+          <div class="buy-spot-kv"><span>System Sockets</span><b class="${StatEvaluator.rate('upgrade_sockets', spec.upgradeSockets).colorClass}">${spec.upgradeSockets} sockets</b></div>
+          <div class="buy-spot-kv"><span>IR Exhaust</span><b class="${StatEvaluator.rate('thermal_bloom', Number(spec.thermalBloom ?? 1)).colorClass}">${Number(spec.thermalBloom ?? 1).toFixed(2)}x bloom</b></div>
+          <div class="buy-spot-kv"><span>Clutter Filter</span><b class="${StatEvaluator.rate('clutter', spec.lookDownBonus || 0).colorClass}">+${Math.round((spec.lookDownBonus || 0) * 100)}%</b></div>
         </div>
 
         ${specialHtml}
