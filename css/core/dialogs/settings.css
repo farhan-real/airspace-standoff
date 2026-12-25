@@ -2,7 +2,7 @@
 
 .settings-window {
   background: var(--md-modal-bg);
-  border: 1px solid var(--md-outline);
+  border: none;
   border-radius: var(--radius-modal);
   width: 92vw;
   max-width: 780px;
@@ -11,7 +11,7 @@
   display: grid;
   grid-template-columns: 185px minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.90);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
   overflow: hidden;
   font-family: var(--font-untitled-sans);
   box-sizing: border-box;
@@ -24,7 +24,7 @@
   align-items: center;
   background: var(--md-modal-bg);
   padding: 13px 20px;
-  border-bottom: 1px solid var(--md-outline-subtle);
+  border-bottom: none;
   min-width: 0;
   gap: 8px;
 }
@@ -47,8 +47,8 @@
   grid-row: 2;
   display: flex;
   flex-direction: column;
-  background: #06070a;
-  border-right: 1px solid var(--md-outline-subtle);
+  background: var(--md-surface-container-lowest);
+  border-right: none;
   border-bottom: none;
   padding: 12px 10px;
   gap: 6px;
@@ -61,8 +61,8 @@
 }
 
 .settings-tab-btn {
-  background: #141720;
-  border: 1px solid rgba(255, 255, 255, 0.055);
+  background: var(--md-surface-container);
+  border: none;
   color: var(--color-moon-mist);
   font-family: var(--font-untitled-sans);
   font-size: 0.70rem;
@@ -71,21 +71,19 @@
   border-radius: var(--radius-pill);
   cursor: pointer;
   text-align: left;
-  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
+  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .settings-tab-btn:hover {
-  color: #ffffff;
-  background: var(--md-surface-3);
-  border-color: rgba(255, 255, 255, 0.11);
+  color: var(--md-on-surface);
+  background: var(--md-surface-container-high);
 }
 
 .settings-tab-btn.active {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
-  border-color: rgba(168, 199, 250, 0.30);
   font-weight: 700;
 }
 
@@ -108,7 +106,7 @@
   align-items: center;
   background: var(--md-modal-bg);
   padding: 11px 20px;
-  border-top: 1px solid var(--md-outline-subtle);
+  border-top: none;
   gap: 8px;
 }
 
@@ -127,13 +125,13 @@
   padding: 8px 12px;
   background: var(--md-surface-3);
   color: var(--color-frost-glow);
-  border-bottom: 1px solid var(--md-outline-subtle);
+  border-bottom: none;
   font-weight: 700;
 }
 
 .keybinds-table td {
   padding: 6px 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid color-mix(in oklab, var(--md-on-surface) 6%, transparent);
 }
 
 .btn-rebind {
@@ -158,9 +156,8 @@
 }
 
 .btn-rebind.recording {
-  background: var(--jewel-red-bg);
-  color: #ffffff;
-  border-color: var(--color-red);
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
 }
 
 .settings-form-row {
@@ -168,13 +165,13 @@
   align-items: center;
   justify-content: space-between;
   background: var(--md-surface-2);
-  border: 1px solid var(--md-card-border);
+  border: none;
   border-radius: 16px;
   padding: 11px 15px;
   gap: 12px;
   flex-shrink: 0;
   box-sizing: border-box;
-  box-shadow: var(--md-card-shadow);
+  box-shadow: none;
 }
 
 .settings-label-group {
@@ -351,24 +348,22 @@
 
 .settings-data-btn.export {
   background: var(--jewel-green-bg);
-  border-color: rgba(124, 220, 166, 0.24);
-  color: #c4eed0;
+  border: none;
+  color: #d6fae5;
 }
 
 .settings-data-btn.export:hover {
   background: var(--jewel-green-hover);
-  border-color: var(--color-green);
 }
 
 .settings-data-btn.import {
   background: var(--md-tertiary-container);
-  border-color: rgba(208, 188, 255, 0.24);
+  border: none;
   color: var(--md-on-tertiary-container);
 }
 
 .settings-data-btn.import:hover {
   background: var(--jewel-purple-hover);
-  border-color: var(--color-purple);
 }
 
 .settings-data-status {

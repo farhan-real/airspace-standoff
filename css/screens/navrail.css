@@ -33,7 +33,7 @@
 }
 
 .nav-rail-brand:hover {
-  background: color-mix(in srgb, var(--md-on-primary-container) 12%, var(--md-primary-container));
+  background: color-mix(in oklab, var(--md-on-primary-container) 12%, var(--md-primary-container));
 }
 .nav-rail-brand:active { transform: scale(0.95); }
 
@@ -75,29 +75,13 @@
   justify-content: center;
   position: relative;
   background: transparent;
-  transition:
-    background var(--md-dur-short) var(--md-spring-effects),
-    width var(--md-dur-med) var(--md-spring-spatial),
-    border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
+  transition: background var(--md-dur-short) var(--md-spring-effects), width var(--md-dur-med) var(--md-spring-spatial), border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
 }
 
-.nav-dest:hover .nav-indicator {
-  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
-}
-
-.nav-dest:active .nav-indicator {
-  border-radius: var(--md-shape-md);
-}
-
-.nav-dest.active {
-  color: var(--md-on-surface);
-  font-weight: 700;
-}
-
-.nav-dest.active .nav-indicator {
-  background: var(--md-secondary-container);
-  color: var(--md-on-secondary-container);
-}
+.nav-dest:hover .nav-indicator { background: color-mix(in oklab, var(--md-on-surface) var(--md-state-hover), transparent); }
+.nav-dest:active .nav-indicator { border-radius: var(--md-shape-md); }
+.nav-dest.active { color: var(--md-on-surface); font-weight: 700; }
+.nav-dest.active .nav-indicator { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
 .nav-badge {
   position: absolute;
@@ -142,29 +126,13 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  transition:
-    background var(--md-dur-short) var(--md-spring-effects),
-    transform var(--md-dur-short) var(--md-spring-spatial-fast),
-    opacity var(--md-dur-short) var(--md-spring-effects);
+  transition: background var(--md-dur-short) var(--md-spring-effects), transform var(--md-dur-short) var(--md-spring-spatial-fast), opacity var(--md-dur-short) var(--md-spring-effects);
 }
 
-.nav-start-btn:hover {
-  background: color-mix(in srgb, var(--md-on-primary) 10%, var(--md-primary));
-}
-
-.nav-start-btn:active {
-  transform: scale(0.94);
-}
-
-.nav-start-btn.blocked {
-  background: var(--md-surface-container-high);
-  color: var(--md-on-surface-variant);
-}
-
-.nav-start-btn.blocked:hover {
-  background: var(--md-error-container);
-  color: var(--md-on-error-container);
-}
+.nav-start-btn:hover { background: color-mix(in oklab, var(--md-on-primary) 10%, var(--md-primary)); }
+.nav-start-btn:active { transform: scale(0.94); }
+.nav-start-btn.blocked { background: var(--md-surface-container-high); color: var(--md-on-surface-variant); }
+.nav-start-btn.blocked:hover { background: var(--md-error-container); color: var(--md-on-error-container); }
 
 .nav-rail-spacer { flex: 1 1 auto; }
 
@@ -189,27 +157,13 @@
   justify-content: center;
   cursor: pointer;
   position: relative;
-  transition:
-    background var(--md-dur-short) var(--md-spring-effects),
-    color var(--md-dur-short) var(--md-spring-effects);
+  transition: background var(--md-dur-short) var(--md-spring-effects), color var(--md-dur-short) var(--md-spring-effects);
 }
 
-.nav-util-btn:hover {
-  background: var(--md-surface-container-high);
-  color: var(--md-on-surface);
-}
-
-.nav-util-btn.active {
-  background: var(--md-tertiary-container);
-  color: var(--md-on-tertiary-container);
-}
-
+.nav-util-btn:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); }
+.nav-util-btn.active { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
 .nav-util-btn:active { transform: scale(0.94); }
-
-.nav-util-btn.update-btn {
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
-}
+.nav-util-btn.update-btn { background: var(--md-primary-container); color: var(--md-on-primary-container); }
 
 @media (max-width: 899px) {
   .nav-rail {
