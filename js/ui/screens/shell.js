@@ -35,13 +35,6 @@ class ScreenShell {
     `).join('');
 
     rail.innerHTML = `
-      <button type="button" class="nav-rail-brand" data-nav-target="home" title="Airspace Standoff" aria-label="Airspace Standoff Home">
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
-          <path d="M12 12l5.5-5.5M12 4v2M12 18v2M4 12h2M18 12h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          <circle cx="12" cy="12" r="2" fill="currentColor"/>
-        </svg>
-      </button>
       <div class="nav-items">${destButtons}
         <button type="button" class="nav-dest nav-more-btn" id="btn-nav-more" aria-label="More options">
           <span class="nav-indicator">
@@ -59,9 +52,6 @@ class ScreenShell {
       <div class="nav-rail-utils">
         <button type="button" id="btn-proc-update" class="nav-util-btn update-btn hidden" title="Reload to apply downloaded update" aria-label="Update Ready">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v10M8 11l4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button type="button" id="btn-proc-leaderboard" class="nav-util-btn" title="Leaderboard" aria-label="Leaderboard">
-          <img src="icons/leaderboard.svg" width="17" height="17" alt="">
         </button>
         <button type="button" id="btn-open-glossary" class="nav-util-btn" title="Flight Manual" aria-label="Flight Manual">
           <img src="icons/manual.svg" width="17" height="17" alt="">
@@ -99,12 +89,6 @@ class ScreenShell {
       const el = document.getElementById(id);
       if (el) el.onclick = (e) => { e.preventDefault(); fn(e); };
     };
-    bindUtil('btn-proc-leaderboard', () => {
-      if (typeof LeaderboardUI !== 'undefined' && typeof LeaderboardUI.open === 'function') {
-        LeaderboardUI.open();
-        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
-      }
-    });
     bindUtil('btn-open-glossary', (e) => {
       if (typeof window.openFlightManual === 'function') window.openFlightManual(e);
     });
@@ -227,7 +211,6 @@ class ScreenShell {
       else btn.removeAttribute('aria-current');
     });
     const utilMap = {
-      'btn-proc-leaderboard': screenId === 'leaderboard',
       'btn-open-glossary': screenId === 'manual',
       'btn-proc-settings': screenId === 'settings'
     };

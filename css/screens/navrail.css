@@ -8,35 +8,18 @@
   padding: 18px 8px 16px;
   gap: 8px;
   min-height: 0;
+  max-height: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   scrollbar-width: none;
   z-index: 40;
   contain: layout style;
 }
 
 .nav-rail::-webkit-scrollbar { display: none; }
-
-/* Stable rounded-square logo mark (no shape morph on hover) */
-.nav-rail-brand {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--md-shape-lg);
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  cursor: pointer;
-  margin-bottom: 10px;
-  flex-shrink: 0;
-  transition: background var(--md-dur-short) var(--md-spring-effects), transform var(--md-dur-short) var(--md-spring-spatial-fast);
-}
-
-.nav-rail-brand:hover {
-  background: color-mix(in oklab, var(--md-on-primary-container) 12%, var(--md-primary-container));
-}
-.nav-rail-brand:active { transform: scale(0.95); }
 
 .nav-items {
   display: flex;
@@ -177,12 +160,11 @@
     justify-content: space-between;
     overflow-x: auto;
     overflow-y: hidden;
-    overscroll-behavior-x: contain;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-x;
   }
 
-  .nav-rail-brand,
   .nav-rail-spacer,
   .nav-rail-utils {
     display: none;
