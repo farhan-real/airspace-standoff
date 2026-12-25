@@ -23,6 +23,9 @@
   align-items: center;
   gap: 6px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
   scrollbar-width: none;
 }
 
@@ -70,6 +73,9 @@
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding-right: 4px;
 }
 
@@ -118,6 +124,9 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -228,4 +237,12 @@
   .cfg-workspace { grid-template-columns: 1fr; }
   .cfg-workspace[data-mob="loadout"] .cfg-stored-col { display: none; }
   .cfg-workspace[data-mob="stored"] .cfg-loadout-col { display: none; }
+}
+
+@media (max-height: 540px) and (max-width: 1024px) {
+  .cfg-shell { height: auto; min-height: 100%; }
+  .cfg-workspace,
+  .cfg-loadout-col,
+  .cfg-stored-col,
+  .stored-list { overflow: visible; height: auto; }
 }

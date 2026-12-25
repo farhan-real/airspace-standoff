@@ -66,6 +66,9 @@
   align-items: center;
   gap: 4px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
   scrollbar-width: none;
   flex-shrink: 0;
   padding-bottom: 2px;
@@ -77,8 +80,10 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   padding-right: 4px;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 .buy-grid {
@@ -103,8 +108,6 @@
     background-color var(--md-dur-short) var(--md-spring-effects),
     color var(--md-dur-short) var(--md-spring-effects);
   contain: layout style;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 186px;
 }
 
 .buy-card:hover { background: var(--md-surface-container); }
@@ -196,4 +199,12 @@
   .buy-workspace { grid-template-columns: 1fr; }
   .buy-workspace[data-mob="catalog"] .buy-right-col { display: none; }
   .buy-workspace[data-mob="detail"] .buy-catalog-col { display: none; }
+}
+
+@media (max-height: 540px) and (max-width: 1024px) {
+  .buy-screen-shell { height: auto; min-height: 100%; }
+  .buy-workspace,
+  .buy-grid-scroll,
+  .buy-right-col,
+  .buy-right-scroll { overflow: visible; height: auto; }
 }

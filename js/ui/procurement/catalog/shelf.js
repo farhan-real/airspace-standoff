@@ -108,8 +108,16 @@ class ProcurementShelf {
       }
 
       catalogEl.scrollTop = prevScroll;
+      let userMoved = false;
+      const onMove = () => { userMoved = true; };
+      catalogEl.addEventListener('touchstart', onMove, { passive: true, once: true });
+      catalogEl.addEventListener('wheel', onMove, { passive: true, once: true });
+      catalogEl.addEventListener('pointerdown', onMove, { passive: true, once: true });
       requestAnimationFrame(() => {
-        if (catalogEl) catalogEl.scrollTop = prevScroll;
+        catalogEl.removeEventListener('touchstart', onMove);
+        catalogEl.removeEventListener('wheel', onMove);
+        catalogEl.removeEventListener('pointerdown', onMove);
+        if (!userMoved && catalogEl) catalogEl.scrollTop = prevScroll;
         if (this.pm) this.pm._suppressHeaderScroll = false;
       });
     } catch (err) {
