@@ -135,8 +135,6 @@
   flex-shrink: 0;
 }
 
-.buy-card.selected .buy-card-cost { color: var(--md-on-primary-container); }
-
 .buy-card-role {
   font-family: var(--font-sans);
   font-size: 0.74rem;
@@ -165,7 +163,7 @@
 }
 
 .buy-card.selected .buy-card-stat {
-  background: color-mix(in srgb, var(--md-surface-0) 24%, var(--md-primary-container));
+  background: var(--md-surface-container-lowest);
 }
 
 .buy-card-stat span {

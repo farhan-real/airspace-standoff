@@ -247,6 +247,7 @@ class SquadronPresetsModalController {
           specName: spec.name,
           isLead,
           cost: metrics.totalCost,
+          metrics,
           gunName: gunObj.name,
           presetMatch,
           weaponRows: this.resolveWeaponRows(u.weapons, spec, wpnsMap)
@@ -300,18 +301,29 @@ class SquadronPresetsModalController {
            <button type="button" class="sq-preset-icon-btn alert btn-sq-delete" title="Delete squadron preset"><img src="icons/trash.svg" width="11" height="11" alt="Delete"></button>`
         : '';
 
+      const r = StatEvaluator.rate;
       const miniCardsHtml = entry.aircraftDetails.map(ac => {
+        const m = ac.metrics;
         const wpnLinesHtml = ac.weaponRows.length > 0
-          ? ac.weaponRows.map(r => `
-              <div class="sq-mini-wpn-row station-${r.stationClass}">
-                <span class="sq-mini-wpn-name" title="${r.name}">${r.name}</span>
-                <span class="sq-mini-wpn-meta">${r.slots}S &bull; ${r.seekerTag} <span class="sq-mini-wpn-st">[${r.stationTag}]</span></span>
+          ? ac.weaponRows.map(wr => `
+              <div class="sq-mini-wpn-row station-${wr.stationClass}">
+                <span class="sq-mini-wpn-name" title="${wr.name}">${wr.name}</span>
+                <span class="sq-mini-wpn-meta">${wr.slots}S &bull; ${wr.seekerTag} <span class="sq-mini-wpn-st">[${wr.stationTag}]</span></span>
               </div>`).join('')
           : '<div class="sq-mini-wpn-row"><span class="sq-mini-wpn-meta">No missiles or pods equipped</span></div>';
 
         const presetLineHtml = ac.presetMatch
           ? `<div class="sq-mini-preset-line">${PresetMatcher.renderMatchHtml(ac.presetMatch)}</div>`
           : '';
+
+        const statsHtml = m ? `
+            <div class="sq-mini-stats">
+              <div class="sq-mini-stat"><span>SPD</span><b class="${r('speed', m.loadedSpeed).colorClass}">M ${m.loadedSpeed.toFixed(2)}</b></div>
+              <div class="sq-mini-stat"><span>AGI</span><b class="${r('agility', m.loadedAgility).colorClass}">${m.loadedAgility.toFixed(2)}</b></div>
+              <div class="sq-mini-stat"><span>RDR</span><b class="${r('radar_range', m.loadedRadar).colorClass}">${Math.round(m.loadedRadar)}km</b></div>
+              <div class="sq-mini-stat"><span>RCS</span><b class="${r('rcs', m.loadedRcs).colorClass}">${m.formatRcs(m.loadedRcs)}</b></div>
+              <div class="sq-mini-stat"><span>HP</span><b class="${r('hp', m.loadedHp).colorClass}">${m.loadedHp}</b></div>
+            </div>` : '';
 
         return `
           <div class="sq-mini-card">
@@ -321,10 +333,11 @@ class SquadronPresetsModalController {
                   <span class="sq-mini-name">${ac.specName}</span>
                   ${ac.isLead ? '<span class="sq-mini-lead">LEAD</span>' : ''}
                 </div>
-                <span class="sq-mini-cost">$${ac.cost.toFixed(1)}M</span>
+                <span class="sq-mini-cost ${r('cost_airframe', ac.cost).colorClass}">$${ac.cost.toFixed(1)}M</span>
               </div>
               ${presetLineHtml}
             </div>
+            ${statsHtml}
             <div class="sq-mini-gun-line">
               <span class="sq-mini-gun-label">GUN:</span>
               <span class="sq-mini-gun-name">${ac.gunName}</span>
