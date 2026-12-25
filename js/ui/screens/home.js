@@ -1,5 +1,5 @@
 /**
- * js/ui/screens/home.js - Calm Home / Title screen with current sortie summary and quick entry points.
+ * js/ui/screens/home.js - Direct game start screen with live sortie status and Theme switcher.
  */
 
 class HomeScreenController {
@@ -15,7 +15,7 @@ class HomeScreenController {
 
   getSummary() {
     const game = this.pm.game;
-    const mode = (window.GAME_MODES || {})[game.gameMode] || { name: 'Skirmish', theaterWidthKm: 150, theaterHeightKm: 100 };
+    const mode = (window.GAME_MODES || {})[game.gameMode] || { name: 'Skirmish', shortName: '1P SKIRMISH', theaterWidthKm: 150, theaterHeightKm: 100 };
     const isAttack = game.scenarioMode === 'ATTACK';
     const diffMap = isAttack ? window.ATTACK_DIFFICULTIES : window.AI_DIFFICULTIES;
     const diffKey = isAttack ? game.attackDifficulty : game.aiDifficulty;
@@ -25,44 +25,36 @@ class HomeScreenController {
     const docKey = isAttack ? game.attackDoctrine : game.aiDoctrine;
     const doc = (docMap || {})[docKey] || { name: 'Balanced' };
     const totalMult = game.playerMode === '2P' ? 1.0 : diff.scoreMultiplier * bTier.multiplier;
-    const spent = this.computeSpent();
+    const spent = this.pm.recomputeBudget();
     const count = (game.procurementSquadron || []).length;
+    const storedCount = (typeof HangarStorage !== 'undefined') ? HangarStorage.getTotalItems(game) : 0;
+    const storedValue = (typeof HangarStorage !== 'undefined') ? HangarStorage.getTotalValue(game) : 0;
+    const maxUnits = bTier.maxSquadronSize;
+    const editorRandom = Boolean(window.MissionEditor && window.MissionEditor.canProvideRandomSquadron(game));
+    const ready = editorRandom || (count > 0 && count <= maxUnits && spent <= bTier.budget);
+    const diffColor = diff.scoreMultiplier >= 2.3 ? 'var(--stat-tier-5)'
+      : (diff.scoreMultiplier >= 1.75 ? 'var(--stat-tier-4)'
+        : (diff.scoreMultiplier >= 1.25 ? 'var(--stat-tier-3)' : 'var(--stat-tier-2)'));
     const rawSave = (typeof SaveGameManager !== 'undefined' && typeof SaveGameManager.getSave === 'function')
-      ? SaveGameManager.getSave()
-      : null;
+      ? SaveGameManager.getSave() : null;
     const saveSummary = (rawSave && !rawSave.isCompleted && typeof SaveGameManager !== 'undefined' && typeof SaveGameManager.getSummary === 'function')
-      ? SaveGameManager.getSummary(rawSave)
-      : null;
-    const hasSave = Boolean(saveSummary);
-    return { mode, diff, doc, bTier, totalMult, spent, count, hasSave, saveSummary, is2P: game.playerMode === '2P' };
-  }
-
-  computeSpent() {
-    const acMap = window.AIRCRAFT_CATALOG || {};
-    const wpnMap = window.WEAPONS_CATALOG || {};
-    const upgMap = window.UPGRADES_CATALOG || {};
-    let total = 0;
-    (this.pm.game.procurementSquadron || []).forEach(item => {
-      if (!item) return;
-      if (acMap[item.specId]) total += Number(acMap[item.specId].cost || 0);
-      (item.weapons || []).forEach(w => {
-        const id = typeof w === 'object' && w ? (w.id || w.specId) : w;
-        if (wpnMap[id]) total += Number(wpnMap[id].cost || 0);
-      });
-      (item.upgrades || []).forEach(u => {
-        const id = typeof u === 'object' && u ? (u.id || u.specId) : u;
-        if (upgMap[id]) total += Number(upgMap[id].cost || 0);
-      });
-    });
-    return total;
+      ? SaveGameManager.getSummary(rawSave) : null;
+    return {
+      mode, diff, doc, bTier, totalMult, spent, count, maxUnits, storedCount, storedValue,
+      ready, diffColor, hasSave: Boolean(saveSummary), saveSummary, is2P: game.playerMode === '2P'
+    };
   }
 
   render() {
     if (!this.el) return;
     const s = this.getSummary();
-    const acCount = Object.keys(window.AIRCRAFT_CATALOG || {}).length;
-    const wpnCount = Object.keys(window.WEAPONS_CATALOG || {}).length;
     const sqName = this.pm.game.squadronName || '7th Tactical Squadron';
+    const budgetColor = s.spent > s.bTier.budget ? 'var(--stat-tier-5)'
+      : (s.spent > s.bTier.budget * 0.85 ? 'var(--stat-tier-3)' : 'var(--stat-tier-2)');
+    const statusChip = s.ready
+      ? '<span class="m3-chip round primary">Ready</span>'
+      : `<span class="m3-chip round error">${s.count === 0 ? 'No Aircraft' : (s.count > s.maxUnits ? 'Over Cap' : 'Over Budget')}</span>`;
+    const themePicker = window.UiThemes ? UiThemes.renderPickerHtml(true) : '';
 
     this.el.innerHTML = `
       <div class="home-shell">
@@ -83,57 +75,77 @@ class HomeScreenController {
             <span class="home-unit-dot"></span>
             <span id="display-squadron-name">${sqName}</span>
           </button>
-          <div class="home-top-utils">
-            <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="home-btn-leaderboard">Leaderboard</button>
-            <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="home-btn-manual">Manual</button>
-            <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="home-btn-settings">Settings</button>
+          <div class="home-top-right">
+            ${themePicker}
+            <div class="home-top-utils">
+              <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="home-btn-leaderboard">Ranks</button>
+              <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="home-btn-manual">Manual</button>
+              <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="home-btn-settings">Settings</button>
+            </div>
           </div>
         </div>
 
         <section class="home-hero">
-          <span class="m3-kicker">2D Radar Air Combat &amp; Ground Strike</span>
+          <div class="home-status-line">
+            ${statusChip}
+            <span class="m3-chip round secondary">${s.mode.shortName}</span>
+            <span class="m3-chip round">${s.mode.theaterWidthKm}&times;${s.mode.theaterHeightKm} km</span>
+          </div>
           <h1 class="home-title">Airspace<span class="home-title-accent">Standoff</span></h1>
-          <p class="home-lead">Build a squadron across ${acCount} aircraft and ${wpnCount} weapons, tune radar geometry and weapon bays, then fly 150&times;100 km air battles or 240&times;160 km ground strikes.</p>
           <div class="home-cta-row">
-            <button type="button" class="m3-btn-primary large" id="home-btn-deploy">Play / Configure Mission</button>
-            <button type="button" class="m3-btn-tonal" id="home-btn-squadron">Open Squadron</button>
+            <button type="button" class="m3-btn-primary large home-start-cta" id="home-btn-start">Start Sortie</button>
+            <button type="button" class="m3-btn-tonal amber large" id="home-btn-resume" ${s.hasSave ? '' : 'disabled'}>${s.hasSave ? `Continue (${s.saveSummary.elapsedClock})` : 'Continue'}</button>
+          </div>
+          <div class="home-nav-row">
+            <button type="button" class="m3-btn-tonal" id="home-btn-mission">Mission Setup</button>
+            <button type="button" class="m3-btn-tonal neutral" id="home-btn-squadron">Squadron</button>
             <button type="button" class="m3-btn-tonal neutral" id="home-btn-buy">Buy Aircraft</button>
-            <button type="button" class="m3-btn-tonal amber" id="home-btn-resume" ${s.hasSave ? '' : 'disabled'}>${s.hasSave ? `Resume (${s.saveSummary.elapsedClock})` : 'Resume Sortie'}</button>
+            <button type="button" class="m3-btn-tonal neutral" id="home-btn-ordnance">Buy Ordnance</button>
           </div>
         </section>
 
-        <section class="home-summary-grid" aria-label="Current mission summary">
+        <section class="home-summary-grid" aria-label="Sortie status">
           <button type="button" class="home-stat-tile" id="home-tile-mission">
-            <span class="home-stat-label">Active Mode</span>
-            <span class="home-stat-value accent">${s.mode.shortName}</span>
-            <span class="home-stat-sub">${s.mode.theaterWidthKm} &times; ${s.mode.theaterHeightKm} km &middot; ${s.is2P ? 'Local hotseat versus' : `${s.diff.name} &middot; ${s.doc.name}`}</span>
+            <span class="home-stat-label">Mode</span>
+            <span class="home-stat-value" style="color:var(--md-secondary);">${s.mode.shortName}</span>
+            <span class="home-stat-sub">${s.mode.theaterWidthKm}&times;${s.mode.theaterHeightKm} km &middot; ${s.is2P ? 'Local 2P' : s.doc.name}</span>
           </button>
 
           <button type="button" class="home-stat-tile" id="home-tile-squadron">
             <span class="home-stat-label">Squadron</span>
-            <span class="home-stat-value">${s.count} / ${s.bTier.maxSquadronSize} Aircraft</span>
-            <span class="home-stat-sub">$${s.spent.toFixed(1)}M spent of $${s.bTier.budget.toFixed(0)}M budget</span>
+            <span class="home-stat-value" style="color:${budgetColor};">${s.count} / ${s.maxUnits} Jets</span>
+            <span class="home-stat-sub">$${s.spent.toFixed(1)}M / $${s.bTier.budget.toFixed(0)}M</span>
+          </button>
+
+          <button type="button" class="home-stat-tile" id="home-tile-storage">
+            <span class="home-stat-label">Storage</span>
+            <span class="home-stat-value" style="color:var(--md-primary);">${s.storedCount} Items</span>
+            <span class="home-stat-sub">$${s.storedValue.toFixed(1)}M ready to equip</span>
           </button>
 
           <button type="button" class="home-stat-tile" id="home-tile-score">
-            <span class="home-stat-label">Score Scale</span>
-            <span class="home-stat-value amber">${s.totalMult.toFixed(2)}x VP</span>
-            <span class="home-stat-sub">${s.is2P ? 'Versus match uses equal cloned wings' : `${s.diff.scoreMultiplier.toFixed(2)}x difficulty &times; ${s.bTier.multiplier.toFixed(2)}x budget`}</span>
+            <span class="home-stat-label">Threat &amp; Score</span>
+            <span class="home-stat-value" style="color:${s.diffColor};">${s.totalMult.toFixed(2)}x VP</span>
+            <span class="home-stat-sub">${s.is2P ? 'Cloned wings' : `${s.diff.name}`}</span>
           </button>
         </section>
       </div>
     `;
 
+    if (window.UiThemes) UiThemes.bind(this.el);
+
     const bind = (id, fn) => {
       const node = document.getElementById(id);
       if (node) node.onclick = () => { if (typeof AudioSys !== 'undefined') AudioSys.playClick(); fn(); };
     };
-
-    bind('home-btn-deploy', () => this.router.go('mission'));
+    bind('home-btn-start', () => this.pm.handleScrambleClick());
+    bind('home-btn-mission', () => this.router.go('mission'));
     bind('home-btn-squadron', () => this.router.go('squadron'));
     bind('home-btn-buy', () => this.router.go('aircraft'));
+    bind('home-btn-ordnance', () => this.pm.openOrdnanceScreen('a2a'));
     bind('home-tile-mission', () => this.router.go('mission'));
     bind('home-tile-squadron', () => this.router.go('squadron'));
+    bind('home-tile-storage', () => this.router.go('configure'));
     bind('home-tile-score', () => this.router.go('mission'));
     bind('home-btn-rename', () => {
       this.pm.showPromptModal('RENAME SQUADRON', 'Enter a name for your squadron:', sqName, (newName) => {
@@ -155,18 +167,6 @@ class HomeScreenController {
     bind('home-btn-resume', () => {
       if (typeof SaveLoadModal !== 'undefined') SaveLoadModal.open(this.pm.game);
     });
-
-    const resumeSub = s.hasSave
-      ? `${s.saveSummary.modeLabel} &middot; ${s.saveSummary.elapsedClock} &middot; ${s.saveSummary.vpAlly}:${s.saveSummary.vpHostile}`
-      : 'No saved sortie yet';
-    const scoreTile = this.el.querySelector('#home-tile-score');
-    if (scoreTile && s.hasSave) {
-      scoreTile.title = `Saved sortie: ${resumeSub}`;
-    }
-
-    if (typeof SaveGameManager !== 'undefined') {
-      SaveGameManager.updateHangarLoadButton();
-    }
   }
 }
 
