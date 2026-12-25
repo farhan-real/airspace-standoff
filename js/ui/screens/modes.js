@@ -7,14 +7,25 @@ class ModesScreenController {
     this.pm = pm;
     this.router = router;
     this.el = document.getElementById('screen-mission');
+    this._lastRenderKey = null;
+  }
+
+  getRenderKey() {
+    const g = this.pm.game;
+    return `${g.gameMode}|${g.scenarioMode}|${g.playerMode}|${g.playerBudgetId}|${g.aiDifficulty}|${g.attackDifficulty}|${g.aiDoctrine}|${g.attackDoctrine}|${Boolean(g.pendingMissionEditorSettings)}`;
   }
 
   onEnter() {
+    const key = this.getRenderKey();
+    if (this._lastRenderKey === key && this.el && this.el.firstElementChild) return false;
     this.render();
+    return true;
   }
 
   render() {
     if (!this.el) return;
+    const prevScroll = this.el.scrollTop;
+    this._lastRenderKey = this.getRenderKey();
     const game = this.pm.game;
     const isAttack = game.scenarioMode === 'ATTACK';
     const is2P = game.playerMode === '2P';
@@ -142,6 +153,7 @@ class ModesScreenController {
       </div>`;
 
     this.bindEvents();
+    if (prevScroll > 0) this.el.scrollTop = prevScroll;
   }
 
   bindEvents() {

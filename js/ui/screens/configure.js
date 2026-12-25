@@ -10,10 +10,22 @@ class ConfigureScreenController {
     this.mobView = 'loadout';
     this.storedTab = 'all';
     this.storedSearch = '';
+    this._lastRenderKey = null;
+  }
+
+  getRenderKey() {
+    const g = this.pm.game;
+    const sq = g.procurementSquadron || [];
+    const sig = sq.map(it => it ? `${it.specId}:${it.callsign || ''}:${it.isLead ? 1 : 0}:${it.chosenGunId || ''}:${(it.weapons || []).map(w => typeof w === 'string' ? w : (w.id || w.weaponId || '')).join(',')}:${(it.upgrades || []).join(',')}` : '').join(';');
+    const st = g.procurementStorage ? JSON.stringify(g.procurementStorage) : '';
+    return `${this.pm.activeBayIndex}|${this.mobView}|${this.pm.targetEquipStation || ''}|${this.storedTab}|${this.storedSearch}|${g.budgetRemaining.toFixed(1)}|${sig}|${st}`;
   }
 
   onEnter() {
+    const key = this.getRenderKey();
+    if (this._lastRenderKey === key && this.el && this.el.firstElementChild) return false;
     this.render();
+    return true;
   }
 
   setMobView(view) {
@@ -49,6 +61,7 @@ class ConfigureScreenController {
 
   render() {
     if (!this.el) return;
+    this._lastRenderKey = this.getRenderKey();
     const sq = this.pm.game.procurementSquadron || [];
     if (sq.length === 0) {
       this.buildEmptyState();

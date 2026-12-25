@@ -13,6 +13,14 @@ class AircraftBuyScreenController {
     this.selectedId = null;
     this.rightTab = 'selected';
     this.mobView = 'catalog';
+    this._lastRenderKey = null;
+  }
+
+  getRenderKey() {
+    const g = this.pm.game;
+    const sq = g.procurementSquadron || [];
+    const sig = sq.map(it => it ? `${it.specId}:${(it.weapons || []).length}:${(it.upgrades || []).length}:${it.isLead ? 1 : 0}` : '').join(';');
+    return `${this.category}|${this.sort}|${this.search}|${this.selectedId || ''}|${this.rightTab}|${this.mobView}|${g.budgetRemaining.toFixed(1)}|${this.pm.activeBayIndex}|${sig}`;
   }
 
   onEnter() {
@@ -25,7 +33,10 @@ class AircraftBuyScreenController {
         this.selectedId = Object.keys(window.AIRCRAFT_CATALOG || {})[0] || null;
       }
     }
+    const key = this.getRenderKey();
+    if (this._lastRenderKey === key && this.el && this.el.firstElementChild) return false;
     this.render();
+    return true;
   }
 
   getFilteredList() {
@@ -49,39 +60,46 @@ class AircraftBuyScreenController {
     return [...list].sort(sorters[this.sort] || sorters.DEFAULT);
   }
 
+  _buildGridHtml(list) {
+    return window.AircraftSpotlight ? AircraftSpotlight.buildCatalogGrid(this, list) : '';
+  }
+
+  _renderGridOnly() {
+    const grid = this.el && this.el.querySelector('.buy-grid');
+    if (!grid) { this.render(); return; }
+    const list = this.getFilteredList();
+    grid.innerHTML = this._buildGridHtml(list);
+    const mobCat = this.el.querySelector('[data-buy-mob="catalog"]');
+    if (mobCat) mobCat.textContent = `Catalog (${list.length})`;
+    const scroll = this.el.querySelector('.buy-grid-scroll');
+    if (scroll) scroll.scrollTop = 0;
+    this._bindCardPicks(grid);
+    this._lastRenderKey = this.getRenderKey();
+  }
+
+  _bindCardPicks(root) {
+    root.querySelectorAll('[data-pick-ac]').forEach(b => {
+      b.onclick = () => {
+        const nextId = b.dataset.pickAc;
+        const prevBtn = this.el.querySelector('.buy-card.selected');
+        if (prevBtn) prevBtn.classList.remove('selected');
+        b.classList.add('selected');
+        this.selectedId = nextId;
+        this.rightTab = 'selected';
+        if (window.innerWidth < 900) this._setMobView('detail');
+        this._renderSpotlightOnly();
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
+    });
+  }
+
   render() {
     if (!this.el) return;
+    this._lastRenderKey = this.getRenderKey();
     const cats = ['ALL', 'STEALTH', 'SUPERIORITY', 'MULTIROLE', 'STRIKE', 'EW', 'DRONES', 'EXPERIMENTAL'];
     const list = this.getFilteredList();
     const game = this.pm.game;
-    const sq = game.procurementSquadron || [];
-
-    const cardsHtml = list.length === 0
-      ? '<p class="buy-spot-desc" style="grid-column:1/-1;padding:24px;">No aircraft match your filter.</p>'
-      : list.map(spec => {
-          const isSel = spec.id === this.selectedId;
-          const rate = StatEvaluator.rate;
-          const owned = sq.filter(it => it && it.specId === spec.id).length;
-          const slotStr = `${spec.internalSlots ? `${spec.internalSlots}I ` : ''}${spec.externalSlots ? `${spec.externalSlots}E` : ''}${spec.hasCenterline ? ' +C' : ''}`;
-          return `
-            <button type="button" class="buy-card ${isSel ? 'selected' : ''}" data-pick-ac="${spec.id}">
-              <div class="buy-card-top">
-                <div class="buy-card-name">${spec.name}</div>
-                <span class="buy-card-cost ${rate('cost_airframe', spec.cost).colorClass}">$${spec.cost.toFixed(1)}M</span>
-              </div>
-              <div class="buy-card-role">${spec.role}</div>
-              <div class="buy-card-stats">
-                <div class="buy-card-stat"><span>MACH</span><b class="${rate('speed', spec.S_0).colorClass}">${spec.S_0.toFixed(2)}</b></div>
-                <div class="buy-card-stat"><span>AGI</span><b class="${rate('agility', spec.AGI_0).colorClass}">${spec.AGI_0.toFixed(2)}</b></div>
-                <div class="buy-card-stat"><span>RADAR</span><b class="${rate('radar_range', spec.R_0).colorClass}">${spec.R_0}km</b></div>
-                <div class="buy-card-stat"><span>RCS</span><b class="${rate('rcs', spec.sigma_0).colorClass}">${spec.sigma_0}m&sup2;</b></div>
-              </div>
-              <div class="buy-card-foot">
-                <span class="m3-chip cat-${spec.category.toLowerCase()}">${spec.category}</span>
-                <span class="modes-section-hint">${slotStr} &middot; <b class="${rate('hp', spec.hp).colorClass}">${spec.hp}HP</b>${owned > 0 ? ` &middot; ${owned} owned` : ''}</span>
-              </div>
-            </button>`;
-        }).join('');
+    const cardsHtml = this._buildGridHtml(list);
 
     const rightHtml = window.AircraftSpotlight ? window.AircraftSpotlight.render(this) : '';
 
@@ -133,6 +151,45 @@ class AircraftBuyScreenController {
     this.bindEvents();
   }
 
+  _renderSpotlightOnly() {
+    const col = this.el && this.el.querySelector('.buy-right-col');
+    if (!col || !window.AircraftSpotlight) return;
+    col.innerHTML = AircraftSpotlight.render(this);
+    this._bindSpotlightEvents(col);
+    this._lastRenderKey = this.getRenderKey();
+  }
+
+  _bindSpotlightEvents(root) {
+    root.querySelectorAll('[data-right-tab]').forEach(b => {
+      b.onclick = () => { this.rightTab = b.dataset.rightTab; this._renderSpotlightOnly(); };
+    });
+    root.querySelectorAll('[data-buy-open-cfg]').forEach(b => {
+      b.onclick = () => this.pm.openConfigureScreen(parseInt(b.dataset.buyOpenCfg, 10));
+    });
+    const addBtn = root.querySelector('#buy-btn-add');
+    if (addBtn) {
+      addBtn.onclick = () => {
+        if (!this.selectedId) return;
+        this.pm.addAirframe(this.selectedId);
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
+    }
+    const specsBtn = root.querySelector('#buy-btn-specs');
+    if (specsBtn && this.selectedId) {
+      specsBtn.onclick = () => this.pm.specs.openInspectModal('airframe', this.selectedId);
+    }
+    const pinBtn = root.querySelector('#buy-pin-current');
+    if (pinBtn) pinBtn.onclick = () => this.pm.openConfigureScreen(this.pm.activeBayIndex || 0);
+  }
+
+  _setMobView(view) {
+    this.mobView = view;
+    const ws = this.el && this.el.querySelector('.buy-workspace');
+    if (ws) ws.dataset.mob = view;
+    this.el.querySelectorAll('[data-buy-mob]').forEach(b => b.classList.toggle('active', b.dataset.buyMob === view));
+    this._lastRenderKey = this.getRenderKey();
+  }
+
   bindEvents() {
     const search = document.getElementById('buy-search-input');
     if (search) {
@@ -140,12 +197,7 @@ class AircraftBuyScreenController {
       search.oninput = (e) => {
         clearTimeout(timer);
         const val = e.target.value;
-        timer = setTimeout(() => {
-          this.search = val;
-          this.render();
-          const next = document.getElementById('buy-search-input');
-          if (next) { next.focus(); next.setSelectionRange(val.length, val.length); }
-        }, 120);
+        timer = setTimeout(() => { this.search = val; this._renderGridOnly(); }, 120);
       };
     }
 
@@ -163,46 +215,25 @@ class AircraftBuyScreenController {
           { value: 'ARMOR', text: 'Armor HP' },
           { value: 'SLOTS', text: 'Hardpoint Slots' }
         ],
-        onChange: (val) => { this.sort = val; this.render(); }
+        onChange: (val) => { this.sort = val; this._renderGridOnly(); }
       });
     }
 
     this.el.querySelectorAll('[data-buy-cat]').forEach(b => {
-      b.onclick = () => { this.category = b.dataset.buyCat; this.render(); };
+      b.onclick = () => {
+        this.category = b.dataset.buyCat;
+        this.el.querySelectorAll('[data-buy-cat]').forEach(p => p.classList.toggle('active', p === b));
+        this._renderGridOnly();
+      };
     });
     this.el.querySelectorAll('[data-buy-mob]').forEach(b => {
-      b.onclick = () => { this.mobView = b.dataset.buyMob; this.render(); };
+      b.onclick = () => this._setMobView(b.dataset.buyMob);
     });
-    this.el.querySelectorAll('[data-right-tab]').forEach(b => {
-      b.onclick = () => { this.rightTab = b.dataset.rightTab; this.render(); };
-    });
-    this.el.querySelectorAll('[data-pick-ac]').forEach(b => {
-      b.onclick = () => {
-        this.selectedId = b.dataset.pickAc;
-        this.rightTab = 'selected';
-        if (window.innerWidth < 900) this.mobView = 'detail';
-        this.render();
-        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
-      };
-    });
-    this.el.querySelectorAll('[data-buy-open-cfg]').forEach(b => {
-      b.onclick = () => this.pm.openConfigureScreen(parseInt(b.dataset.buyOpenCfg, 10));
-    });
+    const grid = this.el.querySelector('.buy-grid');
+    if (grid) this._bindCardPicks(grid);
 
-    const addBtn = document.getElementById('buy-btn-add');
-    if (addBtn) {
-      addBtn.onclick = () => {
-        if (!this.selectedId) return;
-        this.pm.addAirframe(this.selectedId);
-        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
-      };
-    }
-    const specsBtn = document.getElementById('buy-btn-specs');
-    if (specsBtn && this.selectedId) {
-      specsBtn.onclick = () => this.pm.specs.openInspectModal('airframe', this.selectedId);
-    }
-    const pinBtn = document.getElementById('buy-pin-current');
-    if (pinBtn) pinBtn.onclick = () => this.pm.openConfigureScreen(this.pm.activeBayIndex || 0);
+    const rightCol = this.el.querySelector('.buy-right-col');
+    if (rightCol) this._bindSpotlightEvents(rightCol);
     this.el.querySelectorAll('[data-ac-nav]').forEach(b => {
       b.onclick = () => { if (b.dataset.acNav === 'ordnance') this.pm.openOrdnanceScreen('a2a'); };
     });
