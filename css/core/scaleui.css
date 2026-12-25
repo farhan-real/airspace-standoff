@@ -1,0 +1,179 @@
+/* css/core/scaleui.css - Compact buttons, pills, chips, inputs, nav rail, and HUD sizing */
+
+/* Tighter screen headers across all devices */
+.m3-screen-head {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.m3-head-text { gap: 2px; }
+.m3-head-actions { gap: 6px; }
+
+.m3-headline {
+  font-size: clamp(1.22rem, 1.05rem + 0.9vw, 1.95rem);
+  line-height: 1.08;
+}
+
+.m3-subtitle {
+  font-size: 0.84rem;
+  line-height: 1.32;
+}
+
+/* Compact buttons that hug their labels */
+.m3-btn-primary {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 0.82rem;
+  border-radius: 10px;
+  gap: 5px;
+}
+
+.m3-btn-primary.large {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 0.86rem;
+  border-radius: 12px;
+}
+
+.m3-btn-tonal,
+.m3-btn-error {
+  height: 32px;
+  padding: 0 11px;
+  font-size: 0.80rem;
+  gap: 5px;
+}
+
+.m3-btn-text {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 0.78rem;
+}
+
+.m3-btn-sm {
+  height: 27px;
+  padding: 0 9px;
+  font-size: 0.75rem;
+}
+
+.m3-back-btn {
+  height: 28px;
+  padding: 0 10px 0 7px;
+  font-size: 0.78rem;
+  gap: 4px;
+}
+
+.hud-btn {
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  gap: 4px;
+}
+
+.hud-btn.small {
+  height: 25px;
+  min-height: 25px;
+  padding: 0 8px;
+  font-size: 0.72rem;
+}
+
+/* Compact pills, chips, segmented groups, dropdowns, and inputs */
+.m3-connected-group,
+.tool-tabs-row {
+  padding: 2px;
+  gap: 1px;
+}
+
+.m3-seg-btn,
+.tool-tabs-row .settings-tab-btn {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 0.76rem;
+}
+
+.m3-chip {
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  border-radius: 6px;
+}
+
+.cat-pill-btn,
+.shelf-tab-btn {
+  padding: 3px 9px !important;
+  min-height: 24px;
+  font-size: 0.74rem !important;
+}
+
+.cfg-ac-pill,
+.cfg-target-pill {
+  height: 27px;
+  padding: 0 10px;
+  font-size: 0.74rem;
+}
+
+.home-unit-chip {
+  height: 29px;
+  padding: 0 11px 0 8px;
+  font-size: 0.78rem;
+  gap: 6px;
+}
+
+.ord-stock-pill,
+.squad-rem-pill,
+.mode-card-tag {
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.custom-dropdown-trigger,
+.theme-dd-trigger {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 0.76rem;
+  gap: 5px;
+}
+
+.hud-search-input,
+.buy-search-wrap .hud-search-input,
+.ord-search-sort .hud-search-input,
+.presets-search-line .hud-search-input,
+.stored-search {
+  height: 30px;
+  min-height: 30px;
+  max-height: 30px;
+  padding: 0 11px;
+  font-size: 0.80rem;
+}
+
+.ord-card-actions .spec-inspect-btn {
+  height: 27px;
+  padding: 0 10px;
+  font-size: 0.74rem;
+}
+
+/* Tighter Home hero & nav rail */
+.home-title {
+  font-size: clamp(1.85rem, 1.35rem + 2.6vw, 3.8rem);
+  line-height: 0.98;
+}
+
+.home-shell { gap: 14px; }
+.home-hero { gap: 10px; padding-block: clamp(6px, 2vh, 24px); }
+.home-start-cta { min-width: 120px; }
+.home-stat-tile { padding: 11px 13px; border-radius: 14px; gap: 3px; }
+
+.nav-rail { padding: 10px 4px; gap: 4px; }
+.nav-rail-brand { width: 36px; height: 36px; margin-bottom: 4px; border-radius: 10px; }
+.nav-indicator { width: 44px; height: 24px; }
+.nav-dest { font-size: 0.70rem; gap: 2px; padding: 2px 0; }
+.nav-start-btn { width: 54px; min-height: 40px; padding: 4px; margin-top: 6px; font-size: 0.70rem; border-radius: 12px; }
+.nav-util-btn { width: 34px; height: 34px; }
+
+.hud-banner { height: var(--banner-h); padding: 3px 6px; gap: 5px; }
+.command-token-cluster { height: auto; min-height: 28px; padding: 2px 8px; }
+.maneuver-deck-bay {
+  height: var(--deck-h);
+  min-height: var(--deck-h);
+  max-height: var(--deck-h);
+  padding: 4px 7px;
+}
