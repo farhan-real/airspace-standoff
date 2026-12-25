@@ -14,9 +14,9 @@
   display: flex;
   flex-direction: column;
   background: var(--md-modal-bg);
-  border: 1px solid var(--md-outline);
+  border: none;
   border-radius: var(--radius-modal);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.90);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
   font-family: var(--font-untitled-sans);
   overflow: hidden;
   box-sizing: border-box;
@@ -45,7 +45,7 @@
 
 .leaderboard-table-pane {
   background: var(--md-surface-1);
-  border: 1px solid var(--md-outline-subtle);
+  border: none;
   border-radius: 18px;
   display: flex;
   flex-direction: column;
@@ -67,7 +67,7 @@
   padding: 6px 10px;
   background: transparent;
   color: var(--color-moon-mist);
-  border-bottom: 1px solid var(--md-outline-subtle);
+  border-bottom: none;
   font-weight: 700;
   font-size: 0.58rem;
   letter-spacing: 0.4px;
@@ -76,19 +76,16 @@
 .leaderboard-table td {
   padding: 9px 10px;
   background: var(--md-surface-2);
-  border-top: 1px solid var(--md-card-border);
-  border-bottom: 1px solid var(--md-card-border);
+  border: none;
   color: var(--color-moon-mist);
   transition: background-color 0.14s var(--ease-m3), color 0.14s var(--ease-m3);
 }
 
 .leaderboard-table td:first-child {
-  border-left: 1px solid var(--md-card-border);
   border-radius: 12px 0 0 12px;
 }
 
 .leaderboard-table td:last-child {
-  border-right: 1px solid var(--md-card-border);
   border-radius: 0 12px 12px 0;
 }
 
@@ -102,12 +99,11 @@
 .leaderboard-row.selected td {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
-  border-color: rgba(168, 199, 250, 0.28);
 }
 
-.leaderboard-row.selected:hover td { background: var(--jewel-cyan-hover); }
+.leaderboard-row.selected:hover td { background: color-mix(in oklab, var(--md-on-primary-container) 10%, var(--md-primary-container)); }
 
-.leaderboard-row.selected td:first-child { border-left: 2px solid var(--md-primary); }
+.leaderboard-row.selected td:first-child { border-left: 3px solid var(--md-primary); }
 
 .leaderboard-rank-tag {
   font-weight: 700;
@@ -126,9 +122,9 @@
 .rank-bronze { background: var(--md-surface-container-highest); color: var(--md-on-surface); border: none; }
 
 .rank-standard {
-  background: var(--glass-3d-well-bg);
+  background: var(--md-surface-container-highest);
   color: var(--color-moon-mist);
-  border: 1px solid var(--glass-3d-well-border);
+  border: none;
 }
 
 @media (max-width: 900px) {

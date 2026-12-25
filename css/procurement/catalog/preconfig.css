@@ -7,9 +7,9 @@
   max-height: 88dvh !important;
   min-height: 0 !important;
   background: var(--md-modal-bg);
-  border: 1px solid var(--md-outline);
+  border: none;
   border-radius: var(--radius-modal);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.90);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -27,7 +27,7 @@
   min-width: 30px;
 }
 
-.preconfig-toolbar { background: #000000; padding: 9px 14px; border-bottom: 1px solid var(--md-outline-subtle); display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; position: relative; z-index: 30; }
+.preconfig-toolbar { background: var(--md-surface-0); padding: 9px 14px; border-bottom: none; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; position: relative; z-index: 30; }
 
 .preconfig-search-row {
   display: flex;
@@ -82,22 +82,20 @@
 
 .preconfig-card {
   background: var(--md-surface-2);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: none;
   border-radius: 16px;
   padding: 11px 13px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  box-shadow: var(--md-card-shadow);
-  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
+  box-shadow: none;
+  transition: background 0.14s var(--ease-m3);
   box-sizing: border-box;
   min-width: 0;
 }
 
 .preconfig-card:hover {
-  border-color: rgba(0, 229, 255, 0.50);
-  transform: translateY(-1px);
-  box-shadow: var(--glass-3d-card-hover-shadow);
+  background: var(--md-surface-container);
 }
 
 .pc-top-row {
@@ -137,14 +135,14 @@
   font-size: 0.58rem;
   font-family: var(--font-dotdigital);
   font-weight: 700;
-  padding: 2px 5px;
+  padding: 2px 6px;
   border-radius: var(--radius-badge);
-  background: var(--glass-3d-well-bg);
-  border: 1px solid var(--glass-3d-well-border);
+  background: var(--md-surface-container-high);
+  border: none;
   color: var(--theme-accent);
   display: inline-flex;
   align-items: center;
-  box-shadow: var(--glass-3d-well-shadow);
+  box-shadow: none;
 }
 
 .pc-stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 5px; background: var(--md-well); border: none; border-radius: 12px; padding: 6px 8px; font-size: 0.58rem; font-family: var(--font-dotdigital); }
@@ -228,16 +226,16 @@
   flex-shrink: 0;
 }
 
-.pc-footer .spec-inspect-btn { background: var(--glass-3d-btn-bg); border: 1px solid rgba(255, 255, 255, 0.15); color: var(--color-cyan); }
-.pc-footer .spec-inspect-btn:hover { background: var(--glass-3d-btn-bg-hover); color: #ffffff; border-color: var(--color-cyan); transform: translateY(-1px); }
-.pc-footer .btn-export-tpl { background: var(--jewel-green-bg); border: none; color: #c4eed0; }
-.pc-footer .btn-export-tpl:hover { background: var(--jewel-green-hover); border-color: var(--color-green); color: #ffffff; transform: translateY(-1px); }
-.pc-footer .btn-delete-tpl { background: var(--jewel-red-bg); border: 1px solid rgba(255, 56, 100, 0.50); color: #ffe4ec; }
-.pc-footer .btn-delete-tpl:hover { background: var(--jewel-red-hover); border-color: var(--color-red); color: #ffffff; transform: translateY(-1px); }
+.pc-footer .spec-inspect-btn { background: var(--md-surface-container-high); border: none; color: var(--md-primary); }
+.pc-footer .spec-inspect-btn:hover { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
+.pc-footer .btn-export-tpl { background: var(--jewel-green-bg); border: none; color: #d6fae5; }
+.pc-footer .btn-export-tpl:hover { background: var(--jewel-green-hover); color: #ffffff; }
+.pc-footer .btn-delete-tpl { background: var(--jewel-red-bg); border: none; color: var(--md-on-error-container); }
+.pc-footer .btn-delete-tpl:hover { background: var(--jewel-red-hover); color: #ffffff; }
 
 .pc-footer .btn-deploy-tpl { background: var(--md-primary); border: none; color: var(--md-on-primary); font-weight: 700; padding: 0 15px; border-radius: var(--radius-pill); }
 
-.pc-footer .btn-deploy-tpl:hover { background: #bed6fc; color: var(--md-on-primary); }
+.pc-footer .btn-deploy-tpl:hover { background: var(--md-primary-fixed); color: var(--md-on-primary); }
 
 @media (max-width: 768px) {
   .inspect-window.preconfig-window {

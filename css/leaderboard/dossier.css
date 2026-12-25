@@ -2,7 +2,7 @@
 
 .leaderboard-detail-pane {
   background: var(--md-surface-1);
-  border: 1px solid var(--md-outline-subtle);
+  border: none;
   border-radius: 18px;
   display: flex;
   flex-direction: column;
@@ -15,14 +15,14 @@
 
 .dossier-header-box {
   background: var(--md-surface-2);
-  border: 1px solid var(--md-card-border);
+  border: none;
   border-radius: 16px;
   padding: 12px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  box-shadow: var(--md-card-shadow);
+  box-shadow: none;
 }
 
 .dossier-header-right {
@@ -58,9 +58,9 @@
 }
 
 .btn-delete-sortie {
-  background: var(--jewel-red-bg) !important;
-  border: 1px solid rgba(255, 56, 100, 0.50) !important;
-  color: #ffe4ec !important;
+  background: var(--md-error-container) !important;
+  border: none !important;
+  color: var(--md-on-error-container) !important;
   width: 28px !important;
   height: 28px !important;
   min-width: 28px !important;
@@ -74,7 +74,6 @@
 
 .btn-delete-sortie:hover {
   background: var(--jewel-red-hover) !important;
-  border-color: var(--color-red) !important;
   color: #ffffff !important;
 }
 
@@ -122,30 +121,29 @@
 }
 
 .dossier-podium-card {
-  background: var(--glass-3d-card-bg);
-  border: 1px solid var(--glass-3d-card-border);
-  border-top: 1px solid var(--liquid-glass-border-top);
+  background: var(--md-surface-container);
+  border: none;
   border-radius: var(--radius-card);
-  padding: 5px 6px;
+  padding: 8px 9px;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  box-shadow: var(--glass-3d-card-shadow);
+  box-shadow: none;
 }
 
-.dossier-podium-card.team-blue { background: #131c2b !important; border: none !important; }
+.dossier-podium-card.team-blue { background: color-mix(in oklab, var(--md-primary-container) 45%, var(--md-surface-container)) !important; border: none !important; }
 
-.dossier-podium-card.team-blue.rank-1 { border: 1.5px solid var(--color-amber) !important; background: var(--jewel-amber-bg) !important; }
+.dossier-podium-card.team-blue.rank-1 { border: none !important; background: var(--md-tertiary-container) !important; }
 
 .dossier-podium-card.team-blue.rank-2 { border: none !important; background: var(--md-primary-container) !important; }
 
 .dossier-podium-card.team-blue.rank-3 { border: none !important; background: var(--md-surface-3) !important; }
 
-.dossier-podium-card.team-red { background: #261217 !important; border: none !important; }
+.dossier-podium-card.team-red { background: color-mix(in oklab, var(--md-error-container) 45%, var(--md-surface-container)) !important; border: none !important; }
 
-.dossier-podium-card.team-red.rank-1 { border: 1.5px solid var(--color-amber) !important; background: var(--jewel-amber-bg) !important; }
+.dossier-podium-card.team-red.rank-1 { border: none !important; background: var(--md-tertiary-container) !important; }
 
-.dossier-podium-card.team-red.rank-2 { border: none !important; background: var(--jewel-red-bg) !important; }
+.dossier-podium-card.team-red.rank-2 { border: none !important; background: var(--md-error-container) !important; }
 
 .dossier-podium-card.team-red.rank-3 { border: none !important; background: var(--md-surface-3) !important; }
 

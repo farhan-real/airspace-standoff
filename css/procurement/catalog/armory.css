@@ -88,8 +88,8 @@
 .hud-search-input:focus { border-color: var(--md-primary); background: var(--md-surface-3); }
 
 .catalog-search-clear {
-  background: var(--jewel-red-bg);
-  border: 1px solid rgba(255, 56, 100, 0.45);
+  background: var(--md-error-container);
+  border: none;
   border-radius: var(--radius-input);
   width: 29px;
   height: 29px;
@@ -98,12 +98,11 @@
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background 0.14s ease;
 }
 
 .catalog-search-clear:hover {
   background: var(--jewel-red-hover);
-  border-color: var(--color-red);
 }
 
 .shelf-helper-bar {
@@ -146,8 +145,8 @@
   grid-column: 1 / -1;
   text-align: center;
   padding: 28px 14px;
-  background: rgba(0, 0, 0, 0.75);
-  border: 1px dashed rgba(255, 255, 255, 0.14);
+  background: var(--md-surface-container-low);
+  border: none;
   border-radius: var(--radius-card);
   color: var(--color-moon-mist);
   font-family: var(--font-dotdigital);
@@ -210,9 +209,9 @@
 }
 
 .badge-slots {
-  background: rgba(0, 229, 255, 0.12);
-  border: 1px solid rgba(0, 229, 255, 0.34);
-  color: var(--color-cyan);
+  background: var(--md-primary-container);
+  border: none;
+  color: var(--md-on-primary-container);
   padding: 2px 6px;
   border-radius: var(--radius-badge);
   font-size: 0.58rem;
@@ -295,12 +294,10 @@
 }
 
 .btn-quick-equip:hover:not(:disabled) {
-  background: var(--jewel-cyan-hover);
-  border-color: var(--color-cyan);
-  transform: translateY(-1px);
+  background: color-mix(in oklab, var(--md-on-primary-container) 12%, var(--md-primary-container));
 }
 
-.btn-quick-equip:active:not(:disabled) { transform: translateY(1px); box-shadow: var(--glass-3d-btn-active-shadow); }
+.btn-quick-equip:active:not(:disabled) { transform: scale(0.97); }
 
 @media (hover: hover) and (pointer: fine) {
   .catalog-item-card:hover {

@@ -56,7 +56,7 @@
 
 .cdd-label {
   font-size: 0.58rem;
-  color: var(--color-cyan);
+  color: var(--md-primary);
   font-weight: 700;
   letter-spacing: 0.5px;
   flex-shrink: 0;
@@ -100,10 +100,10 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  background: var(--md-surface-container);
+  background: var(--md-surface-container-high);
   border: none;
   border-radius: 16px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52);
   z-index: 6500;
   flex-direction: column;
   padding: 6px;
@@ -227,7 +227,7 @@
     padding: 2px 9px;
   }
   .custom-dropdown-menu {
-    background: #0e1016 !important;
+    background: var(--md-surface-container-high);
   }
   #cdd-budget .custom-dropdown-trigger {
     min-width: 125px;
