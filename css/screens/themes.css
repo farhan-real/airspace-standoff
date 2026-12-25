@@ -1,61 +1,166 @@
-/* css/screens/themes.css - Theme picker pill row (used on Home top-right and Settings) */
+/* css/screens/themes.css - Material 3 Expressive theme dropdown (Home top-right and Settings) */
 
-.theme-picker-wrap {
+.theme-dd {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  min-width: 0;
+}
+
+.theme-dd.open {
+  z-index: 6200;
+}
+
+.theme-dd-trigger {
+  appearance: none;
+  border: none;
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+  height: 38px;
+  padding: 0 14px 0 14px;
+  border-radius: var(--md-shape-full);
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--md-surface-container-low);
-  padding: 4px 6px 4px 12px;
-  border-radius: var(--md-shape-full);
-  flex-wrap: wrap;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition:
+    background var(--md-dur-short) var(--md-spring-effects),
+    border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
 }
 
-.theme-picker-label {
+.theme-dd-trigger:hover,
+.theme-dd.open .theme-dd-trigger {
+  background: var(--md-surface-container-high);
+}
+
+.theme-dd.open .theme-dd-trigger {
+  border-radius: var(--md-shape-lg);
+}
+
+.theme-dd-label {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 700;
-  color: var(--md-on-surface-variant);
+  color: var(--md-primary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.theme-picker-pills {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  flex-wrap: wrap;
+.theme-dd-val {
+  color: var(--md-on-surface);
+  font-weight: 600;
 }
 
-.theme-pick-btn {
-  border: none;
-  background: transparent;
-  color: var(--md-on-surface-variant);
-  height: 30px;
-  padding: 0 10px;
-  border-radius: var(--md-shape-full);
+.theme-dd-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
+  justify-content: center;
+  opacity: 0.78;
+  transition: transform var(--md-dur-short) var(--md-spring-effects);
+}
+
+.theme-dd.open .theme-dd-arrow {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.theme-dd-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 236px;
+  max-width: min(290px, calc(100vw - 24px));
+  background: var(--md-surface-container-high);
+  border: none;
+  border-radius: var(--md-shape-lg-inc);
+  padding: 6px;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 6500;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56);
+}
+
+.theme-dd.open .theme-dd-menu {
+  display: flex;
+  transform-origin: top right;
+}
+
+.theme-dd.open .theme-dd-menu[data-placement="top"] {
+  transform-origin: bottom right;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-dd.open .theme-dd-menu {
+    animation: themeDdIn 140ms var(--md-spring-effects) both;
+  }
+}
+
+@keyframes themeDdIn {
+  from { opacity: 0; transform: scale(0.96); }
+}
+
+.theme-dd-opt {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface);
+  border-radius: var(--md-shape-md);
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
   cursor: pointer;
-  white-space: nowrap;
+  width: 100%;
   transition: background var(--md-dur-short) var(--md-spring-effects), color var(--md-dur-short) var(--md-spring-effects);
 }
 
-.theme-pick-btn:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); }
-.theme-pick-btn.active { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
+.theme-dd-opt:hover {
+  background: var(--md-surface-container-highest);
+}
+
+.theme-dd-opt.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.theme-dd-opt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.theme-dd-opt-main {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.theme-dd-opt-sub {
+  font-family: var(--font-mono);
+  font-size: 0.60rem;
+  opacity: 0.78;
+  line-height: 1.2;
+  white-space: nowrap;
+}
 
 .theme-dots {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
+  flex-shrink: 0;
 }
 
 .theme-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: var(--md-shape-full);
   display: inline-block;
 }
