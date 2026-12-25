@@ -55,10 +55,10 @@ class SimulationRules {
 
     const els = this.getEls();
     const last = this._last;
-    const nextW = Math.min(100, (currentTokens / maxToken) * 100).toFixed(1) + '%';
+    const nextW = (100 - Math.min(100, (currentTokens / maxToken) * 100)).toFixed(1) + '%';
     const nextVal = currentTokens.toFixed(1) + ' / ' + maxToken.toFixed(1);
     const nextRate = '+' + currentRegen.toFixed(1) + '/s';
-    if (els.tokenBar && last.tokenW !== nextW) { last.tokenW = nextW; els.tokenBar.style.width = nextW; }
+    if (els.tokenBar && last.tokenW !== nextW) { last.tokenW = nextW; els.tokenBar.style.clipPath = `inset(0 ${nextW} 0 0 round 9999px)`; }
     if (els.tokenVal && last.tokenVal !== nextVal) { last.tokenVal = nextVal; els.tokenVal.textContent = nextVal; }
     if (els.tokenRate && last.tokenRate !== nextRate) { last.tokenRate = nextRate; els.tokenRate.textContent = nextRate; }
   }

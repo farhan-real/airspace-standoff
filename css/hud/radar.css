@@ -198,11 +198,13 @@ body.safe-zone-on .mobile-steering-overlay {
   height: 38px;
   border-radius: var(--md-shape-full);
   touch-action: manipulation;
-  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
+  transition:
+    background-color var(--md-dur-short) var(--md-spring-effects),
+    transform var(--md-dur-short) var(--md-spring-spatial-fast);
 }
 
 .mobile-steer-btn:active {
   background: var(--md-primary);
   color: var(--md-on-primary);
-  border-radius: var(--md-shape-md);
+  transform: scale(0.96);
 }

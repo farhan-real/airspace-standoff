@@ -58,7 +58,7 @@ class AvionicsRosterDisplay {
             <span class="tcard-callsign" style="color:${teamColor};">${callsignText} <i class="tcard-model">[${specText}]</i></span>
             <span class="tcard-hp">${displayHp} / ${a.maxHp} HP</span>
           </div>
-          <div class="tcard-hp-bar"><div class="tcard-hp-fill" style="width:${((a.hp / a.maxHp) * 100)}%;background:${hpColor};"></div></div>
+          <div class="tcard-hp-bar"><div class="tcard-hp-fill" style="transform:translateX(${Math.max(0, Math.min(100, (a.hp / a.maxHp) * 100)) - 100}%);background:${hpColor};"></div></div>
           <div class="tcard-metrics">
             <div class="tcard-metric-cell"><span>SPD:</span><b class="tcard-spd" style="color:${spdColor};">M ${machNum.toFixed(2)}</b></div>
             <div class="tcard-metric-cell"><span>ALT:</span><b class="tcard-alt" style="color:${altColor};">FL${Math.round((a.altFt || 30000) / 100)}</b></div>
@@ -144,7 +144,7 @@ class AvionicsRosterDisplay {
           cached.hpEl.style.color = displayHp <= 1 ? 'var(--stat-tier-5)' : (displayHp <= 2 ? 'var(--stat-tier-4)' : 'var(--stat-tier-2)');
         }
         if (cached.hpFill) {
-          cached.hpFill.style.width = `${((a.hp / a.maxHp) * 100)}%`;
+          cached.hpFill.style.transform = `translateX(${Math.max(0, Math.min(100, (a.hp / a.maxHp) * 100)) - 100}%)`;
           cached.hpFill.style.background = displayHp <= 1 ? 'var(--stat-tier-5)' : (displayHp <= 2 ? 'var(--stat-tier-4)' : 'var(--stat-tier-2)');
         }
       }

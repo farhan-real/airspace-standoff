@@ -147,10 +147,12 @@ body.safe-zone-on .hud-banner {
 }
 
 .token-bar-fill {
+  width: 100%;
   height: 100%;
   border-radius: var(--md-shape-full);
   background: linear-gradient(90deg, var(--stat-tier-2), var(--md-primary));
-  transition: width var(--md-dur-short) var(--md-spring-effects);
+  clip-path: inset(0 0% 0 0 round 9999px);
+  transition: clip-path var(--md-dur-short) var(--md-spring-effects);
 }
 
 .victory-tracker {

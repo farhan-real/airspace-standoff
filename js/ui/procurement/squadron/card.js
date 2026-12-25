@@ -165,7 +165,7 @@ class RosterCardBuilder {
           <div class="metric-block"><div class="metric-meta"><span>STATIONS:</span>${metrics ? metrics.stationsBadgeHtml : '<span>--</span>'}</div></div>
           <div class="metric-block">
             <div class="metric-meta"><span>PAYLOAD:</span><span><b style="color:${weightColor};">${weightCategory}</b> ${wrPercent}% (${totalMass}kg)</span></div>
-            <div class="weight-bar-bg"><div class="weight-bar-fill ${wrPercent > 80 ? 'overload' : (wrPercent > 60 ? 'heavy' : '')}" style="width:${Math.min(100, wrPercent)}%;"></div></div>
+            <div class="weight-bar-bg"><div class="weight-bar-fill ${wrPercent > 80 ? 'overload' : (wrPercent > 60 ? 'heavy' : '')}" style="transform:translateX(${Math.min(100, wrPercent) - 100}%);"></div></div>
           </div>
         </div>
       </div>

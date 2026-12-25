@@ -206,8 +206,10 @@
 
 .inspection-probability-bar i {
   display: block;
+  width: 100%;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--stat-tier-5), var(--md-secondary) 50%, var(--stat-tier-2));
-  transition: width 0.2s ease;
+  clip-path: inset(0 100% 0 0 round 9999px);
+  transition: clip-path 0.2s ease;
 }

@@ -191,7 +191,7 @@ class InspectionSolutionsRenderer {
           <b>TERMINAL INTERCEPT ESTIMATE</b>
           <span class="inspection-probability-value">${pkPct}% Pk</span>
         </div>
-        <div class="inspection-probability-bar"><i style="width:${pkPct}%;"></i></div>
+        <div class="inspection-probability-bar"><i style="clip-path: inset(0 ${100 - pkPct}% 0 0 round 9999px);"></i></div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font:600 0.62rem var(--font-dotdigital); color:var(--color-moon-mist); margin-top:4px;">
           <div>MISSILE: <b style="color:var(--color-ice-highlight);">${w.name || 'MISSILE'}</b></div>
           <div>SEEKER: <b style="color:var(--stat-tier-2);">${w.seeker || 'GUIDED'}</b></div>

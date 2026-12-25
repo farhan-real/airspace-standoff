@@ -199,10 +199,12 @@
 }
 
 .pk-progress-fill {
+  width: 100%;
   height: 100%;
   border-radius: var(--md-shape-full);
   background: linear-gradient(90deg, var(--md-primary), var(--stat-tier-2));
-  transition: width var(--md-dur-short) var(--md-spring-effects);
+  clip-path: inset(0 100% 0 0 round 9999px);
+  transition: clip-path var(--md-dur-short) var(--md-spring-effects);
 }
 
 .btn-fire-pylon {
@@ -217,7 +219,9 @@
   margin-top: 2px;
   cursor: pointer;
   border-radius: var(--md-shape-full);
-  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
+  transition:
+    background-color var(--md-dur-short) var(--md-spring-effects),
+    transform var(--md-dur-short) var(--md-spring-spatial-fast);
 }
 
 .btn-fire-pylon.cannon-burst-btn {
@@ -231,7 +235,7 @@
 }
 
 .btn-fire-pylon:active:not(:disabled) {
-  border-radius: var(--md-shape-md);
+  transform: scale(0.97);
 }
 
 .btn-fire-pylon:disabled {

@@ -162,9 +162,9 @@ class AvionicsUI {
       this.setFastText(hpValEl, 'hpVal', '0 / 0 HP');
       this.setFastColor(hpValEl, 'hpValCol', 'var(--md-on-surface-variant)');
       if (hpFillEl) {
-        if (this._cachedStyles.hpFillW !== '0%') {
-          this._cachedStyles.hpFillW = '0%';
-          hpFillEl.style.width = '0%';
+        if (this._cachedStyles.hpFillW !== '-100%') {
+          this._cachedStyles.hpFillW = '-100%';
+          hpFillEl.style.transform = 'translateX(-100%)';
         }
       }
       if (hpBarEl && this._cachedStyles.hpAria !== '0') {
@@ -175,7 +175,7 @@ class AvionicsUI {
       this.setFastColor(hudHpTag, 'hudHpCol', 'var(--md-on-surface-variant)');
       this.setFastText(stressValEl, 'stress', '0.00');
       if (stressValEl) stressValEl.style.color = 'var(--md-on-surface-variant)';
-      if (stressFillEl) stressFillEl.style.width = '0%';
+      if (stressFillEl) stressFillEl.style.transform = 'translateX(-100%)';
       if (glocEl) glocEl.classList.add('hidden');
       if (stressWarnEl) stressWarnEl.classList.add('hidden');
       if (this.game.deckManager) {
@@ -205,10 +205,10 @@ class AvionicsUI {
     this.setFastText(hpValEl, 'hpVal', `${displayHp} / ${maxHp} HP`);
     this.setFastColor(hpValEl, 'hpValCol', hpColor);
     if (hpFillEl) {
-      const nextHpW = `${hpPct}%`;
+      const nextHpW = `${hpPct - 100}%`;
       if (this._cachedStyles.hpFillW !== nextHpW) {
         this._cachedStyles.hpFillW = nextHpW;
-        hpFillEl.style.width = nextHpW;
+        hpFillEl.style.transform = `translateX(${nextHpW})`;
       }
       if (this._cachedStyles.hpFillBg !== hpColor) {
         this._cachedStyles.hpFillBg = hpColor;
@@ -305,10 +305,10 @@ class AvionicsUI {
       stressValEl.style.color = u.isCoffin ? 'var(--md-secondary)' : this.getStressColor(stressVal);
     }
     if (stressFillEl) {
-      const nextStressW = u.isCoffin ? '0%' : Math.round(stressVal * 100) + '%';
+      const nextStressW = u.isCoffin ? '-100%' : `${Math.min(100, Math.round(stressVal * 100)) - 100}%`;
       if (this._cachedStyles.stressFillW !== nextStressW) {
         this._cachedStyles.stressFillW = nextStressW;
-        stressFillEl.style.width = nextStressW;
+        stressFillEl.style.transform = `translateX(${nextStressW})`;
       }
     }
     if (glocEl) glocEl.classList.toggle('hidden', u.isCoffin || u.glocTimer <= 0);

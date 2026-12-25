@@ -138,9 +138,11 @@
 }
 
 .tcard-hp-fill {
+  width: 100%;
   height: 100%;
   border-radius: var(--md-shape-full);
-  transition: width 0.15s ease;
+  transform: translateX(0%);
+  transition: transform 0.15s ease;
 }
 
 .tcard-metrics {
