@@ -1,10 +1,31 @@
-/* css/core/scalemobile.css - Compact phone card, HUD, and portrait cockpit overrides */
+/* css/core/scalemobile.css - Compact phone/tablet card chrome and portrait cockpit layout */
 
 @media (max-width: 899px), (max-height: 540px) and (max-width: 1024px) {
-  .home-shell { gap: 14px; }
-  .home-hero { gap: 10px; padding-block: 8px 4px; }
-  .home-cta-row { gap: 8px; margin-top: 2px; }
-  .home-nav-row { gap: 6px; }
+  .m3-screen-head { gap: 5px; margin-bottom: 6px; }
+  .m3-btn-primary { height: 30px; padding: 0 10px; font-size: 0.78rem; }
+  .m3-btn-primary.large { height: 33px; padding: 0 13px; font-size: 0.82rem; }
+  .m3-btn-tonal,
+  .m3-btn-error { height: 28px; padding: 0 9px; font-size: 0.76rem; }
+  .m3-btn-sm { height: 25px; padding: 0 8px; font-size: 0.74rem; }
+  .m3-back-btn { height: 26px; padding: 0 8px 0 6px; font-size: 0.75rem; }
+  .m3-seg-btn,
+  .tool-tabs-row .settings-tab-btn { height: 24px; padding: 0 8px; font-size: 0.74rem; }
+  .home-unit-chip { height: 26px; padding: 0 9px 0 7px; font-size: 0.75rem; }
+  .custom-dropdown-trigger,
+  .theme-dd-trigger { height: 26px; padding: 0 8px; font-size: 0.74rem; }
+  .hud-search-input,
+  .buy-search-wrap .hud-search-input,
+  .ord-search-sort .hud-search-input,
+  .presets-search-line .hud-search-input,
+  .stored-search { height: 27px; min-height: 27px; max-height: 27px; font-size: 0.76rem; }
+
+  .home-shell { gap: 10px; }
+  .home-hero { gap: 7px; padding-block: 4px 2px; }
+  .home-cta-row { gap: 6px; margin-top: 2px; }
+  .home-nav-row { gap: 5px; }
+  .home-top-utils { gap: 4px; }
+  .home-top-right { gap: 6px; }
+
   .home-stat-tile,
   .mode-card,
   .budget-panel,
@@ -23,62 +44,72 @@
   .ord-footer,
   .presets-screen-toolbar {
     padding: var(--ui-card-pad);
-    border-radius: 16px;
+    border-radius: 12px;
+    gap: var(--ui-gap);
   }
 
   .buy-card,
   .ord-card,
   .doctrine-card {
-    padding: 11px 12px;
-    border-radius: 14px;
-    gap: 7px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    gap: 5px;
+  }
+
+  .buy-card-stat,
+  .ord-stats-grid,
+  .sq-ov-stat,
+  .buy-spot-kv,
+  .cfgp-stat {
+    padding: 4px 6px;
+    border-radius: 6px;
   }
 
   .squad-cards-grid,
   .buy-grid,
   .ord-grid,
   .mode-cards-grid,
-  .doctrine-grid {
-    gap: var(--ui-gap);
-  }
-
-  .home-summary-grid { gap: var(--ui-gap); }
+  .doctrine-grid,
+  .home-summary-grid,
   .buy-screen-shell,
   .ord-screen-shell,
   .cfg-shell,
   .tool-screen-shell,
-  .presets-screen-shell { gap: var(--ui-gap); }
-
-  .hud-btn.small {
-    height: 26px;
-    min-height: 26px;
-    padding: 0 9px;
-    font-size: 0.62rem;
+  .presets-screen-shell {
+    gap: var(--ui-gap);
   }
 
-  .mobile-steer-btn {
-    height: 30px;
-    padding: 0 11px;
-    font-size: 0.6rem;
-  }
+  /* Compact bottom nav bar */
+  .nav-rail { padding: 3px 4px calc(3px + env(safe-area-inset-bottom, 0px)); }
+  .nav-dest { min-width: 36px; font-size: 0.68rem; gap: 1px; }
+  .nav-indicator { width: 28px; height: 19px; }
+  .nav-indicator svg { width: 16px; height: 16px; }
+  .nav-start-btn { width: auto; min-height: 28px; padding: 0 9px; font-size: 0.72rem; margin-top: 0; }
 
-  .radar-floating-cam-bar { height: 30px; }
+  /* Compact combat HUD controls */
+  .time-btn,
+  .pvp-team-btn { height: 23px; padding: 0 7px; font-size: 0.72rem; }
+  .match-timer-block,
+  .victory-tracker { padding: 2px 8px; gap: 5px; }
+  .hud-btn.small { height: 24px; min-height: 24px; padding: 0 7px; font-size: 0.70rem; }
+  .mobile-steer-btn { height: 27px; padding: 0 9px; font-size: 0.70rem; }
+  .radar-floating-cam-bar { height: 26px; padding: 2px 3px; }
   .radar-floating-cam-bar .cam-btn,
   .radar-floating-cam-bar .prominent-cam-btn {
-    height: 24px;
-    min-width: 68px;
-    font-size: 0.54rem;
-    padding: 0 8px;
+    height: 22px;
+    min-width: 60px;
+    font-size: 0.68rem;
+    padding: 0 7px;
   }
-
-  .rwr-warning-box { padding: 5px 9px; }
+  .rwr-warning-box { padding: 4px 7px; }
   .maneuver-card {
-    width: 158px;
-    min-width: 158px;
-    max-width: 158px;
-    height: calc(var(--deck-h) - 12px);
-    min-height: calc(var(--deck-h) - 12px);
-    max-height: calc(var(--deck-h) - 12px);
+    width: 152px;
+    min-width: 152px;
+    max-width: 152px;
+    height: calc(var(--deck-h) - 10px);
+    min-height: calc(var(--deck-h) - 10px);
+    max-height: calc(var(--deck-h) - 10px);
+    padding: 4px 7px;
   }
 }
 
@@ -86,15 +117,15 @@
 @media (max-width: 599px) and (orientation: portrait) {
   .cockpit-workspace {
     flex-direction: column !important;
-    gap: 6px !important;
-    padding: 6px !important;
+    gap: 5px !important;
+    padding: 5px !important;
   }
 
   #pane-radar.radar-viewport {
     flex: 1 1 58% !important;
     width: 100% !important;
     height: auto !important;
-    min-height: 200px !important;
+    min-height: 190px !important;
   }
 
   #pane-mfd.active-unit-mfd {
@@ -102,17 +133,19 @@
     width: 100% !important;
     height: auto !important;
     max-height: 44% !important;
+    padding: 6px !important;
+    gap: 5px !important;
   }
 
   .radar-flight-hud {
-    top: 6px;
-    left: 6px;
+    top: 5px;
+    left: 5px;
     max-width: calc(100% - 92px);
     gap: 4px;
   }
 
-  .rfh-panel { padding: 4px 7px; }
-  .rfh-num { font-size: 0.8rem; }
-  .rfh-cs { font-size: 0.7rem; }
+  .rfh-panel { padding: 3px 6px; }
+  .rfh-num { font-size: 0.88rem; }
+  .rfh-cs { font-size: 0.78rem; }
   .rfh-sub-pills { display: none; }
 }

@@ -1,174 +1,272 @@
-/* css/core/scale.css - Device-based UI scale tokens for phone, tablet, and PC */
+/* css/core/scale.css - Readable font scale and compact control sizing by device */
 
 :root {
-  --ui-auto-font: 15.5px;
+  --ui-auto-font: 16px;
   --ui-scale-mult: 1;
-  --ui-pad-y: 24px;
-  --ui-pad-x: 28px;
-  --ui-card-pad: 18px;
-  --ui-gap: 14px;
-  --nav-rail-w: 88px;
-  --mfd-w: 304px;
-  --banner-h: 46px;
-  --deck-h: 118px;
+  --ui-pad-y: 14px;
+  --ui-pad-x: 18px;
+  --ui-card-pad: 12px;
+  --ui-gap: 10px;
+  --nav-rail-w: 68px;
+  --mfd-w: 296px;
+  --banner-h: 42px;
+  --deck-h: 104px;
 }
 
 html {
-  font-size: clamp(10.5px, calc(var(--ui-auto-font) * var(--ui-scale-mult)), 20px);
+  font-size: clamp(12.5px, calc(var(--ui-auto-font) * var(--ui-scale-mult)), 21px);
 }
 
-html[data-ui-scale="compact"] { --ui-scale-mult: 0.85; }
+html[data-ui-scale="compact"] { --ui-scale-mult: 0.90; }
 html[data-ui-scale="normal"] { --ui-scale-mult: 1; }
-html[data-ui-scale="large"] { --ui-scale-mult: 1.15; }
+html[data-ui-scale="large"] { --ui-scale-mult: 1.12; }
 
 /* Wide desktop / large monitors */
 @media (min-width: 1680px) and (min-height: 700px) {
   :root {
-    --ui-auto-font: 16.5px;
-    --ui-pad-y: 28px;
-    --ui-pad-x: 36px;
-    --ui-card-pad: 20px;
-    --ui-gap: 16px;
-    --nav-rail-w: 96px;
-    --mfd-w: 332px;
-    --banner-h: 48px;
-    --deck-h: 124px;
+    --ui-auto-font: 17px;
+    --ui-pad-y: 18px;
+    --ui-pad-x: 24px;
+    --ui-card-pad: 14px;
+    --ui-gap: 12px;
+    --nav-rail-w: 76px;
+    --mfd-w: 320px;
+    --banner-h: 44px;
+    --deck-h: 112px;
   }
 }
 
 /* Tablet and small laptops */
 @media (min-width: 900px) and (max-width: 1199px) and (min-height: 541px) {
   :root {
-    --ui-auto-font: 14.5px;
-    --ui-pad-y: 16px;
-    --ui-pad-x: 18px;
-    --ui-card-pad: 15px;
-    --ui-gap: 12px;
-    --nav-rail-w: 74px;
-    --mfd-w: 256px;
-    --banner-h: 44px;
-    --deck-h: 104px;
+    --ui-auto-font: 15.5px;
+    --ui-pad-y: 12px;
+    --ui-pad-x: 14px;
+    --ui-card-pad: 10px;
+    --ui-gap: 8px;
+    --nav-rail-w: 62px;
+    --mfd-w: 248px;
+    --banner-h: 40px;
+    --deck-h: 94px;
   }
 }
 
 /* Large phones / small tablets */
 @media (min-width: 600px) and (max-width: 899px) and (min-height: 541px) {
   :root {
-    --ui-auto-font: 13.5px;
-    --ui-pad-y: 14px;
-    --ui-pad-x: 14px;
-    --ui-card-pad: 13px;
-    --ui-gap: 10px;
-    --mfd-w: 236px;
-    --banner-h: 42px;
-    --deck-h: 92px;
+    --ui-auto-font: 15px;
+    --ui-pad-y: 10px;
+    --ui-pad-x: 10px;
+    --ui-card-pad: 9px;
+    --ui-gap: 7px;
+    --mfd-w: 232px;
+    --banner-h: 38px;
+    --deck-h: 86px;
   }
 }
 
 /* Phone portrait */
 @media (max-width: 599px) {
   :root {
-    --ui-auto-font: 12.5px;
-    --ui-pad-y: 10px;
-    --ui-pad-x: 10px;
-    --ui-card-pad: 11px;
-    --ui-gap: 8px;
+    --ui-auto-font: 15px;
+    --ui-pad-y: 8px;
+    --ui-pad-x: 8px;
+    --ui-card-pad: 8px;
+    --ui-gap: 6px;
     --mfd-w: 100%;
-    --banner-h: 40px;
-    --deck-h: 80px;
+    --banner-h: 38px;
+    --deck-h: 78px;
   }
 }
 
 /* Phone landscape / short screens */
 @media (max-height: 540px) and (max-width: 1024px) {
   :root {
-    --ui-auto-font: 11.5px;
-    --ui-pad-y: 8px;
-    --ui-pad-x: 10px;
-    --ui-card-pad: 10px;
-    --ui-gap: 7px;
-    --mfd-w: 212px;
+    --ui-auto-font: 14.5px;
+    --ui-pad-y: 6px;
+    --ui-pad-x: 8px;
+    --ui-card-pad: 7px;
+    --ui-gap: 5px;
+    --mfd-w: 214px;
     --banner-h: 36px;
-    --deck-h: 48px;
+    --deck-h: 52px;
   }
 }
 
-/* Scale fixed pixel controls proportionally with root font-size */
+/* Tighter screen headers across all devices */
 .m3-screen-head {
-  gap: 0.75rem;
-  margin-bottom: clamp(10px, 1.8vw, 24px);
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
+.m3-head-text { gap: 2px; }
+.m3-head-actions { gap: 6px; }
+
 .m3-headline {
-  font-size: clamp(1.35rem, 1.05rem + 1.4vw, 2.5rem);
+  font-size: clamp(1.22rem, 1.05rem + 0.9vw, 1.95rem);
+  line-height: 1.08;
 }
 
 .m3-subtitle {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
+  line-height: 1.32;
 }
 
+/* Compact buttons that hug their labels */
 .m3-btn-primary {
-  height: 2.85rem;
-  padding: 0 1.4rem;
-  font-size: 0.84rem;
+  height: 34px;
+  padding: 0 13px;
+  font-size: 0.82rem;
+  border-radius: 10px;
+  gap: 5px;
 }
 
 .m3-btn-primary.large {
-  height: 3.15rem;
-  padding: 0 1.8rem;
-  font-size: 0.92rem;
+  height: 38px;
+  padding: 0 16px;
+  font-size: 0.86rem;
+  border-radius: 12px;
 }
 
 .m3-btn-tonal,
 .m3-btn-error {
-  height: 2.55rem;
-  padding: 0 1.15rem;
-  font-size: 0.82rem;
+  height: 32px;
+  padding: 0 11px;
+  font-size: 0.80rem;
+  gap: 5px;
 }
 
 .m3-btn-text {
-  height: 2.35rem;
-  padding: 0 0.85rem;
-}
-
-.m3-btn-sm {
-  height: 2.2rem;
-  padding: 0 0.85rem;
-  font-size: 0.76rem;
-}
-
-.m3-back-btn {
-  height: 2.35rem;
-  padding: 0 0.95rem 0 0.75rem;
-  font-size: 0.8rem;
-}
-
-.m3-seg-btn {
-  height: 2.05rem;
-  padding: 0 0.85rem;
-  font-size: 0.76rem;
-}
-
-.home-title {
-  font-size: clamp(2.1rem, 1.35rem + 3.8vw, 5.2rem);
-}
-
-.home-start-cta {
-  min-width: min(190px, 46vw);
-}
-
-.home-unit-chip {
-  height: 2.35rem;
-  padding: 0 0.95rem 0 0.75rem;
+  height: 28px;
+  padding: 0 8px;
   font-size: 0.78rem;
 }
 
-.hud-banner {
-  height: var(--banner-h);
+.m3-btn-sm {
+  height: 27px;
+  padding: 0 9px;
+  font-size: 0.75rem;
 }
 
+.m3-back-btn {
+  height: 28px;
+  padding: 0 10px 0 7px;
+  font-size: 0.78rem;
+  gap: 4px;
+}
+
+.hud-btn {
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  gap: 4px;
+}
+
+.hud-btn.small {
+  height: 25px;
+  min-height: 25px;
+  padding: 0 8px;
+  font-size: 0.72rem;
+}
+
+/* Compact pills, chips, segmented groups, dropdowns, and inputs */
+.m3-connected-group,
+.tool-tabs-row {
+  padding: 2px;
+  gap: 1px;
+}
+
+.m3-seg-btn,
+.tool-tabs-row .settings-tab-btn {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 0.76rem;
+}
+
+.m3-chip {
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  border-radius: 6px;
+}
+
+.cat-pill-btn,
+.shelf-tab-btn {
+  padding: 3px 9px !important;
+  min-height: 24px;
+  font-size: 0.74rem !important;
+}
+
+.cfg-ac-pill,
+.cfg-target-pill {
+  height: 27px;
+  padding: 0 10px;
+  font-size: 0.74rem;
+}
+
+.home-unit-chip {
+  height: 29px;
+  padding: 0 11px 0 8px;
+  font-size: 0.78rem;
+  gap: 6px;
+}
+
+.ord-stock-pill,
+.squad-rem-pill,
+.mode-card-tag {
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.custom-dropdown-trigger,
+.theme-dd-trigger {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 0.76rem;
+  gap: 5px;
+}
+
+.hud-search-input,
+.buy-search-wrap .hud-search-input,
+.ord-search-sort .hud-search-input,
+.presets-search-line .hud-search-input,
+.stored-search {
+  height: 30px;
+  min-height: 30px;
+  max-height: 30px;
+  padding: 0 11px;
+  font-size: 0.80rem;
+}
+
+.ord-card-actions .spec-inspect-btn {
+  height: 27px;
+  padding: 0 10px;
+  font-size: 0.74rem;
+}
+
+/* Tighter Home hero & nav rail */
+.home-title {
+  font-size: clamp(1.85rem, 1.35rem + 2.6vw, 3.8rem);
+  line-height: 0.98;
+}
+
+.home-shell { gap: 14px; }
+.home-hero { gap: 10px; padding-block: clamp(6px, 2vh, 24px); }
+.home-start-cta { min-width: 120px; }
+.home-stat-tile { padding: 11px 13px; border-radius: 14px; gap: 3px; }
+
+.nav-rail { padding: 10px 4px; gap: 4px; }
+.nav-rail-brand { width: 36px; height: 36px; margin-bottom: 4px; border-radius: 10px; }
+.nav-indicator { width: 44px; height: 24px; }
+.nav-dest { font-size: 0.70rem; gap: 2px; padding: 2px 0; }
+.nav-start-btn { width: 54px; min-height: 40px; padding: 4px; margin-top: 6px; font-size: 0.70rem; border-radius: 12px; }
+.nav-util-btn { width: 34px; height: 34px; }
+
+.hud-banner { height: var(--banner-h); padding: 3px 6px; gap: 5px; }
+.command-token-cluster { height: auto; min-height: 28px; padding: 2px 8px; }
 .maneuver-deck-bay {
   height: var(--deck-h);
   min-height: var(--deck-h);
   max-height: var(--deck-h);
+  padding: 4px 7px;
 }
