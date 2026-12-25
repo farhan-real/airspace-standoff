@@ -6,6 +6,7 @@ class SettingsManager {
     this.currentTab = 'keybinds';
     this.keybinds = Object.assign({}, window.DEFAULT_KEYBINDS || {});
     this.safeZone = false;
+    this.uiScale = 'auto';
     this.frameRate = (typeof FrameRateController !== 'undefined') ? new FrameRateController() : null;
     this.recordingAction = null;
     this.isRecordingKey = false;
@@ -56,6 +57,9 @@ class SettingsManager {
           AudioSys.setVolumes(parsed.volumes.master, parsed.volumes.rwr, parsed.volumes.fx);
         }
         this.safeZone = (parsed.safeZone === true);
+        if (['auto', 'compact', 'normal', 'large'].includes(parsed.uiScale)) {
+          this.uiScale = parsed.uiScale;
+        }
         if (this.frameRate) {
           this.frameRate.applyStored(parsed.targetFps, parsed.targetFpsAutoMax);
         }
@@ -64,6 +68,7 @@ class SettingsManager {
       console.warn('Could not load settings:', e);
     }
     this.applySafeZone();
+    this.applyUiScale();
   }
 
   saveToStorage() {
@@ -71,6 +76,7 @@ class SettingsManager {
       const payload = {
         keybinds: this.keybinds,
         safeZone: Boolean(this.safeZone),
+        uiScale: this.uiScale || 'auto',
         volumes: { master: AudioSys.masterVolume, rwr: AudioSys.rwrVolume, fx: AudioSys.fxVolume }
       };
       if (this.frameRate) {
@@ -79,6 +85,18 @@ class SettingsManager {
       }
       localStorage.setItem('AIRSPACE_STANDOFF_SETTINGS', JSON.stringify(payload));
     } catch (e) {}
+  }
+
+  applyUiScale() {
+    const mode = ['compact', 'normal', 'large'].includes(this.uiScale) ? this.uiScale : 'auto';
+    if (document.documentElement) {
+      if (mode === 'auto') delete document.documentElement.dataset.uiScale;
+      else document.documentElement.dataset.uiScale = mode;
+    }
+    window.dispatchEvent(new Event('resize'));
+    if (this.game && this.game.radar && typeof this.game.radar.resize === 'function') {
+      this.game.radar.resize();
+    }
   }
 
   applySafeZone() {
@@ -169,8 +187,10 @@ class SettingsManager {
     if (resetBtn) resetBtn.onclick = () => {
       this.keybinds = Object.assign({}, window.DEFAULT_KEYBINDS || {});
       this.safeZone = false;
+      this.uiScale = 'auto';
       if (this.frameRate) this.frameRate.resetToMax();
       this.applySafeZone();
+      this.applyUiScale();
       this.saveToStorage();
       this.renderTabContent();
       if (this.game && typeof this.game.wakeLoop === 'function') this.game.wakeLoop();
@@ -335,6 +355,15 @@ class SettingsManager {
         <div class="settings-label-group"><label for="cfg-target-fps">TARGET FRAME RATE</label><span class="settings-hint">Caps frame rate from 20 FPS up to your display rate (${maxFps} FPS) to save battery when reached</span></div>
         <div class="slider-val-box"><input type="range" id="cfg-target-fps" min="20" max="${maxFps}" step="1" value="${curFps}" class="settings-slider"><b id="val-target-fps" class="slider-num" style="min-width:74px;">${fpsLabel}</b></div>
       </div>
+      <div class="settings-form-row" style="flex-wrap:wrap;gap:10px;">
+        <div class="settings-label-group"><label>UI SIZE</label><span class="settings-hint">Auto scales for phone, tablet, and PC. Pick a preset to override it.</span></div>
+        <div class="m3-connected-group" id="cfg-ui-scale-group">
+          <button type="button" class="m3-seg-btn ${this.uiScale === 'auto' ? 'active' : ''}" data-ui-scale-opt="auto">Auto</button>
+          <button type="button" class="m3-seg-btn ${this.uiScale === 'compact' ? 'active' : ''}" data-ui-scale-opt="compact">Compact</button>
+          <button type="button" class="m3-seg-btn ${this.uiScale === 'normal' ? 'active' : ''}" data-ui-scale-opt="normal">Normal</button>
+          <button type="button" class="m3-seg-btn ${this.uiScale === 'large' ? 'active' : ''}" data-ui-scale-opt="large">Large</button>
+        </div>
+      </div>
       <div class="settings-form-row">
         <div class="settings-label-group"><label>CAMERA CUTOUT &amp; SAFE ZONE</label><span class="settings-hint">Pad viewport inwards to prevent phone camera notch overlap</span></div>
         <button type="button" id="btn-toggle-safe-zone" class="hud-btn ${this.safeZone ? 'highlight' : ''}">${this.safeZone ? 'SAFE ZONE: ON' : 'SAFE ZONE: OFF'}</button>
@@ -353,6 +382,17 @@ class SettingsManager {
       </div>`;
 
     if (window.UiThemes) UiThemes.bind(container);
+    container.querySelectorAll('[data-ui-scale-opt]').forEach(btn => {
+      btn.onclick = () => {
+        const val = btn.getAttribute('data-ui-scale-opt');
+        if (!['auto', 'compact', 'normal', 'large'].includes(val)) return;
+        this.uiScale = val;
+        this.applyUiScale();
+        this.saveToStorage();
+        container.querySelectorAll('[data-ui-scale-opt]').forEach(b => b.classList.toggle('active', b === btn));
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
+    });
     const fsBtn = container.querySelector('#btn-cfg-fullscreen');
     if (fsBtn && this.game.controls && this.game.controls.fullscreen) {
       fsBtn.onclick = () => this.game.controls.fullscreen.toggle();

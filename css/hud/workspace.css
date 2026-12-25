@@ -135,8 +135,8 @@ body.has-touch .mobile-steering-overlay,
   #pane-mfd.active-unit-mfd {
     display: flex !important;
     position: static !important;
-    flex: 0 0 280px !important;
-    width: 280px !important;
+    flex: 0 0 var(--mfd-w, 250px) !important;
+    width: var(--mfd-w, 250px) !important;
     max-height: 100% !important;
     height: 100% !important;
     background: var(--md-surface-container-lowest) !important;
@@ -146,6 +146,9 @@ body.has-touch .mobile-steering-overlay,
     gap: 6px !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
     z-index: 2 !important;
   }
 

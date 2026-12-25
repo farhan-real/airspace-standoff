@@ -1,0 +1,174 @@
+/* css/core/scale.css - Device-based UI scale tokens for phone, tablet, and PC */
+
+:root {
+  --ui-auto-font: 15.5px;
+  --ui-scale-mult: 1;
+  --ui-pad-y: 24px;
+  --ui-pad-x: 28px;
+  --ui-card-pad: 18px;
+  --ui-gap: 14px;
+  --nav-rail-w: 88px;
+  --mfd-w: 304px;
+  --banner-h: 46px;
+  --deck-h: 118px;
+}
+
+html {
+  font-size: clamp(10.5px, calc(var(--ui-auto-font) * var(--ui-scale-mult)), 20px);
+}
+
+html[data-ui-scale="compact"] { --ui-scale-mult: 0.85; }
+html[data-ui-scale="normal"] { --ui-scale-mult: 1; }
+html[data-ui-scale="large"] { --ui-scale-mult: 1.15; }
+
+/* Wide desktop / large monitors */
+@media (min-width: 1680px) and (min-height: 700px) {
+  :root {
+    --ui-auto-font: 16.5px;
+    --ui-pad-y: 28px;
+    --ui-pad-x: 36px;
+    --ui-card-pad: 20px;
+    --ui-gap: 16px;
+    --nav-rail-w: 96px;
+    --mfd-w: 332px;
+    --banner-h: 48px;
+    --deck-h: 124px;
+  }
+}
+
+/* Tablet and small laptops */
+@media (min-width: 900px) and (max-width: 1199px) and (min-height: 541px) {
+  :root {
+    --ui-auto-font: 14.5px;
+    --ui-pad-y: 16px;
+    --ui-pad-x: 18px;
+    --ui-card-pad: 15px;
+    --ui-gap: 12px;
+    --nav-rail-w: 74px;
+    --mfd-w: 256px;
+    --banner-h: 44px;
+    --deck-h: 104px;
+  }
+}
+
+/* Large phones / small tablets */
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 541px) {
+  :root {
+    --ui-auto-font: 13.5px;
+    --ui-pad-y: 14px;
+    --ui-pad-x: 14px;
+    --ui-card-pad: 13px;
+    --ui-gap: 10px;
+    --mfd-w: 236px;
+    --banner-h: 42px;
+    --deck-h: 92px;
+  }
+}
+
+/* Phone portrait */
+@media (max-width: 599px) {
+  :root {
+    --ui-auto-font: 12.5px;
+    --ui-pad-y: 10px;
+    --ui-pad-x: 10px;
+    --ui-card-pad: 11px;
+    --ui-gap: 8px;
+    --mfd-w: 100%;
+    --banner-h: 40px;
+    --deck-h: 80px;
+  }
+}
+
+/* Phone landscape / short screens */
+@media (max-height: 540px) and (max-width: 1024px) {
+  :root {
+    --ui-auto-font: 11.5px;
+    --ui-pad-y: 8px;
+    --ui-pad-x: 10px;
+    --ui-card-pad: 10px;
+    --ui-gap: 7px;
+    --mfd-w: 212px;
+    --banner-h: 36px;
+    --deck-h: 48px;
+  }
+}
+
+/* Scale fixed pixel controls proportionally with root font-size */
+.m3-screen-head {
+  gap: 0.75rem;
+  margin-bottom: clamp(10px, 1.8vw, 24px);
+}
+
+.m3-headline {
+  font-size: clamp(1.35rem, 1.05rem + 1.4vw, 2.5rem);
+}
+
+.m3-subtitle {
+  font-size: 0.88rem;
+}
+
+.m3-btn-primary {
+  height: 2.85rem;
+  padding: 0 1.4rem;
+  font-size: 0.84rem;
+}
+
+.m3-btn-primary.large {
+  height: 3.15rem;
+  padding: 0 1.8rem;
+  font-size: 0.92rem;
+}
+
+.m3-btn-tonal,
+.m3-btn-error {
+  height: 2.55rem;
+  padding: 0 1.15rem;
+  font-size: 0.82rem;
+}
+
+.m3-btn-text {
+  height: 2.35rem;
+  padding: 0 0.85rem;
+}
+
+.m3-btn-sm {
+  height: 2.2rem;
+  padding: 0 0.85rem;
+  font-size: 0.76rem;
+}
+
+.m3-back-btn {
+  height: 2.35rem;
+  padding: 0 0.95rem 0 0.75rem;
+  font-size: 0.8rem;
+}
+
+.m3-seg-btn {
+  height: 2.05rem;
+  padding: 0 0.85rem;
+  font-size: 0.76rem;
+}
+
+.home-title {
+  font-size: clamp(2.1rem, 1.35rem + 3.8vw, 5.2rem);
+}
+
+.home-start-cta {
+  min-width: min(190px, 46vw);
+}
+
+.home-unit-chip {
+  height: 2.35rem;
+  padding: 0 0.95rem 0 0.75rem;
+  font-size: 0.78rem;
+}
+
+.hud-banner {
+  height: var(--banner-h);
+}
+
+.maneuver-deck-bay {
+  height: var(--deck-h);
+  min-height: var(--deck-h);
+  max-height: var(--deck-h);
+}
