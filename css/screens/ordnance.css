@@ -1,0 +1,216 @@
+/* css/screens/ordnance.css - Dedicated Buy Ordnance & Systems store screen */
+
+.ord-screen-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 14px;
+}
+
+.ord-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ord-top-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ord-search-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 260px;
+  max-width: 480px;
+}
+
+.ord-search-sort .hud-search-input {
+  height: 40px;
+  background: var(--md-surface-container);
+  border: none;
+  border-radius: var(--md-shape-full);
+  padding: 0 16px;
+}
+
+.ord-grid-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ord-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.ord-card {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: background var(--md-dur-short) var(--md-spring-effects);
+  contain: layout style;
+}
+
+.ord-card:hover { background: var(--md-surface-container); }
+
+.ord-card.has-stock {
+  background: color-mix(in srgb, var(--md-primary-container) 26%, var(--md-surface-container-low));
+}
+
+.ord-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ord-card-title {
+  font-family: var(--font-display);
+  font-size: 1.00rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  line-height: 1.2;
+}
+
+.ord-card-cost {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ord-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ord-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  padding: 9px 11px;
+  border-radius: var(--md-shape-md);
+  background: var(--md-surface-container-lowest);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.ord-stats-grid > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.ord-stats-grid span { color: var(--md-on-surface-variant); }
+
+.ord-card-desc {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: var(--md-on-surface-variant);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ord-stock-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.ord-stock-pill {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 4px 9px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+}
+
+.ord-stock-pill.owned {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+.ord-mini-btn {
+  border: none;
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--md-shape-full);
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.ord-mini-btn.danger {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
+
+.ord-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.ord-buy-one { flex: 1 1 auto; }
+
+.ord-empty {
+  grid-column: 1 / -1;
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 42px 20px;
+  text-align: center;
+  color: var(--md-on-surface-variant);
+  font-size: 0.88rem;
+}
+
+.ord-footer {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-xl);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.ord-footer-stats,
+.ord-footer-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .ord-grid { grid-template-columns: 1fr; }
+  .ord-search-sort { max-width: none; }
+}

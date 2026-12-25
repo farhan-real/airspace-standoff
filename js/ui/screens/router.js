@@ -3,7 +3,7 @@
  */
 
 class ScreenRouter {
-  static ORDER = ['home', 'mission', 'squadron', 'aircraft', 'configure', 'acpresets', 'sqpresets', 'editor', 'leaderboard', 'manual', 'settings', 'specs', 'saveload'];
+  static ORDER = ['home', 'mission', 'squadron', 'aircraft', 'ordnance', 'configure', 'acpresets', 'sqpresets', 'editor', 'leaderboard', 'manual', 'settings', 'specs', 'saveload'];
 
   constructor(pm) {
     this.pm = pm;

@@ -10,6 +10,7 @@ class ScreenRegistry {
       mission: new ModesScreenController(pm, r),
       squadron: new SquadronScreenController(pm, r),
       aircraft: new AircraftBuyScreenController(pm, r),
+      ordnance: new OrdnanceBuyScreenController(pm, r),
       configure: new ConfigureScreenController(pm, r),
       acpresets: new AcPresetsScreenController(pm, r),
       sqpresets: new SqPresetsScreenController(pm, r),
