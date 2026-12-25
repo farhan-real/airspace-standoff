@@ -57,14 +57,18 @@
   <link rel="stylesheet" href="css/screens/controls.css">
   <link rel="stylesheet" href="css/screens/shell.css">
   <link rel="stylesheet" href="css/screens/navrail.css">
+  <link rel="stylesheet" href="css/screens/themes.css">
   <link rel="stylesheet" href="css/screens/home.css">
   <link rel="stylesheet" href="css/screens/modes.css">
   <link rel="stylesheet" href="css/screens/difficulties.css">
   <link rel="stylesheet" href="css/screens/squadron.css">
   <link rel="stylesheet" href="css/screens/squadroncards.css">
   <link rel="stylesheet" href="css/screens/aircraft.css">
+  <link rel="stylesheet" href="css/screens/ordnance.css">
   <link rel="stylesheet" href="css/screens/spotlight.css">
   <link rel="stylesheet" href="css/screens/configure.css">
+  <link rel="stylesheet" href="css/screens/configurepanel.css">
+  <link rel="stylesheet" href="css/screens/configurebays.css">
   <link rel="stylesheet" href="css/screens/armory.css">
   <link rel="stylesheet" href="css/screens/schematic.css">
   <link rel="stylesheet" href="css/screens/presets.css">
@@ -80,6 +84,7 @@
       <section id="screen-mission" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Mission setup screen"></section>
       <section id="screen-squadron" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Squadron screen"></section>
       <section id="screen-aircraft" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Buy aircraft screen"></section>
+      <section id="screen-ordnance" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Buy ordnance screen"></section>
       <section id="screen-configure" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Aircraft configure screen"></section>
       <section id="screen-acpresets" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Aircraft presets screen"></section>
       <section id="screen-sqpresets" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Squadron presets screen"></section>
@@ -446,16 +451,23 @@
 <script defer src="js/ui/controls/targeting.js"></script>
 <script defer src="js/ui/controls.js"></script>
 <script defer src="js/ui/dropdown.js"></script>
+<script defer src="js/ui/screens/themes.js"></script>
 <script defer src="js/ui/screens/router.js"></script>
 <script defer src="js/ui/screens/shell.js"></script>
 <script defer src="js/ui/screens/schematic.js"></script>
 <script defer src="js/ui/screens/home.js"></script>
 <script defer src="js/ui/screens/modecopy.js"></script>
+<script defer src="js/ui/screens/difficultyinfo.js"></script>
 <script defer src="js/ui/screens/modes.js"></script>
 <script defer src="js/ui/screens/squadroncard.js"></script>
 <script defer src="js/ui/screens/squadron.js"></script>
 <script defer src="js/ui/screens/spotlight.js"></script>
 <script defer src="js/ui/screens/aircraft.js"></script>
+<script defer src="js/ui/screens/ordnancecards.js"></script>
+<script defer src="js/ui/screens/ordnance.js"></script>
+<script defer src="js/ui/screens/configurebays.js"></script>
+<script defer src="js/ui/screens/configurepanel.js"></script>
+<script defer src="js/ui/screens/storedpane.js"></script>
 <script defer src="js/ui/screens/configure.js"></script>
 <script defer src="js/ui/screens/presets.js"></script>
 <script defer src="js/ui/screens/tools.js"></script>
@@ -503,6 +515,7 @@
 <script defer src="js/ui/modals/savemap.js"></script>
 <script defer src="js/ui/modals/saveload.js"></script>
 <script defer src="js/ui/procurement/actions.js"></script>
+<script defer src="js/ui/procurement/storage.js"></script>
 <script defer src="js/ui/procurement/equip.js"></script>
 <script defer src="js/ui/procurement/loadoutmetrics.js"></script>
 <script defer src="js/ui/procurement/presetmatcher.js"></script>
