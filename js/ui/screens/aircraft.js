@@ -13,7 +13,6 @@ class AircraftBuyScreenController {
     this.sort = validSorts.includes(savedSort) ? savedSort : 'COST_ASC';
     this.search = '';
     this.selectedId = null;
-    this.rightTab = 'selected';
     this.mobView = 'catalog';
     this._lastRenderKey = null;
   }
@@ -22,7 +21,7 @@ class AircraftBuyScreenController {
     const g = this.pm.game;
     const sq = g.procurementSquadron || [];
     const sig = sq.map(it => it ? `${it.specId}:${(it.weapons || []).length}:${(it.upgrades || []).length}:${it.isLead ? 1 : 0}` : '').join(';');
-    return `${this.category}|${this.sort}|${this.search}|${this.selectedId || ''}|${this.rightTab}|${this.mobView}|${g.budgetRemaining.toFixed(1)}|${this.pm.activeBayIndex}|${sig}`;
+    return `${this.category}|${this.sort}|${this.search}|${this.selectedId || ''}|${this.mobView}|${g.budgetRemaining.toFixed(1)}|${this.pm.activeBayIndex}|${sig}`;
   }
 
   onEnter() {
@@ -87,7 +86,6 @@ class AircraftBuyScreenController {
         if (prevBtn) prevBtn.classList.remove('selected');
         b.classList.add('selected');
         this.selectedId = nextId;
-        this.rightTab = 'selected';
         if (window.innerWidth < 900) this._setMobView('detail');
         this._renderSpotlightOnly();
         if (typeof AudioSys !== 'undefined') AudioSys.playClick();
@@ -124,7 +122,7 @@ class AircraftBuyScreenController {
 
         <div class="m3-connected-group buy-mob-switch">
           <button type="button" class="m3-seg-btn ${this.mobView === 'catalog' ? 'active' : ''}" data-buy-mob="catalog">Catalog (${list.length})</button>
-          <button type="button" class="m3-seg-btn ${this.mobView === 'detail' ? 'active' : ''}" data-buy-mob="detail">Selected &amp; Current</button>
+          <button type="button" class="m3-seg-btn ${this.mobView === 'detail' ? 'active' : ''}" data-buy-mob="detail">Selected</button>
         </div>
 
         <div class="buy-workspace" data-mob="${this.mobView}">
@@ -143,7 +141,7 @@ class AircraftBuyScreenController {
             <div class="buy-grid-scroll"><div class="buy-grid">${cardsHtml}</div></div>
           </section>
 
-          <aside class="buy-right-col" aria-label="Selected aircraft details and current squadron">
+          <aside class="buy-right-col" aria-label="Selected aircraft details">
             ${rightHtml}
           </aside>
         </div>
@@ -162,12 +160,6 @@ class AircraftBuyScreenController {
   }
 
   _bindSpotlightEvents(root) {
-    root.querySelectorAll('[data-right-tab]').forEach(b => {
-      b.onclick = () => { this.rightTab = b.dataset.rightTab; this._renderSpotlightOnly(); };
-    });
-    root.querySelectorAll('[data-buy-open-cfg]').forEach(b => {
-      b.onclick = () => this.pm.openConfigureScreen(parseInt(b.dataset.buyOpenCfg, 10));
-    });
     const addBtn = root.querySelector('#buy-btn-add');
     if (addBtn) {
       addBtn.onclick = () => {

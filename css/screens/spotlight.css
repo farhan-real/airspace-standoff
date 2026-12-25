@@ -1,4 +1,4 @@
-/* css/screens/spotlight.css - Right-hand spotlight and current aircraft panel on Buy Aircraft */
+/* css/screens/spotlight.css - Right-hand spotlight panel on Buy Aircraft */
 
 .buy-right-col {
   background: var(--md-surface-container-low);
@@ -11,10 +11,6 @@
   min-height: 0;
   overflow: hidden;
   gap: 14px;
-}
-
-.buy-right-col > .m3-connected-group {
-  flex: 0 0 auto;
 }
 
 .buy-right-scroll {
@@ -123,27 +119,3 @@
 }
 
 .buy-spot-actions .m3-btn-primary { flex: 1 1 auto; }
-
-.buy-squad-mini-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.buy-squad-mini-row {
-  background: var(--md-surface-container);
-  border-radius: var(--md-shape-lg);
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  cursor: pointer;
-  border: none;
-  width: 100%;
-  text-align: left;
-  color: var(--md-on-surface);
-}
-
-.buy-squad-mini-row:hover { background: var(--md-surface-container-high); }
-.buy-squad-mini-row.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }

@@ -120,12 +120,3 @@
 .m3-meter-fill.secondary { background: var(--md-secondary); }
 .m3-meter-fill.tertiary { background: var(--md-tertiary); }
 .m3-meter-fill.error { background: var(--md-error); }
-
-.m3-meter-marker {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--md-on-surface);
-  opacity: 0.72;
-}
