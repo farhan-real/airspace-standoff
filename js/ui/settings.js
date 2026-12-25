@@ -292,7 +292,14 @@ class SettingsManager {
     const bindSlider = (id, valId, setter) => {
       const sl = container.querySelector(id);
       const vl = container.querySelector(valId);
-      if (sl) sl.oninput = (e) => { setter(e.target.value / 100); if (vl) vl.textContent = e.target.value + '%'; };
+      const syncFill = () => {
+        if (!sl) return;
+        sl.style.setProperty('--attr-min', sl.min || '0');
+        sl.style.setProperty('--attr-max', sl.max || '100');
+        sl.style.setProperty('--control-value', sl.value);
+      };
+      syncFill();
+      if (sl) sl.oninput = (e) => { setter(e.target.value / 100); syncFill(); if (vl) vl.textContent = e.target.value + '%'; };
     };
     bindSlider('#vol-master', '#val-master', v => AudioSys.setVolumes(v, undefined, undefined));
     bindSlider('#vol-rwr', '#val-rwr', v => AudioSys.setVolumes(undefined, v, undefined));
@@ -317,7 +324,13 @@ class SettingsManager {
         <button type="button" id="btn-cfg-fullscreen" class="hud-btn ${isFullscreenActive ? 'highlight' : ''}">${isFullscreenActive ? 'EXIT FULL' : 'FULLSCREEN'}</button>
       </div>`;
 
-    container.innerHTML = `${fullscreenRowHtml}
+    const themeRowHtml = window.UiThemes ? `
+      <div class="settings-form-row" style="flex-wrap:wrap;gap:10px;">
+        <div class="settings-label-group"><label>COLOR THEME</label><span class="settings-hint">Material 3 Expressive color style on AMOLED black</span></div>
+        ${UiThemes.renderPickerHtml(true)}
+      </div>` : '';
+
+    container.innerHTML = `${themeRowHtml}${fullscreenRowHtml}
       <div class="settings-form-row">
         <div class="settings-label-group"><label for="cfg-target-fps">TARGET FRAME RATE</label><span class="settings-hint">Caps frame rate from 20 FPS up to your display rate (${maxFps} FPS) to save battery when reached</span></div>
         <div class="slider-val-box"><input type="range" id="cfg-target-fps" min="20" max="${maxFps}" step="1" value="${curFps}" class="settings-slider"><b id="val-target-fps" class="slider-num" style="min-width:74px;">${fpsLabel}</b></div>
@@ -339,6 +352,7 @@ class SettingsManager {
         <button type="button" id="btn-cfg-reset-cam" class="hud-btn small">RESET [0]</button>
       </div>`;
 
+    if (window.UiThemes) UiThemes.bind(container);
     const fsBtn = container.querySelector('#btn-cfg-fullscreen');
     if (fsBtn && this.game.controls && this.game.controls.fullscreen) {
       fsBtn.onclick = () => this.game.controls.fullscreen.toggle();
@@ -347,8 +361,15 @@ class SettingsManager {
     const fpsSlider = container.querySelector('#cfg-target-fps');
     const fpsValEl = container.querySelector('#val-target-fps');
     if (fpsSlider && this.frameRate) {
+      const syncFpsFill = () => {
+        fpsSlider.style.setProperty('--attr-min', fpsSlider.min || '20');
+        fpsSlider.style.setProperty('--attr-max', fpsSlider.max || '120');
+        fpsSlider.style.setProperty('--control-value', fpsSlider.value);
+      };
+      syncFpsFill();
       fpsSlider.oninput = (e) => {
         const applied = this.frameRate.setTargetFps(e.target.value);
+        syncFpsFill();
         const displayMax = this.frameRate.getMaxFps();
         if (fpsValEl) fpsValEl.textContent = (applied >= displayMax) ? `${applied} FPS (MAX)` : `${applied} FPS`;
         this.saveToStorage();

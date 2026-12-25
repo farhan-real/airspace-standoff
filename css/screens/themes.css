@@ -1,0 +1,61 @@
+/* css/screens/themes.css - Theme picker pill row (used on Home top-right and Settings) */
+
+.theme-picker-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--md-surface-container-low);
+  padding: 4px 6px 4px 12px;
+  border-radius: var(--md-shape-full);
+  flex-wrap: wrap;
+}
+
+.theme-picker-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.theme-picker-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.theme-pick-btn {
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--md-shape-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--md-dur-short) var(--md-spring-effects), color var(--md-dur-short) var(--md-spring-effects);
+}
+
+.theme-pick-btn:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); }
+.theme-pick-btn.active { background: var(--md-surface-container-highest); color: var(--md-on-surface); }
+
+.theme-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.theme-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--md-shape-full);
+  display: inline-block;
+}
