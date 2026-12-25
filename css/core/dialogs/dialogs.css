@@ -41,10 +41,6 @@
   z-index: 1400 !important;
 }
 
-#game-over-modal {
-  z-index: 1000 !important;
-}
-
 #procurement-modal {
   z-index: 500 !important;
 }

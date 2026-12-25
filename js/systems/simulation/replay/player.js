@@ -5,7 +5,7 @@
 
 class AfterActionReplay {
   static show(game) {
-    const modal = document.getElementById('game-over-modal');
+    const modal = document.getElementById('screen-debrief') || document.getElementById('game-over-modal');
     const replayRoot = (modal && modal.querySelector('.aar-replay-container')) || modal || document;
     if (!this.instance || this.instance.root !== replayRoot) {
       if (this.instance) this.instance.destroy();

@@ -249,10 +249,11 @@ class AirspaceStandoffGame {
     const hudContainer = document.getElementById('hud-container');
     const procModal = document.getElementById('procurement-modal');
     if (hudContainer) hudContainer.classList.add('hidden');
-    if (procModal) { procModal.classList.remove('hidden', 'overlay-from-combat'); procModal.classList.add('active'); }
+    if (procModal) { procModal.classList.remove('hidden', 'overlay-from-combat', 'debrief-mode'); procModal.classList.add('active'); }
     if (this.procurement && this.procurement.router) {
       this.procurement.router.combatOverlayReturn = false;
-      this.procurement.router.go(this.procurement.router.current || 'home', { instant: true, focus: false, replace: true });
+      const targetScreen = (this.procurement.router.current === 'debrief' || !this.procurement.router.current) ? 'home' : this.procurement.router.current;
+      this.procurement.router.go(targetScreen, { instant: true, focus: false, replace: true });
     }
     if (this.procurement) this.procurement.updateUI();
     if (typeof SaveGameManager !== 'undefined') SaveGameManager.updateHangarLoadButton();

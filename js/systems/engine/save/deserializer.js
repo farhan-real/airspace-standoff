@@ -234,10 +234,11 @@ class SaveGameDeserializer {
   static applyLoadedUI(game, save, entityMap) {
     const procModal = document.getElementById('procurement-modal');
     const hudContainer = document.getElementById('hud-container');
-    if (procModal) { procModal.classList.remove('active'); procModal.classList.add('hidden'); }
+    if (procModal) { procModal.classList.remove('active', 'overlay-from-combat', 'debrief-mode'); procModal.classList.add('hidden'); }
+    if (window.AfterActionReplay && typeof window.AfterActionReplay.stop === 'function') window.AfterActionReplay.stop();
     if (hudContainer) hudContainer.classList.remove('hidden');
 
-    ['save-load-modal', 'system-inspect-modal', 'glossary-modal', 'settings-modal', 'rwr-briefing-modal', 'abort-confirm-modal', 'game-over-modal', 'pause-modal', 'dialog-modal'].forEach(id => {
+    ['save-load-modal', 'system-inspect-modal', 'glossary-modal', 'settings-modal', 'rwr-briefing-modal', 'abort-confirm-modal', 'pause-modal', 'dialog-modal'].forEach(id => {
       const m = document.getElementById(id);
       if (m) m.classList.remove('active');
     });

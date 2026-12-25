@@ -1,0 +1,188 @@
+/* css/debrief/report.css - Flat M3 Expressive Debrief score banner and summary cards */
+
+.aar-report-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.aar-score-banner {
+  order: -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  min-width: 0;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border: none;
+  border-radius: var(--md-shape-xl);
+  padding: 20px 24px;
+}
+
+.aar-score-banner.victory {
+  background: color-mix(in srgb, var(--stat-tier-2) 18%, var(--md-surface-container));
+  color: var(--md-on-surface);
+}
+
+.aar-score-banner.defeat {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
+
+.aar-banner-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.aar-banner-status {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--stat-tier-2);
+  letter-spacing: -0.015em;
+}
+
+.aar-score-banner.defeat .aar-banner-status {
+  color: var(--md-error);
+}
+
+.aar-banner-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--md-on-surface-variant);
+}
+
+.aar-banner-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.aar-score-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--md-on-surface);
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.aar-score-unit {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+}
+
+.aar-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.aar-report-card {
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-xl);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  overflow: clip;
+}
+
+.aar-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.aar-card-title {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
+
+.aar-card-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.aar-card-badge.highlight {
+  color: var(--md-on-primary-container);
+  background: var(--md-primary-container);
+}
+
+.aar-metrics-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aar-metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 7px 10px;
+  border-radius: var(--md-shape-md);
+  background: var(--md-surface-container);
+}
+
+.aar-metric-row span {
+  color: var(--md-on-surface-variant);
+  font-weight: 600;
+  min-width: 0;
+}
+
+.aar-metric-row b {
+  font-weight: 700;
+  color: var(--md-on-surface);
+  min-width: 0;
+  text-align: right;
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .aar-report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aar-score-banner {
+    padding: 14px 16px;
+    border-radius: var(--md-shape-lg-inc);
+  }
+
+  .aar-report-card {
+    padding: 14px 16px;
+    border-radius: var(--md-shape-lg-inc);
+  }
+
+  .aar-metric-row {
+    font-size: 0.66rem;
+    padding: 6px 9px;
+  }
+}

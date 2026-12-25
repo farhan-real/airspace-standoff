@@ -1,0 +1,118 @@
+/* css/screens/debrief.css - Full-viewport M3 Expressive Mission Debrief screen */
+
+#procurement-modal.debrief-mode .app-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#procurement-modal.debrief-mode .nav-rail {
+  display: none;
+}
+
+.debrief-shell {
+  max-width: 1420px;
+  gap: 16px;
+}
+
+.debrief-head {
+  margin-bottom: 0;
+}
+
+.debrief-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.debrief-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-right: 4px;
+}
+
+.debrief-stats-slot {
+  width: 100%;
+  min-width: 0;
+}
+
+.debrief-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.debrief-section-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  letter-spacing: -0.01em;
+}
+
+.debrief-section-meta {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--md-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.debrief-visuals-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 14px;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.debrief-graph-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  background: #000000;
+  border: none;
+  border-radius: var(--md-shape-lg);
+}
+
+.debrief-footer {
+  justify-content: space-between;
+}
+
+html.safe-zone-on #screen-debrief,
+body.safe-zone-on #screen-debrief {
+  padding-top: max(18px, var(--safe-top, 0px));
+  padding-bottom: max(18px, var(--safe-bottom, 0px));
+}
+
+@media (max-width: 1020px) {
+  .debrief-visuals-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .debrief-shell {
+    gap: 12px;
+  }
+
+  .debrief-body {
+    gap: 10px;
+    padding-right: 0;
+  }
+
+  .debrief-footer .m3-btn-primary,
+  .debrief-footer .m3-btn-tonal {
+    flex: 1 1 auto;
+    height: 44px;
+  }
+}

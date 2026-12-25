@@ -44,44 +44,44 @@ class AARStatsCalculator {
 
     return `
       <div class="aar-report-section">
-        <div class="aar-report-grid">
-          <div class="aar-report-card">
-            <div class="aar-card-head">
-              <span class="aar-card-title">MISSION TELEMETRY</span>
-              <span class="aar-card-badge">LOG</span>
-            </div>
-            <div class="aar-metrics-table">
-              <div class="aar-metric-row"><span>MISSION DURATION:</span><b style="color:#38bdf8;">${timeStr}</b></div>
-              <div class="aar-metric-row"><span>SPEED TIME BONUS:</span><b style="color:#00f5a0;">+${timeBonus.toLocaleString()} VP</b></div>
-              <div class="aar-metric-row"><span>ORDNANCE EXPENDED:</span><b style="color:#ffffff;">${ordnanceExpended}</b></div>
-              <div class="aar-metric-row"><span>FRIENDLY LOSSES (BLUE):</span><b style="color:${blueLosses > 0 ? '#f43f5e' : '#38bdf8'};">${blueLosses}</b></div>
-              <div class="aar-metric-row"><span>HOSTILE LOSSES (RED):</span><b style="color:${redLosses > 0 ? '#f43f5e' : '#94a3b8'};">${redLosses}</b></div>
-            </div>
-          </div>
-
-          <div class="aar-report-card">
-            <div class="aar-card-head">
-              <span class="aar-card-title">PERFORMANCE EVALUATION</span>
-              <span class="aar-card-badge highlight">ASSESSMENT</span>
-            </div>
-            <div class="aar-metrics-table">
-              <div class="aar-metric-row"><span>BASE COMBAT VP:</span><b><span style="color:${rawBlueScore < 0 ? '#f43f5e' : '#38bdf8'};">BLUE ${rawBlueScore.toLocaleString()}</span> : <span style="color:#f43f5e;">RED ${(game.vpHostile || 0).toLocaleString()}</span></b></div>
-              <div class="aar-metric-row"><span>ADJUSTED BASE VP:</span><b style="color:${adjustedRawScore < 0 ? '#f43f5e' : '#00f5a0'};">${adjustedRawScore.toLocaleString()} VP</b></div>
-              <div class="aar-metric-row"><span>DIFFICULTY (${diffLabel}):</span><b style="color:#38bdf8;">x${scoreData.diffMult.toFixed(2)} MULTIPLIER</b></div>
-              <div class="aar-metric-row"><span>BUDGET TIER (${budgetCap}M):</span><b style="color:#fbbf24;">x${scoreData.budgetMult.toFixed(2)} MULTIPLIER</b></div>
-              <div class="aar-metric-row"><span>FINAL MULTIPLIER:</span><b style="color:#00f5a0;">x${scoreData.totalMult.toFixed(2)} MULTIPLIER</b></div>
-            </div>
-          </div>
-        </div>
-
         <div class="aar-score-banner ${blueWon && finalSortieScore >= 0 ? 'victory' : 'defeat'}">
           <div class="aar-banner-lead">
             <span class="aar-banner-status">${bannerStatus}</span>
-            <span class="aar-banner-sub">Final Performance Score (${adjustedRawScore.toLocaleString()} x ${scoreData.totalMult.toFixed(2)})</span>
+            <span class="aar-banner-sub">Final score (${adjustedRawScore.toLocaleString()} x ${scoreData.totalMult.toFixed(2)})</span>
           </div>
           <div class="aar-banner-score">
-            <span class="aar-score-num" style="color:${finalSortieScore < 0 ? '#f43f5e' : '#ffffff'};">${finalSortieScore.toLocaleString()}</span>
+            <span class="aar-score-num" style="color:${finalSortieScore < 0 ? 'var(--md-error)' : 'var(--md-on-surface)'};">${finalSortieScore.toLocaleString()}</span>
             <span class="aar-score-unit">PTS</span>
+          </div>
+        </div>
+
+        <div class="aar-report-grid">
+          <div class="aar-report-card">
+            <div class="aar-card-head">
+              <span class="aar-card-title">Sortie Summary</span>
+              <span class="aar-card-badge">LOG</span>
+            </div>
+            <div class="aar-metrics-table">
+              <div class="aar-metric-row"><span>Duration</span><b style="color:var(--md-primary);">${timeStr}</b></div>
+              <div class="aar-metric-row"><span>Speed Time Bonus</span><b style="color:var(--stat-tier-2);">+${timeBonus.toLocaleString()} VP</b></div>
+              <div class="aar-metric-row"><span>Ordnance Fired</span><b>${ordnanceExpended}</b></div>
+              <div class="aar-metric-row"><span>Allied Losses (Blue)</span><b style="color:${blueLosses > 0 ? 'var(--md-error)' : 'var(--md-primary)'};">${blueLosses}</b></div>
+              <div class="aar-metric-row"><span>Hostile Losses (Red)</span><b style="color:${redLosses > 0 ? 'var(--md-error)' : 'var(--md-on-surface-variant)'};">${redLosses}</b></div>
+            </div>
+          </div>
+
+          <div class="aar-report-card">
+            <div class="aar-card-head">
+              <span class="aar-card-title">Performance Evaluation</span>
+              <span class="aar-card-badge highlight">SCORE</span>
+            </div>
+            <div class="aar-metrics-table">
+              <div class="aar-metric-row"><span>Base Combat VP</span><b><span style="color:${rawBlueScore < 0 ? 'var(--md-error)' : 'var(--md-primary)'};">Blue ${rawBlueScore.toLocaleString()}</span> : <span style="color:var(--md-error);">Red ${(game.vpHostile || 0).toLocaleString()}</span></b></div>
+              <div class="aar-metric-row"><span>Adjusted Base VP</span><b style="color:${adjustedRawScore < 0 ? 'var(--md-error)' : 'var(--stat-tier-2)'};">${adjustedRawScore.toLocaleString()} VP</b></div>
+              <div class="aar-metric-row"><span>Difficulty (${diffLabel})</span><b style="color:var(--md-primary);">x${scoreData.diffMult.toFixed(2)}</b></div>
+              <div class="aar-metric-row"><span>Budget Tier (${budgetCap}M)</span><b style="color:var(--md-tertiary);">x${scoreData.budgetMult.toFixed(2)}</b></div>
+              <div class="aar-metric-row"><span>Final Multiplier</span><b style="color:var(--stat-tier-2);">x${scoreData.totalMult.toFixed(2)}</b></div>
+            </div>
           </div>
         </div>
       </div>
