@@ -1,4 +1,4 @@
-/* css/core/theme.css - Material 3 Expressive multi-theme tokens on AMOLED black */
+/* css/core/theme.css - Material 3 Expressive base tokens on AMOLED black */
 
 :root {
   color-scheme: dark;
@@ -10,18 +10,18 @@
   --color-canvas: #000000;
   --color-canvas-subtle: #000000;
   --md-surface-0: #000000;
-  --md-surface-1: #07090d;
-  --md-surface-2: #0e1116;
-  --md-surface-3: #151922;
-  --md-surface-4: #1d2330;
-  --md-surface-5: #272f40;
-  --md-surface-container-lowest: #07090d;
-  --md-surface-container-low: #0e1116;
-  --md-surface-container: #151922;
-  --md-surface-container-high: #1d2330;
-  --md-surface-container-highest: #272f40;
-  --md-well: #090c12;
-  --md-modal-bg: #0c0f15;
+  --md-surface-1: #07090e;
+  --md-surface-2: #0d1018;
+  --md-surface-3: #141925;
+  --md-surface-4: #1c2233;
+  --md-surface-5: #262e45;
+  --md-surface-container-lowest: #07090e;
+  --md-surface-container-low: #0d1018;
+  --md-surface-container: #141925;
+  --md-surface-container-high: #1c2233;
+  --md-surface-container-highest: #262e45;
+  --md-well: #090c13;
+  --md-modal-bg: #0c0f17;
 
   /* On-Surface Ink & Outlines (outlines reserved for focus rings and sliders) */
   --md-on-surface: #e6e9f2;
@@ -33,36 +33,36 @@
   --md-card-border: transparent;
   --md-card-shadow: none;
 
-  /* Default Theme: Expressive (Cobalt Periwinkle / Coral Peach / Warm Marigold) */
-  --md-primary: #8eb4ff;
-  --md-on-primary: #082454;
-  --md-primary-container: #1b3970;
-  --md-on-primary-container: #d8e4ff;
-  --md-primary-fixed: #d8e4ff;
-  --md-primary-fixed-dim: #8eb4ff;
+  /* Default Theme: Expressive (Cobalt Sky / Orchid Lavender / Rose Coral) */
+  --md-primary: #8ab4ff;
+  --md-on-primary: #06204d;
+  --md-primary-container: #163366;
+  --md-on-primary-container: #d8e6ff;
+  --md-primary-fixed: #d8e6ff;
+  --md-primary-fixed-dim: #8ab4ff;
   --md-on-primary-fixed: #041536;
 
-  --md-secondary: #f6a78f;
-  --md-on-secondary: #4a1c10;
-  --md-secondary-container: #5a2b1d;
-  --md-on-secondary-container: #ffdbd0;
-  --md-secondary-fixed: #ffdbd0;
-  --md-secondary-fixed-dim: #f6a78f;
-  --md-on-secondary-fixed: #2e0f07;
+  --md-secondary: #cbb5ff;
+  --md-on-secondary: #2b175c;
+  --md-secondary-container: #31225e;
+  --md-on-secondary-container: #ebe2ff;
+  --md-secondary-fixed: #ebe2ff;
+  --md-secondary-fixed-dim: #cbb5ff;
+  --md-on-secondary-fixed: #1b0d3d;
 
-  --md-tertiary: #f5cc66;
-  --md-on-tertiary: #3c2b00;
-  --md-tertiary-container: #4c370a;
-  --md-on-tertiary-container: #ffe6a8;
-  --md-tertiary-fixed: #ffe6a8;
-  --md-tertiary-fixed-dim: #f5cc66;
-  --md-on-tertiary-fixed: #241900;
+  --md-tertiary: #ff9ec2;
+  --md-on-tertiary: #52102c;
+  --md-tertiary-container: #521b36;
+  --md-on-tertiary-container: #ffd9e7;
+  --md-tertiary-fixed: #ffd9e7;
+  --md-tertiary-fixed-dim: #ff9ec2;
+  --md-on-tertiary-fixed: #36081c;
 
   /* Error & Destructive */
-  --md-error: #f28791;
-  --md-on-error: #52151c;
-  --md-error-container: #4a1a21;
-  --md-on-error-container: #ffd9dd;
+  --md-error: #ff8593;
+  --md-on-error: #540f1b;
+  --md-error-container: #541723;
+  --md-on-error-container: #ffd9de;
 
   /* M3 State Layer Opacities */
   --md-state-hover: 8%;
@@ -70,35 +70,35 @@
   --md-state-press: 14%;
   --md-state-drag: 16%;
 
-  /* Distinct 5-Tier Stat Evaluation Colors */
-  --stat-tier-1: #67d4ff;
-  --stat-tier-2: #76d88f;
-  --stat-tier-3: #f4cb68;
-  --stat-tier-4: #f59961;
-  --stat-tier-5: #f27482;
+  /* Distinct 5-Tier Stat Evaluation Colors (no yellow or brown) */
+  --stat-tier-1: #5ce1ff;
+  --stat-tier-2: #6be09d;
+  --stat-tier-3: #b4a7ff;
+  --stat-tier-4: #ff997a;
+  --stat-tier-5: #ff6b81;
 
   /* Aircraft Category Tonal Roles */
-  --md-cat-stealth: #cbb5fa;
-  --md-cat-stealth-container: #2c2146;
-  --md-cat-superiority: #76ccf8;
-  --md-cat-superiority-container: #14364a;
-  --md-cat-multirole: #82d99b;
-  --md-cat-multirole-container: #163a24;
-  --md-cat-strike: #f6aa78;
-  --md-cat-strike-container: #452613;
-  --md-cat-ew: #a8b4fc;
-  --md-cat-ew-container: #222952;
-  --md-cat-drones: #f4a0c4;
-  --md-cat-drones-container: #451d30;
-  --md-cat-experimental: #f5cf70;
-  --md-cat-experimental-container: #443410;
+  --md-cat-stealth: #c7adff;
+  --md-cat-stealth-container: #2b1e4d;
+  --md-cat-superiority: #6bd4ff;
+  --md-cat-superiority-container: #10344a;
+  --md-cat-multirole: #6ee0a8;
+  --md-cat-multirole-container: #123828;
+  --md-cat-strike: #ff9682;
+  --md-cat-strike-container: #471f1d;
+  --md-cat-ew: #96abff;
+  --md-cat-ew-container: #1d2859;
+  --md-cat-drones: #ff94c8;
+  --md-cat-drones-container: #4a1936;
+  --md-cat-experimental: #7de8f2;
+  --md-cat-experimental-container: #113b45;
 
   /* Semantic Palette Aliases */
   --theme-primary: var(--md-primary);
   --theme-primary-hover: var(--md-primary-fixed);
   --theme-primary-active: var(--md-primary-fixed);
   --theme-primary-glow: transparent;
-  --theme-primary-dim: color-mix(in srgb, var(--md-primary) 16%, transparent);
+  --theme-primary-dim: color-mix(in oklab, var(--md-primary) 16%, transparent);
   --theme-accent: var(--md-secondary);
   --theme-accent-hover: var(--md-secondary-fixed);
   --theme-accent-glow: transparent;
@@ -109,15 +109,15 @@
   --color-fog-veil: #727c92;
   --color-pure-white: #f5f7fc;
 
-  --color-cyan: #67d4ff;
-  --color-blue: #8eb4ff;
-  --color-red: #f27482;
-  --color-green: #76d88f;
-  --color-amber: #f4cb68;
-  --color-orange: #f59961;
-  --color-purple: #cbb5fa;
-  --color-magenta: #f4a0c4;
-  --color-gold: #f5cf70;
+  --color-cyan: #5ce1ff;
+  --color-blue: #8ab4ff;
+  --color-red: #ff6b81;
+  --color-green: #6be09d;
+  --color-amber: #ff9ec2;
+  --color-orange: #ff997a;
+  --color-purple: #c7adff;
+  --color-magenta: #ff94c8;
+  --color-gold: #d8e6ff;
 
   /* Flat Borderless Tonal Surface Aliases */
   --liquid-glass-bg: var(--md-surface-container);
@@ -141,16 +141,16 @@
   --glass-3d-btn-shadow: none;
   --glass-3d-btn-active-shadow: none;
 
-  --jewel-cyan-bg: #14364a;
-  --jewel-cyan-hover: #1b455e;
-  --jewel-red-bg: #4a1a21;
-  --jewel-red-hover: #60222b;
-  --jewel-green-bg: #163a24;
-  --jewel-green-hover: #1f4f32;
-  --jewel-amber-bg: #4c370a;
-  --jewel-amber-hover: #61470e;
-  --jewel-purple-bg: #2c2146;
-  --jewel-purple-hover: #3b2d5c;
+  --jewel-cyan-bg: #10344a;
+  --jewel-cyan-hover: #174663;
+  --jewel-red-bg: #541723;
+  --jewel-red-hover: #6b1f2e;
+  --jewel-green-bg: #123828;
+  --jewel-green-hover: #1a4d37;
+  --jewel-amber-bg: var(--md-tertiary-container);
+  --jewel-amber-hover: color-mix(in oklab, var(--md-on-tertiary-container) 10%, var(--md-tertiary-container));
+  --jewel-purple-bg: #2b1e4d;
+  --jewel-purple-hover: #3a2966;
 
   --glass-bg: var(--md-surface-container);
   --glass-bg-hover: var(--md-surface-container-high);
@@ -200,76 +200,4 @@
   --font-untitled-sans: var(--font-sans);
   --font-aeonikpro: var(--font-display);
   --font-dotdigital: var(--font-mono);
-}
-
-/* M3 Tonal Spot: Calm Slate Blue / Muted Sage / Warm Sand */
-:root[data-theme="tonalspot"] {
-  --md-primary: #9cc0e6;
-  --md-on-primary: #0b2d4a;
-  --md-primary-container: #1f3b56;
-  --md-on-primary-container: #d6e6f7;
-  --md-primary-fixed: #d6e6f7;
-  --md-secondary: #a3c9b0;
-  --md-on-secondary: #133420;
-  --md-secondary-container: #23412e;
-  --md-on-secondary-container: #d3ebd9;
-  --md-secondary-fixed: #d3ebd9;
-  --md-tertiary: #dec492;
-  --md-on-tertiary: #3a2b0d;
-  --md-tertiary-container: #473616;
-  --md-on-tertiary-container: #f7e6c4;
-}
-
-/* M3 Vibrant: Electric Violet / Bright Cyan / Hot Tangerine */
-:root[data-theme="vibrant"] {
-  --md-primary: #cca3ff;
-  --md-on-primary: #32125c;
-  --md-primary-container: #47227a;
-  --md-on-primary-container: #eadbff;
-  --md-primary-fixed: #eadbff;
-  --md-secondary: #64d9f7;
-  --md-on-secondary: #003542;
-  --md-secondary-container: #124859;
-  --md-on-secondary-container: #c4f2ff;
-  --md-secondary-fixed: #c4f2ff;
-  --md-tertiary: #ffa86b;
-  --md-on-tertiary: #4a2000;
-  --md-tertiary-container: #5f2c0b;
-  --md-on-tertiary-container: #ffdbc2;
-}
-
-/* Amber Deck: Cockpit Amber / Steel Blue / Terracotta */
-:root[data-theme="amber"] {
-  --md-primary: #f4be58;
-  --md-on-primary: #3d2800;
-  --md-primary-container: #523708;
-  --md-on-primary-container: #ffe4ad;
-  --md-primary-fixed: #ffe4ad;
-  --md-secondary: #92b7e6;
-  --md-on-secondary: #0e2c4d;
-  --md-secondary-container: #1f3a59;
-  --md-on-secondary-container: #d4e5fa;
-  --md-secondary-fixed: #d4e5fa;
-  --md-tertiary: #ef927a;
-  --md-on-tertiary: #4a1a0f;
-  --md-tertiary-container: #59271b;
-  --md-on-tertiary-container: #ffd8ce;
-}
-
-/* Phosphor: Opt-in classic radar teal-mint */
-:root[data-theme="phosphor"] {
-  --md-primary: #6ee7cf;
-  --md-on-primary: #00382e;
-  --md-primary-container: #0f4c41;
-  --md-on-primary-container: #a9f5e4;
-  --md-primary-fixed: #a9f5e4;
-  --md-secondary: #a5c8f0;
-  --md-on-secondary: #0b3054;
-  --md-secondary-container: #1d3650;
-  --md-on-secondary-container: #d3e5fa;
-  --md-secondary-fixed: #d3e5fa;
-  --md-tertiary: #f2c97d;
-  --md-on-tertiary: #3d2800;
-  --md-tertiary-container: #4a340d;
-  --md-on-tertiary-container: #ffe3a8;
 }

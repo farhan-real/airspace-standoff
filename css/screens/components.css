@@ -129,9 +129,15 @@
   background: var(--md-surface-container-highest);
 }
 
+.m3-btn-tonal.tertiary,
 .m3-btn-tonal.amber {
   background: var(--md-tertiary-container);
   color: var(--md-on-tertiary-container);
+}
+
+.m3-btn-tonal.tertiary:hover:not(:disabled),
+.m3-btn-tonal.amber:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--md-on-tertiary-container) var(--md-state-hover), var(--md-tertiary-container));
 }
 
 .m3-btn-text {

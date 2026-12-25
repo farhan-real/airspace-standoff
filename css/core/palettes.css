@@ -1,0 +1,162 @@
+/* css/core/palettes.css - Alternate Material 3 Expressive themes on AMOLED black */
+
+/* Tonal Spot: Glacial Blue / Periwinkle / Ice Aqua */
+:root[data-theme="tonalspot"] {
+  --md-surface-1: #070a0f;
+  --md-surface-2: #0c1118;
+  --md-surface-3: #121a24;
+  --md-surface-4: #1a2431;
+  --md-surface-5: #243040;
+  --md-surface-container-lowest: #070a0f;
+  --md-surface-container-low: #0c1118;
+  --md-surface-container: #121a24;
+  --md-surface-container-high: #1a2431;
+  --md-surface-container-highest: #243040;
+  --md-well: #090d14;
+  --md-modal-bg: #0b1017;
+
+  --md-primary: #8ec8ff;
+  --md-on-primary: #062b4a;
+  --md-primary-container: #143654;
+  --md-on-primary-container: #d4eaff;
+  --md-primary-fixed: #d4eaff;
+  --md-primary-fixed-dim: #8ec8ff;
+  --md-on-primary-fixed: #031a2e;
+
+  --md-secondary: #a7bce8;
+  --md-on-secondary: #182745;
+  --md-secondary-container: #212f4c;
+  --md-on-secondary-container: #dce6fa;
+  --md-secondary-fixed: #dce6fa;
+  --md-secondary-fixed-dim: #a7bce8;
+  --md-on-secondary-fixed: #0d182e;
+
+  --md-tertiary: #78dde8;
+  --md-on-tertiary: #00353d;
+  --md-tertiary-container: #103b44;
+  --md-on-tertiary-container: #c8f5fa;
+  --md-tertiary-fixed: #c8f5fa;
+  --md-tertiary-fixed-dim: #78dde8;
+  --md-on-tertiary-fixed: #002126;
+}
+
+/* Vibrant: Electric Violet / Bright Cyan / Vivid Berry */
+:root[data-theme="vibrant"] {
+  --md-surface-1: #08070f;
+  --md-surface-2: #0f0d1a;
+  --md-surface-3: #171427;
+  --md-surface-4: #201c35;
+  --md-surface-5: #2a2442;
+  --md-surface-container-lowest: #08070f;
+  --md-surface-container-low: #0f0d1a;
+  --md-surface-container: #171427;
+  --md-surface-container-high: #201c35;
+  --md-surface-container-highest: #2a2442;
+  --md-well: #0b0914;
+  --md-modal-bg: #0e0b18;
+
+  --md-primary: #c89eff;
+  --md-on-primary: #301060;
+  --md-primary-container: #3e1e75;
+  --md-on-primary-container: #ebd9ff;
+  --md-primary-fixed: #ebd9ff;
+  --md-primary-fixed-dim: #c89eff;
+  --md-on-primary-fixed: #1d073d;
+
+  --md-secondary: #66ddff;
+  --md-on-secondary: #003344;
+  --md-secondary-container: #0f3e54;
+  --md-on-secondary-container: #c7f3ff;
+  --md-secondary-fixed: #c7f3ff;
+  --md-secondary-fixed-dim: #66ddff;
+  --md-on-secondary-fixed: #001f2b;
+
+  --md-tertiary: #ff8cb6;
+  --md-on-tertiary: #520d29;
+  --md-tertiary-container: #591a34;
+  --md-on-tertiary-container: #ffd6e6;
+  --md-tertiary-fixed: #ffd6e6;
+  --md-tertiary-fixed-dim: #ff8cb6;
+  --md-on-tertiary-fixed: #36051a;
+}
+
+/* Crimson Night: Signal Coral / Steel Cobalt / Soft Plum (legacy amber alias) */
+:root[data-theme="crimson"],
+:root[data-theme="amber"] {
+  --md-surface-1: #0b0709;
+  --md-surface-2: #130d10;
+  --md-surface-3: #1c1317;
+  --md-surface-4: #271a20;
+  --md-surface-5: #332229;
+  --md-surface-container-lowest: #0b0709;
+  --md-surface-container-low: #130d10;
+  --md-surface-container: #1c1317;
+  --md-surface-container-high: #271a20;
+  --md-surface-container-highest: #332229;
+  --md-well: #0f0a0c;
+  --md-modal-bg: #120c0f;
+
+  --md-primary: #ff8e9e;
+  --md-on-primary: #520e1b;
+  --md-primary-container: #591826;
+  --md-on-primary-container: #ffd9df;
+  --md-primary-fixed: #ffd9df;
+  --md-primary-fixed-dim: #ff8e9e;
+  --md-on-primary-fixed: #360610;
+
+  --md-secondary: #9ab8ff;
+  --md-on-secondary: #0f2454;
+  --md-secondary-container: #1c315e;
+  --md-on-secondary-container: #dbe6ff;
+  --md-secondary-fixed: #dbe6ff;
+  --md-secondary-fixed-dim: #9ab8ff;
+  --md-on-secondary-fixed: #071536;
+
+  --md-tertiary: #d6a6ff;
+  --md-on-tertiary: #361257;
+  --md-tertiary-container: #422063;
+  --md-on-tertiary-container: #eedcff;
+  --md-tertiary-fixed: #eedcff;
+  --md-tertiary-fixed-dim: #d6a6ff;
+  --md-on-tertiary-fixed: #210738;
+}
+
+/* Radar Teal (Phosphor): Teal / Ice Sky / Cool Iris */
+:root[data-theme="phosphor"] {
+  --md-surface-1: #060a0a;
+  --md-surface-2: #0a1212;
+  --md-surface-3: #101b1b;
+  --md-surface-4: #162525;
+  --md-surface-5: #1e3030;
+  --md-surface-container-lowest: #060a0a;
+  --md-surface-container-low: #0a1212;
+  --md-surface-container: #101b1b;
+  --md-surface-container-high: #162525;
+  --md-surface-container-highest: #1e3030;
+  --md-well: #080e0e;
+  --md-modal-bg: #0a1111;
+
+  --md-primary: #6ce8cf;
+  --md-on-primary: #00382e;
+  --md-primary-container: #0d4239;
+  --md-on-primary-container: #b0f7e7;
+  --md-primary-fixed: #b0f7e7;
+  --md-primary-fixed-dim: #6ce8cf;
+  --md-on-primary-fixed: #00211b;
+
+  --md-secondary: #8ec5fc;
+  --md-on-secondary: #0a2a4d;
+  --md-secondary-container: #153657;
+  --md-on-secondary-container: #d1e8ff;
+  --md-secondary-fixed: #d1e8ff;
+  --md-secondary-fixed-dim: #8ec5fc;
+  --md-on-secondary-fixed: #041930;
+
+  --md-tertiary: #b6b3ff;
+  --md-on-tertiary: #1f1b52;
+  --md-tertiary-container: #2c2761;
+  --md-on-tertiary-container: #e2e0ff;
+  --md-tertiary-fixed: #e2e0ff;
+  --md-tertiary-fixed-dim: #b6b3ff;
+  --md-on-tertiary-fixed: #120f36;
+}

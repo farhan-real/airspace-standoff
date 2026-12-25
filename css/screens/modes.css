@@ -46,6 +46,10 @@
 }
 
 .mode-card {
+  --mode-accent: var(--md-primary);
+  --mode-on-accent: var(--md-on-primary);
+  --mode-container: var(--md-primary-container);
+  --mode-on-container: var(--md-on-primary-container);
   background: var(--md-surface-container-low);
   border: none;
   border-radius: var(--md-shape-xl);
@@ -62,16 +66,34 @@
     color var(--md-dur-short) var(--md-spring-effects);
 }
 
+.mode-card.tone-1 {
+  --mode-accent: var(--md-secondary);
+  --mode-on-accent: var(--md-on-secondary);
+  --mode-container: var(--md-secondary-container);
+  --mode-on-container: var(--md-on-secondary-container);
+}
+
+.mode-card.tone-2 {
+  --mode-accent: var(--md-cat-superiority);
+  --mode-on-accent: #042536;
+  --mode-container: var(--md-cat-superiority-container);
+  --mode-on-container: #d2f1ff;
+}
+
+.mode-card.tone-3 {
+  --mode-accent: var(--md-tertiary);
+  --mode-on-accent: var(--md-on-tertiary);
+  --mode-container: var(--md-tertiary-container);
+  --mode-on-container: var(--md-on-tertiary-container);
+}
+
 .mode-card:hover { background: var(--md-surface-container); }
 
 .mode-card.selected {
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
+  background: var(--mode-container);
+  color: var(--mode-on-container);
   border-radius: var(--md-shape-xl);
 }
-.mode-card.tone-1.selected { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
-.mode-card.tone-2.selected { background: var(--md-cat-ew-container); color: var(--md-cat-ew); }
-.mode-card.tone-3.selected { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
 
 .mode-card-top {
   display: flex;
@@ -93,8 +115,8 @@
 }
 
 .mode-card.selected .mode-card-tag {
-  background: var(--md-primary);
-  color: var(--md-on-primary);
+  background: var(--mode-accent);
+  color: var(--mode-on-accent);
 }
 
 .mode-card-name {
@@ -113,7 +135,7 @@
 }
 
 .mode-card.selected .mode-card-desc {
-  color: color-mix(in srgb, var(--md-on-primary-container) 88%, transparent);
+  color: color-mix(in oklab, var(--mode-on-container) 86%, transparent);
 }
 
 .budget-panel {
