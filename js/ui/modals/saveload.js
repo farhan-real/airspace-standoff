@@ -32,6 +32,12 @@ class SaveLoadModal {
   }
 
   static open(game) {
+    const router = game && game.procurement && game.procurement.router;
+    if (router && document.getElementById('screen-saveload')) {
+      router.go('saveload');
+      if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      return;
+    }
     this.ensureModal();
     this.render(game);
     const modal = document.getElementById('save-load-modal');
@@ -39,7 +45,21 @@ class SaveLoadModal {
     if (typeof AudioSys !== 'undefined') AudioSys.playClick();
   }
 
+  static renderInScreen(game) {
+    const closeBtn = document.getElementById('btn-close-saveload');
+    if (closeBtn && !closeBtn._bound) {
+      closeBtn._bound = true;
+      closeBtn.onclick = () => this.close();
+    }
+    this.render(game);
+  }
+
   static close() {
+    const router = window.Game && window.Game.procurement && window.Game.procurement.router;
+    if (router && router.current === 'saveload') {
+      router.back('home');
+      return;
+    }
     const modal = document.getElementById('save-load-modal');
     if (modal) modal.classList.remove('active');
   }

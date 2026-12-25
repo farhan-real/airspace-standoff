@@ -36,6 +36,12 @@ class ShelfCardBuilders {
     if (wpn.antiEmcon) chips.push('<span class="m3-chip primary">Anti-EMCON</span>');
     if (wpn.isAntiRadiation) chips.push('<span class="m3-chip tertiary">3x Radar</span>');
     if (wpn.heavyTargetBonus) chips.push('<span class="m3-chip secondary">Heavy Target</span>');
+    if (wpn.isStealthMissile) chips.push('<span class="m3-chip cat-stealth">Stealth</span>');
+    if (wpn.isCluster && wpn.clusterRadiusKm) chips.push(`<span class="m3-chip tertiary">${wpn.clusterRadiusKm}km AoE</span>`);
+    if (wpn.armorPiercing) chips.push(`<span class="m3-chip secondary">AP ${Math.round(wpn.armorPiercing * 100)}%</span>`);
+    if (wpn.isAntiRunway) chips.push('<span class="m3-chip tertiary">Anti-Runway</span>');
+    if (wpn.isBunkerBuster) chips.push('<span class="m3-chip tertiary">Bunker Buster</span>');
+    if (wpn.rcs !== undefined && wpn.rcs <= 0.01 && !wpn.isStealthMissile) chips.push(`<span class="m3-chip">${wpn.rcs}m&sup2; RCS</span>`);
     if (wpn.minRating) chips.push(`<span class="m3-chip">${wpn.minRating}</span>`);
     if (wpn.sigmaPylon > 0 && wpn.slotType !== 'INTERNAL') chips.push(`<span class="m3-chip">+${wpn.sigmaPylon}m&sup2; RCS</span>`);
     return chips.join('');
@@ -52,11 +58,13 @@ class ShelfCardBuilders {
     const burstDmg = g.damagePerBurst.toFixed(2);
     const specialLineHtml = window.BehaviorCodex.renderCardSummaryHtml('gun', g);
 
+    const totalDmg = (g.defaultAmmo && g.damagePerBurst) ? (g.defaultAmmo * g.damagePerBurst).toFixed(0) : '--';
     card.innerHTML = `
       <div class="cic-top"><span class="cic-title">${g.name}</span><span class="cic-cost">${g.caliber}</span></div>
       <div class="cic-type-bar">
         <span class="m3-chip ${rate('gun_rpm', g.rpm).colorClass}">${g.rpm} RPM</span>
         <span class="m3-chip">+${g.mass} kg</span>
+        <span class="m3-chip secondary">${totalDmg} Total HP</span>
         ${g.speedPenalty > 0 ? `<span class="m3-chip error">-${Math.round(g.speedPenalty * 100)}% SPD</span>` : ''}
         ${g.rcsPenalty > 0 ? `<span class="m3-chip error">+${Math.round(g.rcsPenalty * 100)}% RCS</span>` : ''}
       </div>

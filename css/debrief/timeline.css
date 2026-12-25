@@ -59,58 +59,58 @@
 }
 
 .timeline-entry.kill {
-  background: rgba(56, 189, 248, 0.12);
-  border-left: 3px solid #38bdf8;
+  background: var(--md-secondary-container);
+  border-left: 3px solid var(--md-secondary);
 }
 
 .timeline-entry.kill.team-blue {
-  background: rgba(56, 189, 248, 0.14);
-  border-left: 3px solid #38bdf8;
+  background: var(--md-secondary-container);
+  border-left: 3px solid var(--md-secondary);
 }
 
 .timeline-entry.kill.team-red {
-  background: rgba(244, 63, 94, 0.16);
-  border-left: 3px solid #f43f5e;
+  background: var(--md-error-container);
+  border-left: 3px solid var(--md-error);
 }
 
 .timeline-entry.hit {
-  background: rgba(56, 189, 248, 0.08);
-  border-left: 3px solid rgba(56, 189, 248, 0.65);
+  background: color-mix(in srgb, var(--md-secondary-container) 62%, var(--md-surface-container-low));
+  border-left: 3px solid var(--md-secondary);
 }
 
 .timeline-entry.hit.team-blue {
-  background: rgba(56, 189, 248, 0.08);
-  border-left: 3px solid rgba(56, 189, 248, 0.65);
+  background: color-mix(in srgb, var(--md-secondary-container) 62%, var(--md-surface-container-low));
+  border-left: 3px solid var(--md-secondary);
 }
 
 .timeline-entry.hit.team-red {
-  background: rgba(244, 63, 94, 0.10);
-  border-left: 3px solid rgba(244, 63, 94, 0.65);
+  background: color-mix(in srgb, var(--md-error-container) 62%, var(--md-surface-container-low));
+  border-left: 3px solid var(--md-error);
 }
 
 .timeline-entry.ace-kill {
-  background: rgba(251, 191, 36, 0.14);
-  border-left: 3px solid #fbbf24;
+  background: var(--md-tertiary-container);
+  border-left: 3px solid var(--md-tertiary);
 }
 
 .timeline-entry.ace-kill.team-blue {
-  background: linear-gradient(90deg, rgba(56, 189, 248, 0.18) 0%, rgba(251, 191, 36, 0.12) 100%);
-  border-left: 3px solid #38bdf8;
+  background: color-mix(in srgb, var(--md-tertiary-container) 55%, var(--md-secondary-container));
+  border-left: 3px solid var(--md-tertiary);
 }
 
 .timeline-entry.ace-kill.team-red {
-  background: linear-gradient(90deg, rgba(244, 63, 94, 0.20) 0%, rgba(251, 191, 36, 0.12) 100%);
-  border-left: 3px solid #f43f5e;
+  background: color-mix(in srgb, var(--md-tertiary-container) 45%, var(--md-error-container));
+  border-left: 3px solid var(--md-error);
 }
 
 .timeline-entry.roe {
-  background: rgba(244, 63, 94, 0.12);
-  border-left: 3px solid #f43f5e;
+  background: var(--md-error-container);
+  border-left: 3px solid var(--md-error);
 }
 
 .timeline-entry.victory-entry {
-  background: rgba(56, 189, 248, 0.16);
-  border-left: 3px solid #38bdf8;
+  background: var(--md-primary-container);
+  border-left: 3px solid var(--md-primary);
 }
 
 @media (max-width: 1024px), (max-height: 550px), (hover: none) and (pointer: coarse) {

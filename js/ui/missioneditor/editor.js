@@ -22,6 +22,11 @@ class MissionEditor {
   }
 
   static open() {
+    const router = this.game && this.game.procurement && this.game.procurement.router;
+    if (router && document.getElementById('screen-editor')) {
+      router.go('editor');
+      return;
+    }
     this.ensureModal();
     const modal = document.getElementById('mission-editor-modal');
     if (!this.game.pendingMissionEditorSettings) this.syncStandardValues();
@@ -29,7 +34,18 @@ class MissionEditor {
     this.updatePreview();
   }
 
+  static openInScreen() {
+    this.bindModalEvents();
+    if (!this.game.pendingMissionEditorSettings) this.syncStandardValues();
+    this.updatePreview();
+  }
+
   static close() {
+    const router = this.game && this.game.procurement && this.game.procurement.router;
+    if (router && router.current === 'editor') {
+      router.back('mission');
+      return;
+    }
     const modal = document.getElementById('mission-editor-modal');
     if (modal) modal.classList.remove('active');
   }
@@ -37,7 +53,7 @@ class MissionEditor {
   static bindModalEvents() {
     if (this._initialized) return;
     this._initialized = true;
-    const modal = document.getElementById('mission-editor-modal');
+    const modal = document.getElementById('screen-editor') || document.getElementById('mission-editor-modal');
     if (!modal) return;
 
     this.initDropdowns();
@@ -48,7 +64,9 @@ class MissionEditor {
     const inspectionToggle = document.getElementById('me-inspection-mode');
 
     if (closeButton) closeButton.onclick = () => this.close();
-    modal.addEventListener('click', event => { if (event.target === modal) this.close(); });
+    if (modal.classList.contains('modal-backdrop')) {
+      modal.addEventListener('click', event => { if (event.target === modal) this.close(); });
+    }
     if (applyButton) applyButton.onclick = () => this.applyDraft();
     if (resetButton) resetButton.onclick = () => this.resetDraft();
 
@@ -287,6 +305,8 @@ class MissionEditor {
     if (!label) return;
     label.textContent = text;
     label.classList.toggle('armed', Boolean(armed));
+    label.classList.toggle('tertiary', Boolean(armed));
+    label.classList.toggle('primary', !armed);
   }
 
   static canProvideRandomSquadron(game) {

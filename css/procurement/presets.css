@@ -310,7 +310,7 @@
 
 .sq-mini-wpn-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 8px; background: var(--md-surface-2); border: none; border-radius: 8px; font-size: 0.60rem; min-width: 0; }
 
-.sq-mini-wpn-row.station-internal { border-left: 2px solid #00f5a0; }
+.sq-mini-wpn-row.station-internal { border-left: 2px solid var(--md-primary); }
 .sq-mini-wpn-row.station-external { border-left: 2px solid var(--theme-primary); }
 .sq-mini-wpn-row.station-centerline { border-left: 2px solid #f59e0b; }
 
@@ -336,7 +336,7 @@
   font-weight: 700;
 }
 
-.sq-mini-wpn-row.station-internal .sq-mini-wpn-st { color: #00f5a0; }
+.sq-mini-wpn-row.station-internal .sq-mini-wpn-st { color: var(--md-primary); }
 .sq-mini-wpn-row.station-centerline .sq-mini-wpn-st { color: #fbbf24; }
 
 @media (max-width: 768px) {
@@ -383,19 +383,19 @@
 }
 
 .legend-old {
-  background: rgba(255, 56, 100, 0.16);
-  border: 1px solid rgba(255, 56, 100, 0.50);
-  color: #fda4af;
-  padding: 2px 6px;
-  border-radius: var(--radius-badge);
+  background: var(--md-error-container);
+  border: none;
+  color: var(--md-on-error-container);
+  padding: 2px 8px;
+  border-radius: var(--md-shape-full);
 }
 
 .legend-new {
-  background: rgba(0, 245, 160, 0.16);
-  border: 1px solid rgba(0, 245, 160, 0.48);
-  color: var(--color-green);
-  padding: 2px 6px;
-  border-radius: var(--radius-badge);
+  background: var(--md-primary-container);
+  border: none;
+  color: var(--md-on-primary-container);
+  padding: 2px 8px;
+  border-radius: var(--md-shape-full);
 }
 
 .conflict-note {
@@ -414,10 +414,10 @@
   gap: 10px;
 }
 
-.conflict-col { background: var(--md-surface-2); border: 1px solid var(--md-card-border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.conflict-col { background: var(--md-surface-container-low); border: none; border-radius: var(--md-shape-xl); padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
-.conflict-col.existing { border-top: 2px solid rgba(255, 56, 100, 0.65); }
-.conflict-col.incoming { border-top: 2px solid rgba(0, 245, 160, 0.65); }
+.conflict-col.existing { background: color-mix(in srgb, var(--md-error-container) 30%, var(--md-surface-container-low)); }
+.conflict-col.incoming { background: color-mix(in srgb, var(--md-primary-container) 30%, var(--md-surface-container-low)); }
 
 .conflict-col-head {
   display: flex;
@@ -427,14 +427,14 @@
 }
 
 .conflict-badge-new {
-  font-size: 0.54rem;
-  font-family: var(--font-dotdigital);
+  font-size: 0.56rem;
+  font-family: var(--font-mono);
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: var(--radius-badge);
-  background: rgba(0, 245, 160, 0.16);
-  border: 1px solid rgba(0, 245, 160, 0.52);
-  color: var(--color-green);
+  padding: 2px 8px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-primary-container);
+  border: none;
+  color: var(--md-on-primary-container);
 }
 
 .conflict-col-cost {
@@ -446,7 +446,7 @@
 
 .conflict-col-cost.is-diff { color: var(--color-amber); }
 
-.conflict-field { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 9px; background: var(--md-well); border: 1px solid transparent; border-radius: 10px; font-size: 0.66rem; }
+.conflict-field { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; background: var(--md-surface-container); border: none; border-radius: var(--md-shape-md); font-size: 0.68rem; }
 
 .conflict-field .cf-label {
   font-family: var(--font-dotdigital);
@@ -462,8 +462,8 @@
   white-space: nowrap;
 }
 
-.conflict-field.diff-old { border-color: rgba(255, 56, 100, 0.60); background: rgba(255, 56, 100, 0.10); }
-.conflict-field.diff-new { border-color: rgba(0, 245, 160, 0.60); background: rgba(0, 245, 160, 0.10); }
+.conflict-field.diff-old { background: var(--md-error-container); color: var(--md-on-error-container); }
+.conflict-field.diff-new { background: var(--md-primary-container); color: var(--md-on-primary-container); }
 
 .conflict-section {
   display: flex;

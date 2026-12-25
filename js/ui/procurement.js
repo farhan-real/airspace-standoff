@@ -24,21 +24,7 @@ class ProcurementManager {
     this.equipHandler = (typeof ProcurementEquipHandler !== 'undefined') ? new ProcurementEquipHandler(this) : null;
 
     this.router = new ScreenRouter(this);
-    this.homeScreen = new HomeScreenController(this, this.router);
-    this.modesScreen = new ModesScreenController(this, this.router);
-    this.squadronScreen = new SquadronScreenController(this, this.router);
-    this.aircraftScreen = new AircraftBuyScreenController(this, this.router);
-    this.configureScreen = new ConfigureScreenController(this, this.router);
-    this.acPresetsScreen = new AcPresetsScreenController(this, this.router);
-    this.sqPresetsScreen = new SqPresetsScreenController(this, this.router);
-
-    this.router.register('home', this.homeScreen);
-    this.router.register('mission', this.modesScreen);
-    this.router.register('squadron', this.squadronScreen);
-    this.router.register('aircraft', this.aircraftScreen);
-    this.router.register('configure', this.configureScreen);
-    this.router.register('acpresets', this.acPresetsScreen);
-    this.router.register('sqpresets', this.sqPresetsScreen);
+    ScreenRegistry.registerAll(this);
 
     window.openSystemInspectModal = (t, id) => this.specs.openInspectModal(t, id);
     this.initInspectListeners();

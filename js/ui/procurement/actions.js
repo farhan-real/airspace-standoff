@@ -77,78 +77,8 @@ class ProcurementActionDispatcher {
     procurementManager.game.procurementSquadron = [];
     procurementManager.activeBayIndex = 0;
     if (procurementManager.expandedBays) procurementManager.expandedBays.clear();
-    const win = document.querySelector('.procurement-window');
-    if (win) win.classList.remove('header-hidden');
     procurementManager.updateUI();
     procurementManager.renderCatalog();
-  }
-
-  static initCollapsibleHeader(pm) {
-    const win = document.querySelector('.procurement-window');
-    if (!win) return;
-    win.classList.remove('header-hidden');
-
-    let ticking = false;
-
-    const checkScrollState = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        if (pm && pm._suppressHeaderScroll) return;
-        if (document.querySelector('.custom-dropdown.open')) return;
-
-        const shelf = document.getElementById('armory-catalog') || document.getElementById('proc-hanger-shelf');
-        const roster = document.getElementById('squadron-list') || document.getElementById('proc-flight-roster');
-
-        const shelfY = shelf ? shelf.scrollTop : 0;
-        const rosterY = roster ? roster.scrollTop : 0;
-
-        const bothAtTop = (shelfY <= 5) && (rosterY <= 5);
-
-        if (bothAtTop) {
-          if (win.classList.contains('header-hidden')) {
-            win.classList.remove('header-hidden');
-          }
-        } else if (shelfY > 36 || rosterY > 36) {
-          if (!win.classList.contains('header-hidden')) {
-            win.classList.add('header-hidden');
-          }
-        }
-      });
-    };
-
-    const attachScrollListeners = () => {
-      const targets = [
-        document.getElementById('armory-catalog'),
-        document.getElementById('proc-hanger-shelf'),
-        document.getElementById('squadron-list'),
-        document.getElementById('proc-flight-roster')
-      ];
-
-      targets.forEach(el => {
-        if (el && !el._scrollBound) {
-          el._scrollBound = true;
-          el.addEventListener('scroll', checkScrollState, { passive: true });
-        }
-      });
-    };
-
-    attachScrollListeners();
-    setTimeout(attachScrollListeners, 250);
-
-    const mobileTabs = document.getElementById('procurement-mobile-tabs');
-    if (mobileTabs) {
-      mobileTabs.addEventListener('click', () => {
-        const shelf = document.getElementById('armory-catalog') || document.getElementById('proc-hanger-shelf');
-        const roster = document.getElementById('squadron-list') || document.getElementById('proc-flight-roster');
-        const shelfY = shelf ? shelf.scrollTop : 0;
-        const rosterY = roster ? roster.scrollTop : 0;
-        if (shelfY <= 5 && rosterY <= 5) {
-          win.classList.remove('header-hidden');
-        }
-      });
-    }
   }
 }
 

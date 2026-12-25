@@ -286,6 +286,8 @@ class ProcurementEquipHandler {
         this.pm.targetEquipStation = null;
       } else if (this.pm.targetEquipStation === 'INTERNAL' && updatedMetrics.remainingInternal <= 0) {
         this.pm.targetEquipStation = null;
+      } else if (this.pm.targetEquipStation === 'CENTERLINE' && (!updatedMetrics.hasCenterline || updatedMetrics.centerlineUsed >= updatedMetrics.centerlineCapacity)) {
+        this.pm.targetEquipStation = null;
       }
     } else if (itemData.type === 'upgrade') {
       const specU = window.AIRCRAFT_CATALOG[item.specId];

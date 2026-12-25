@@ -169,26 +169,23 @@ class ProcurementRoster {
 
     if (budgetCounterEl) {
       const isOver = spent > budgetMax;
-      const remVal = Math.abs(budgetMax - spent).toFixed(1);
-      const remStatus = isOver ? `$${remVal}M OVER` : `$${remVal}M REMAINING`;
       budgetCounterEl.innerHTML = `
-        <span class="spent-val ${isOver ? 'overbudget' : ''}">$${spent.toFixed(1)}M</span>
-        <span style="color:#64748b;">/ $${budgetMax.toFixed(1)}M</span>
-        <span class="rem-val" style="color:${isOver ? '#f26d7d' : '#7cdca6'};">(${remStatus})</span>`;
+        <span class="spent ${isOver ? 'over' : ''}">$${spent.toFixed(1)}M</span>
+        <span class="cap">/ $${budgetMax.toFixed(0)}M</span>`;
       budgetCounterEl.classList.toggle('overbudget', isOver);
     }
 
     if (fleetCountEl) {
-      fleetCountEl.textContent = `${count} / ${maxUnits} AIRCRAFT`;
-      fleetCountEl.style.color = isOverCount ? '#f26d7d' : '';
-      fleetCountEl.style.borderColor = isOverCount ? 'rgba(244, 63, 94, 0.55)' : '';
+      fleetCountEl.textContent = `${count} / ${maxUnits} Aircraft`;
+      fleetCountEl.classList.toggle('error', isOverCount);
+      fleetCountEl.classList.toggle('secondary', !isOverCount);
     }
     const mobRosterCount = document.getElementById('mob-roster-count');
     if (mobRosterCount) mobRosterCount.textContent = count;
     const quickStatEl = document.getElementById('roster-quick-stat');
     if (quickStatEl) {
-      quickStatEl.textContent = `${count} / ${maxUnits} AIRCRAFT ASSIGNED`;
-      quickStatEl.style.color = isOverCount ? '#f26d7d' : '';
+      quickStatEl.textContent = `${count} / ${maxUnits} aircraft assigned`;
+      quickStatEl.style.color = isOverCount ? 'var(--md-error)' : '';
     }
     const collapseAllBtn = document.getElementById('btn-roster-collapse-all');
     if (collapseAllBtn) collapseAllBtn.disabled = (count === 0);

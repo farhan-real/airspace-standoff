@@ -47,27 +47,28 @@
   <link rel="stylesheet" href="css/hud/flight/roster.css">
   <link rel="stylesheet" href="css/hud/combat/sms.css">
   <link rel="stylesheet" href="css/hud/combat/deck.css">
-  <link rel="stylesheet" href="css/procurement/layout.css">
-  <link rel="stylesheet" href="css/procurement/header.css">
   <link rel="stylesheet" href="css/procurement/presets.css">
   <link rel="stylesheet" href="css/procurement/catalog/armory.css">
-  <link rel="stylesheet" href="css/procurement/catalog/cards.css">
   <link rel="stylesheet" href="css/procurement/catalog/preconfig.css">
   <link rel="stylesheet" href="css/procurement/squadron/loadout.css">
   <link rel="stylesheet" href="css/procurement/squadron/hardware.css">
   <link rel="stylesheet" href="css/procurement/squadron/stations.css">
   <link rel="stylesheet" href="css/screens/components.css">
+  <link rel="stylesheet" href="css/screens/controls.css">
   <link rel="stylesheet" href="css/screens/shell.css">
+  <link rel="stylesheet" href="css/screens/navrail.css">
   <link rel="stylesheet" href="css/screens/home.css">
   <link rel="stylesheet" href="css/screens/modes.css">
   <link rel="stylesheet" href="css/screens/difficulties.css">
   <link rel="stylesheet" href="css/screens/squadron.css">
+  <link rel="stylesheet" href="css/screens/squadroncards.css">
   <link rel="stylesheet" href="css/screens/aircraft.css">
   <link rel="stylesheet" href="css/screens/spotlight.css">
   <link rel="stylesheet" href="css/screens/configure.css">
   <link rel="stylesheet" href="css/screens/armory.css">
   <link rel="stylesheet" href="css/screens/schematic.css">
   <link rel="stylesheet" href="css/screens/presets.css">
+  <link rel="stylesheet" href="css/screens/tools.css">
 </head>
 <body>
 <div id="hud-floating-tooltip" class="hud-tooltip-box" role="tooltip"></div>
@@ -82,6 +83,12 @@
       <section id="screen-configure" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Aircraft configure screen"></section>
       <section id="screen-acpresets" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Aircraft presets screen"></section>
       <section id="screen-sqpresets" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Squadron presets screen"></section>
+      <section id="screen-editor" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Mission editor screen"></section>
+      <section id="screen-leaderboard" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Leaderboard screen"></section>
+      <section id="screen-manual" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Flight manual screen"></section>
+      <section id="screen-settings" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Settings screen"></section>
+      <section id="screen-specs" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="System specifications screen"></section>
+      <section id="screen-saveload" class="app-screen inactive" tabindex="-1" aria-hidden="true" inert aria-label="Saved sortie screen"></section>
     </div>
   </div>
 </div>
@@ -443,13 +450,17 @@
 <script defer src="js/ui/screens/shell.js"></script>
 <script defer src="js/ui/screens/schematic.js"></script>
 <script defer src="js/ui/screens/home.js"></script>
+<script defer src="js/ui/screens/modecopy.js"></script>
 <script defer src="js/ui/screens/modes.js"></script>
+<script defer src="js/ui/screens/squadroncard.js"></script>
 <script defer src="js/ui/screens/squadron.js"></script>
 <script defer src="js/ui/screens/spotlight.js"></script>
 <script defer src="js/ui/screens/aircraft.js"></script>
 <script defer src="js/ui/screens/configure.js"></script>
 <script defer src="js/ui/screens/presets.js"></script>
-<script defer src="js/ui/procurement/dropdowns.js"></script>
+<script defer src="js/ui/screens/tools.js"></script>
+<script defer src="js/ui/screens/overlays.js"></script>
+<script defer src="js/ui/screens/registry.js"></script>
 <script defer src="js/ui/procurement.js"></script>
 <script defer src="js/ui/settings.js"></script>
 <script defer src="js/ui/avionics/avionics.js"></script>
@@ -495,7 +506,6 @@
 <script defer src="js/ui/procurement/equip.js"></script>
 <script defer src="js/ui/procurement/loadoutmetrics.js"></script>
 <script defer src="js/ui/procurement/presetmatcher.js"></script>
-<script defer src="js/ui/procurement/catalog/airframes.js"></script>
 <script defer src="js/ui/procurement/catalog/presets.js"></script>
 <script defer src="js/ui/procurement/catalog/shelf.js"></script>
 <script defer src="js/ui/procurement/catalog/shelfcards.js"></script>

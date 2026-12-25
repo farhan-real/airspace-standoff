@@ -107,6 +107,11 @@ class SettingsManager {
   }
 
   open() {
+    const router = this.game && this.game.procurement && this.game.procurement.router;
+    if (router && document.getElementById('screen-settings')) {
+      router.openFromAnywhere('settings');
+      return;
+    }
     this.ensureModal();
     const modal = document.getElementById('settings-modal');
     if (modal) {
@@ -119,21 +124,37 @@ class SettingsManager {
     if (this.game.controls) this.game.controls.autoPauseOnDialogOpen();
   }
 
+  openInScreen() {
+    this.bindModalEvents();
+    const tabs = document.getElementById('settings-screen-tabs');
+    if (tabs) {
+      tabs.querySelectorAll('.settings-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.stab === this.currentTab);
+      });
+    }
+    this.renderTabContent();
+  }
+
   close() {
-    const modal = document.getElementById('settings-modal');
-    if (modal) modal.classList.remove('active');
     if (this._updateUnsub) {
       this._updateUnsub();
       this._updateUnsub = null;
     }
     this.cancelRecording();
+    const router = this.game && this.game.procurement && this.game.procurement.router;
+    if (router && router.current === 'settings') {
+      router.back('home');
+      return;
+    }
+    const modal = document.getElementById('settings-modal');
+    if (modal) modal.classList.remove('active');
     if (this.game.controls) this.game.controls.autoUnpauseOnDialogClose();
   }
 
   bindModalEvents() {
     if (this._modalBound) return;
     this._modalBound = true;
-    const modal = document.getElementById('settings-modal');
+    const modal = document.getElementById('screen-settings') || document.getElementById('settings-modal');
 
     const closeBtn = document.getElementById('btn-close-settings');
     if (closeBtn) closeBtn.onclick = () => this.close();

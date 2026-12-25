@@ -138,7 +138,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  border-bottom: 1px solid var(--md-outline-variant);
   padding-bottom: 6px;
   margin-bottom: 4px;
 }
@@ -155,18 +155,18 @@
   font-size: 0.58rem;
   font-weight: 700;
   font-family: var(--font-dotdigital);
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--theme-accent);
-  border: 1px solid var(--theme-accent);
+  padding: 2px 8px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border: none;
   letter-spacing: 0.4px;
 }
 
 .aar-card-badge.highlight {
-  color: #00f5a0;
-  border-color: #00f5a0;
-  background: transparent;
+  color: var(--md-on-primary-container);
+  background: var(--md-primary-container);
+  border: none;
 }
 
 .aar-metrics-table {

@@ -39,6 +39,12 @@ class LeaderboardUI {
   }
 
   static open() {
+    const router = window.Game && window.Game.procurement && window.Game.procurement.router;
+    if (router && document.getElementById('screen-leaderboard')) {
+      router.openFromAnywhere('leaderboard');
+      if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      return;
+    }
     this.ensureModal();
     const modal = document.getElementById('leaderboard-modal');
     if (!modal) return;
@@ -48,12 +54,30 @@ class LeaderboardUI {
     if (typeof AudioSys !== 'undefined') AudioSys.playClick();
   }
 
+  static openInScreen() {
+    const btnClose = document.getElementById('btn-close-leaderboard');
+    if (btnClose && !btnClose._bound) {
+      btnClose._bound = true;
+      btnClose.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        LeaderboardUI.close();
+      };
+    }
+    LeaderboardUI.render();
+  }
+
   static close() {
-    const modal = document.getElementById('leaderboard-modal');
-    if (!modal) return;
     if (window.AfterActionReplay && typeof window.AfterActionReplay.stopArchived === 'function') {
       window.AfterActionReplay.stopArchived();
     }
+    const router = window.Game && window.Game.procurement && window.Game.procurement.router;
+    if (router && router.current === 'leaderboard') {
+      router.back('home');
+      return;
+    }
+    const modal = document.getElementById('leaderboard-modal');
+    if (!modal) return;
     modal.classList.remove('active');
     if (window.Game && window.Game.controls) window.Game.controls.autoUnpauseOnDialogClose();
   }

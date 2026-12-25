@@ -223,8 +223,8 @@
 }
 
 .mission-editor-field:focus-within {
-  border-color: var(--theme-accent);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 14px var(--theme-primary-dim);
+  background: var(--md-surface-container-high);
+  box-shadow: none;
 }
 
 .mission-editor-field > label:first-child {
@@ -244,10 +244,9 @@
 }
 
 .me-custom-btn {
-  background: var(--theme-primary-dim);
-  border: 1px solid var(--theme-accent);
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  color: var(--color-ice-highlight);
+  background: var(--md-primary-container);
+  border: none;
+  color: var(--md-on-primary-container);
   border-radius: var(--radius-badge);
   padding: 1px 6px;
   font: 700 0.50rem var(--font-dotdigital);

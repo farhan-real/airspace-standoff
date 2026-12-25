@@ -173,14 +173,32 @@ class ProcurementSpecs {
   openInspectModal(type, id) {
     if (!type || !id) return;
     this.hideTooltip();
-    this.ensureModal();
-    const modal = document.getElementById('system-inspect-modal');
+    const router = this.pm && this.pm.router;
+    const useScreen = Boolean(router && document.getElementById('screen-specs'));
+    if (useScreen) {
+      router.openFromAnywhere('specs');
+    } else {
+      this.ensureModal();
+    }
+    const modal = useScreen ? document.getElementById('screen-specs') : document.getElementById('system-inspect-modal');
     const titleEl = document.getElementById('inspect-modal-title');
     const bodyEl = document.getElementById('inspect-modal-body');
     const renderer = window.SpecsModalRenderer;
     if (!modal || !bodyEl || !renderer) return;
 
-    if (window.Game && window.Game.controls) window.Game.controls.autoPauseOnDialogOpen();
+    const closeInspect = () => {
+      if (useScreen) {
+        router.back('squadron');
+      } else {
+        modal.classList.remove('active');
+        if (window.Game && window.Game.controls) window.Game.controls.autoUnpauseOnDialogClose();
+      }
+    };
+
+    const closeBtn = document.getElementById('btn-close-inspect');
+    if (closeBtn) closeBtn.onclick = closeInspect;
+
+    if (!useScreen && window.Game && window.Game.controls) window.Game.controls.autoPauseOnDialogOpen();
 
     const guns = window.AUTOCANNONS_CATALOG || {};
     const weapons = window.WEAPONS_CATALOG || {};
@@ -190,79 +208,77 @@ class ProcurementSpecs {
     if (type === 'airframe') {
       const a = aircraft[id];
       if (!a) return;
-      titleEl.textContent = `AIRFRAME SPECIFICATION - ${(a.name || id).toUpperCase()}`;
+      titleEl.textContent = a.name || id;
       bodyEl.innerHTML = renderer.renderAirframe(a, guns);
       const btn = bodyEl.querySelector('#inspect-btn-req');
-      if (btn) btn.onclick = () => { this.pm.addAirframe(a.id); btn.textContent = 'ADDED'; };
+      if (btn) btn.onclick = () => { this.pm.addAirframe(a.id); btn.textContent = 'Added'; };
       this.syncInspectFooter(bodyEl);
-      modal.classList.add('active');
+      if (!useScreen) modal.classList.add('active');
       return;
     }
     if (type === 'weapon') {
       const w = weapons[id];
       if (!w) return;
-      titleEl.textContent = `ORDNANCE SPECIFICATION - ${(w.name || id).toUpperCase()}`;
+      titleEl.textContent = w.name || id;
       bodyEl.innerHTML = renderer.renderWeapon(w);
       const selBtn = bodyEl.querySelector('#inspect-btn-sel');
       if (selBtn) selBtn.onclick = () => {
         this.pm.equipItemDirectly({ type: 'weapon', id: w.id, name: w.name });
-        modal.classList.remove('active');
-        if (window.Game && window.Game.controls) window.Game.controls.autoUnpauseOnDialogClose();
+        closeInspect();
       };
       this.syncInspectFooter(bodyEl);
-      modal.classList.add('active');
+      if (!useScreen) modal.classList.add('active');
       return;
     }
     if (type === 'gun') {
       const g = guns[id] || guns['M61A2'];
       if (!g) return;
-      titleEl.textContent = `AUTOCANNON SPECIFICATION - ${(g.name || id).toUpperCase()}`;
+      titleEl.textContent = g.name || id;
       bodyEl.innerHTML = renderer.renderGun(g);
       this.syncInspectFooter(bodyEl);
-      modal.classList.add('active');
+      if (!useScreen) modal.classList.add('active');
       return;
     }
     if (type === 'upgrade') {
       const u = upgrades[id];
       if (!u) return;
-      titleEl.textContent = `AVIONICS SUBSYSTEM SPECIFICATION - ${(u.name || id).toUpperCase()}`;
+      titleEl.textContent = u.name || id;
       bodyEl.innerHTML = renderer.renderUpgrade(u);
       const selUpg = bodyEl.querySelector('#inspect-btn-sel-upg');
       if (selUpg) selUpg.onclick = () => {
         this.pm.equipItemDirectly({ type: 'upgrade', id: u.id, name: u.name });
-        modal.classList.remove('active');
-        if (window.Game && window.Game.controls) window.Game.controls.autoUnpauseOnDialogClose();
+        closeInspect();
       };
       this.syncInspectFooter(bodyEl);
-      modal.classList.add('active');
+      if (!useScreen) modal.classList.add('active');
       return;
     }
     if (type === 'lead') {
       const a = aircraft[id];
       if (!a) return;
-      titleEl.textContent = `FLIGHT LEAD DOCTRINE - ${(a.name || id).toUpperCase()}`;
+      titleEl.textContent = `Flight Lead: ${a.name || id}`;
       bodyEl.innerHTML = renderer.renderLeadBuffs ? renderer.renderLeadBuffs(a) : '';
       this.syncInspectFooter(bodyEl);
-      modal.classList.add('active');
+      if (!useScreen) modal.classList.add('active');
       return;
     }
     if (type === 'civilian') {
       const pool = window.CIVILIAN_FLIGHTS || [];
       const c = pool.find(f => f.code === id || f.name === id) || { code: id, name: id, speedMach: 0.78, altFt: 36000, rcs: 25.0 };
-      titleEl.textContent = `CIVILIAN AIRLINER SPECIFICATION - ${c.code || id}`;
+      titleEl.textContent = `Civilian Airliner: ${c.code || id}`;
       bodyEl.innerHTML = renderer.renderCivilian ? renderer.renderCivilian(c) : '';
       this.syncInspectFooter(bodyEl);
-      modal.classList.add('active');
+      if (!useScreen) modal.classList.add('active');
       return;
     }
     if (type === 'surface') {
       let surf = (window.Game && window.Game.surfaceUnits) ? window.Game.surfaceUnits.find(u => u.type === id || u.name === id) : null;
       if (!surf && typeof SurfaceUnit !== 'undefined') surf = new SurfaceUnit(id, 'hostile', 0, 0);
       const s = surf || { type: id, name: id, hp: 6, maxHp: 6, desc: 'Surface tactical air-defense battery or logistics facility.' };
-      titleEl.textContent = `SURFACE INSTALLATION - ${(s.name || s.type || id).toUpperCase()}`;
+      titleEl.textContent = s.name || s.type || id;
       bodyEl.innerHTML = renderer.renderSurfaceUnit ? renderer.renderSurfaceUnit(s) : '';
       this.syncInspectFooter(bodyEl);
-      modal.classList.add('active');
+      if (!useScreen) modal.classList.add('active');
     }
   }
 
