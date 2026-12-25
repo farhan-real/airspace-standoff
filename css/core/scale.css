@@ -1,38 +1,47 @@
-/* css/core/scale.css - Readable device-based root font size and layout tokens */
+/* css/core/scale.css - Readable device-based font scale and UI size preset tokens */
 
 :root {
   --ui-auto-font: 16px;
   --ui-scale-mult: 1;
-  --ui-pad-y: 14px;
-  --ui-pad-x: 18px;
-  --ui-card-pad: 12px;
-  --ui-gap: 10px;
-  --nav-rail-w: 68px;
-  --mfd-w: 296px;
-  --banner-h: 42px;
-  --deck-h: 104px;
+  --base-pad-y: 14px;
+  --base-pad-x: 18px;
+  --base-card-pad: 12px;
+  --base-gap: 10px;
+  --base-rail-w: 70px;
+  --base-mfd-w: 296px;
+  --base-banner-h: 42px;
+  --base-deck-h: 104px;
 }
 
-html {
-  font-size: clamp(12.5px, calc(var(--ui-auto-font) * var(--ui-scale-mult)), 21px);
-}
-
-html[data-ui-scale="compact"] { --ui-scale-mult: 0.90; }
+html[data-ui-scale="compact"] { --ui-scale-mult: 0.82; }
 html[data-ui-scale="normal"] { --ui-scale-mult: 1; }
-html[data-ui-scale="large"] { --ui-scale-mult: 1.12; }
+html[data-ui-scale="large"] { --ui-scale-mult: 1.22; }
+
+/* Evaluate scaled tokens on html so data-ui-scale updates every token live */
+html {
+  font-size: clamp(11px, calc(var(--ui-auto-font) * var(--ui-scale-mult)), 24px);
+  --ui-pad-y: calc(var(--base-pad-y) * var(--ui-scale-mult));
+  --ui-pad-x: calc(var(--base-pad-x) * var(--ui-scale-mult));
+  --ui-card-pad: calc(var(--base-card-pad) * var(--ui-scale-mult));
+  --ui-gap: calc(var(--base-gap) * var(--ui-scale-mult));
+  --nav-rail-w: clamp(56px, calc(var(--base-rail-w) * var(--ui-scale-mult)), 98px);
+  --mfd-w: calc(var(--base-mfd-w) * var(--ui-scale-mult));
+  --banner-h: calc(var(--base-banner-h) * var(--ui-scale-mult));
+  --deck-h: calc(var(--base-deck-h) * var(--ui-scale-mult));
+}
 
 /* Wide desktop / large monitors */
 @media (min-width: 1680px) and (min-height: 700px) {
   :root {
     --ui-auto-font: 17px;
-    --ui-pad-y: 18px;
-    --ui-pad-x: 24px;
-    --ui-card-pad: 14px;
-    --ui-gap: 12px;
-    --nav-rail-w: 76px;
-    --mfd-w: 320px;
-    --banner-h: 44px;
-    --deck-h: 112px;
+    --base-pad-y: 18px;
+    --base-pad-x: 24px;
+    --base-card-pad: 14px;
+    --base-gap: 12px;
+    --base-rail-w: 76px;
+    --base-mfd-w: 320px;
+    --base-banner-h: 44px;
+    --base-deck-h: 112px;
   }
 }
 
@@ -40,14 +49,14 @@ html[data-ui-scale="large"] { --ui-scale-mult: 1.12; }
 @media (min-width: 900px) and (max-width: 1199px) and (min-height: 541px) {
   :root {
     --ui-auto-font: 15.5px;
-    --ui-pad-y: 12px;
-    --ui-pad-x: 14px;
-    --ui-card-pad: 10px;
-    --ui-gap: 8px;
-    --nav-rail-w: 62px;
-    --mfd-w: 248px;
-    --banner-h: 40px;
-    --deck-h: 94px;
+    --base-pad-y: 12px;
+    --base-pad-x: 14px;
+    --base-card-pad: 10px;
+    --base-gap: 8px;
+    --base-rail-w: 64px;
+    --base-mfd-w: 248px;
+    --base-banner-h: 40px;
+    --base-deck-h: 94px;
   }
 }
 
@@ -55,13 +64,13 @@ html[data-ui-scale="large"] { --ui-scale-mult: 1.12; }
 @media (min-width: 600px) and (max-width: 899px) and (min-height: 541px) {
   :root {
     --ui-auto-font: 15px;
-    --ui-pad-y: 10px;
-    --ui-pad-x: 10px;
-    --ui-card-pad: 9px;
-    --ui-gap: 7px;
-    --mfd-w: 232px;
-    --banner-h: 38px;
-    --deck-h: 86px;
+    --base-pad-y: 10px;
+    --base-pad-x: 10px;
+    --base-card-pad: 9px;
+    --base-gap: 7px;
+    --base-mfd-w: 232px;
+    --base-banner-h: 38px;
+    --base-deck-h: 86px;
   }
 }
 
@@ -69,13 +78,16 @@ html[data-ui-scale="large"] { --ui-scale-mult: 1.12; }
 @media (max-width: 599px) {
   :root {
     --ui-auto-font: 15px;
-    --ui-pad-y: 8px;
-    --ui-pad-x: 8px;
-    --ui-card-pad: 8px;
-    --ui-gap: 6px;
+    --base-pad-y: 8px;
+    --base-pad-x: 8px;
+    --base-card-pad: 8px;
+    --base-gap: 6px;
+    --base-mfd-w: 100%;
+    --base-banner-h: 38px;
+    --base-deck-h: 78px;
+  }
+  html {
     --mfd-w: 100%;
-    --banner-h: 38px;
-    --deck-h: 78px;
   }
 }
 
@@ -83,12 +95,12 @@ html[data-ui-scale="large"] { --ui-scale-mult: 1.12; }
 @media (max-height: 540px) and (max-width: 1024px) {
   :root {
     --ui-auto-font: 14.5px;
-    --ui-pad-y: 6px;
-    --ui-pad-x: 8px;
-    --ui-card-pad: 7px;
-    --ui-gap: 5px;
-    --mfd-w: 214px;
-    --banner-h: 36px;
-    --deck-h: 52px;
+    --base-pad-y: 6px;
+    --base-pad-x: 8px;
+    --base-card-pad: 7px;
+    --base-gap: 5px;
+    --base-mfd-w: 214px;
+    --base-banner-h: 36px;
+    --base-deck-h: 52px;
   }
 }
