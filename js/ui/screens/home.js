@@ -94,6 +94,7 @@ class HomeScreenController {
               <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="home-btn-leaderboard">Ranks</button>
               <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="home-btn-manual">Manual</button>
               <button type="button" class="m3-btn-tonal neutral m3-btn-sm" id="home-btn-settings">Settings</button>
+              <button type="button" class="m3-btn-error m3-btn-sm" id="home-btn-exit" title="Exit App" aria-label="Exit App"><img src="icons/exit.svg" width="14" height="14" alt="" style="vertical-align:middle;"><span>Exit</span></button>
             </div>
           </div>
         </div>
@@ -179,6 +180,9 @@ class HomeScreenController {
     });
     bind('home-btn-resume', () => {
       if (typeof SaveLoadModal !== 'undefined') SaveLoadModal.open(this.pm.game);
+    });
+    bind('home-btn-exit', () => {
+      if (window.AppExitController) AppExitController.exit(this.pm.game);
     });
   }
 }
