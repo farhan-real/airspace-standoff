@@ -71,7 +71,9 @@ class PreconfigModalController {
     this.subCategory = 'ALL';
     this.airframe = 'ALL';
     this.search = '';
-    this.sort = 'DEFAULT';
+    const savedSort = (() => { try { return localStorage.getItem('AIRSPACE_STANDOFF_PRECONFIG_SORT'); } catch (_) { return null; } })();
+    const validSorts = ['DEFAULT', 'COST_ASC', 'COST_DESC', 'SPEED', 'ARMOR'];
+    this.sort = validSorts.includes(savedSort) ? savedSort : 'DEFAULT';
     this._listenersBound = false;
   }
 
@@ -202,6 +204,7 @@ class PreconfigModalController {
         ],
         onChange: (val) => {
           this.sort = val;
+          try { localStorage.setItem('AIRSPACE_STANDOFF_PRECONFIG_SORT', val); } catch (_) {}
           this.renderGrid();
         }
       });
