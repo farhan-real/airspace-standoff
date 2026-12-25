@@ -239,6 +239,7 @@ class AirspaceStandoffGame {
 
   abortSortie() {
     this.stopLoop();
+    if (typeof AudioSys !== 'undefined' && typeof AudioSys.stopCombat === 'function') AudioSys.stopCombat();
     this.triggerGameOver(false, 'SORTIE ABORTED - WITHDRAWAL');
     if (typeof AudioSys !== 'undefined') AudioSys.playClick();
   }
@@ -246,6 +247,7 @@ class AirspaceStandoffGame {
   returnToHangar() {
     this.stopLoop();
     this._loopFn = null;
+    if (typeof AudioSys !== 'undefined' && typeof AudioSys.stopCombat === 'function') AudioSys.stopCombat();
     const hudContainer = document.getElementById('hud-container');
     const procModal = document.getElementById('procurement-modal');
     if (hudContainer) hudContainer.classList.add('hidden');
@@ -364,6 +366,7 @@ class AirspaceStandoffGame {
 
   triggerGameOver(blueWon, msg) {
     this.isGameOver = true;
+    if (typeof AudioSys !== 'undefined' && typeof AudioSys.stopCombat === 'function') AudioSys.stopCombat();
     if (typeof SaveGameManager !== 'undefined') SaveGameManager.markSaveCompleted(this);
     if (this.inspection) this.inspection.recordEvent('MISSION END', msg || (blueWon ? 'Victory' : 'Defeat'), null, null, { result: blueWon ? 'VICTORY' : 'DEFEAT' });
     this.stopLoop();

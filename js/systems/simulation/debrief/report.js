@@ -88,6 +88,7 @@ class DebriefReportSystem {
 
   static renderSortieSummary(game, blueWon, msg) {
     this._activeGame = game;
+    if (typeof AudioSys !== 'undefined' && typeof AudioSys.stopCombat === 'function') AudioSys.stopCombat();
     const hudContainer = document.getElementById('hud-container');
     const procModal = document.getElementById('procurement-modal');
     if (hudContainer) hudContainer.classList.add('hidden');
@@ -246,7 +247,6 @@ class DebriefReportSystem {
     if (window.AfterActionReplay && typeof window.AfterActionReplay.show === 'function') {
       window.AfterActionReplay.show(game);
     }
-    if (typeof AudioSys !== 'undefined') AudioSys.playExplosion(true);
   }
 }
 

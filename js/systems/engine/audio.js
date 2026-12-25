@@ -10,7 +10,39 @@ class AudioEngine {
     this.rwrVolume = 0.70;
     this.fxVolume = 0.85;
     this.compressor = null;
+    this.combatBus = null;
     this.rwr = (typeof RWRAudio !== 'undefined') ? new RWRAudio() : null;
+  }
+
+  ensureCombatBus() {
+    if (!this.ctx) return null;
+    if (!this.combatBus) {
+      this.combatBus = this.ctx.createGain();
+      this.combatBus.gain.setValueAtTime(1.0, this.ctx.currentTime);
+      this.combatBus.connect(this.getMasterDestination());
+    }
+    return this.combatBus;
+  }
+
+  getCombatDestination() {
+    return this.ensureCombatBus() || this.getMasterDestination();
+  }
+
+  canPlayCombat() {
+    if (!this.enabled || this.masterVolume <= 0) return false;
+    const game = window.Game;
+    if (game && game.isGameOver) return false;
+    const hud = document.getElementById('hud-container');
+    if (hud && hud.classList.contains('hidden')) return false;
+    return true;
+  }
+
+  stopCombat() {
+    if (this.rwr) this.rwr.stop();
+    if (this.combatBus && this.ctx) {
+      try { this.combatBus.disconnect(); } catch (_) {}
+      this.combatBus = null;
+    }
   }
 
   ensureContext() {
@@ -41,7 +73,7 @@ class AudioEngine {
   toggle() {
     this.ensureContext();
     this.enabled = !this.enabled;
-    if (!this.enabled && this.rwr) this.rwr.stop();
+    if (!this.enabled) this.stopCombat();
     return this.enabled;
   }
 
@@ -63,65 +95,69 @@ class AudioEngine {
   }
 
   playGunBurst() {
-    if (!this.enabled || this.masterVolume <= 0) return;
+    if (!this.canPlayCombat()) return;
     this.ensureContext();
     if (!this.ctx || typeof AudioSynthesizer === 'undefined') return;
     try {
-      AudioSynthesizer.playGunBurst(this.ctx, this.getMasterDestination(), this.masterVolume, this.fxVolume);
+      AudioSynthesizer.playGunBurst(this.ctx, this.getCombatDestination(), this.masterVolume, this.fxVolume);
     } catch (e) {
       console.warn('Audio playGunBurst failed:', e);
     }
   }
 
   playLaunch() {
-    if (!this.enabled || this.masterVolume <= 0) return;
+    if (!this.canPlayCombat()) return;
     this.ensureContext();
     if (!this.ctx || typeof AudioSynthesizer === 'undefined') return;
     try {
-      AudioSynthesizer.playLaunch(this.ctx, this.getMasterDestination(), this.masterVolume, this.fxVolume);
+      AudioSynthesizer.playLaunch(this.ctx, this.getCombatDestination(), this.masterVolume, this.fxVolume);
     } catch (e) {
       console.warn('Audio playLaunch failed:', e);
     }
   }
 
   playMissileLost() {
-    if (!this.enabled || this.masterVolume <= 0) return;
+    if (!this.canPlayCombat()) return;
     this.ensureContext();
     if (!this.ctx || typeof AudioSynthesizer === 'undefined') return;
     try {
-      AudioSynthesizer.playMissileLost(this.ctx, this.getMasterDestination(), this.masterVolume, this.fxVolume);
+      AudioSynthesizer.playMissileLost(this.ctx, this.getCombatDestination(), this.masterVolume, this.fxVolume);
     } catch (e) {
       console.warn('Audio playMissileLost failed:', e);
     }
   }
 
   playExplosion(isLarge = false) {
-    if (!this.enabled || this.masterVolume <= 0) return;
+    if (!this.canPlayCombat()) return;
     this.ensureContext();
     if (!this.ctx || typeof AudioSynthesizer === 'undefined') return;
     try {
-      AudioSynthesizer.playExplosion(this.ctx, this.getMasterDestination(), this.masterVolume, this.fxVolume, isLarge);
+      AudioSynthesizer.playExplosion(this.ctx, this.getCombatDestination(), this.masterVolume, this.fxVolume, isLarge);
     } catch (e) {
       console.warn('Audio playExplosion failed:', e);
     }
   }
 
   playLaser() {
-    if (!this.enabled || this.masterVolume <= 0) return;
+    if (!this.canPlayCombat()) return;
     this.ensureContext();
     if (!this.ctx || typeof AudioSynthesizer === 'undefined') return;
     try {
-      AudioSynthesizer.playLaser(this.ctx, this.getMasterDestination(), this.masterVolume, this.fxVolume);
+      AudioSynthesizer.playLaser(this.ctx, this.getCombatDestination(), this.masterVolume, this.fxVolume);
     } catch (e) {
       console.warn('Audio playLaser failed:', e);
     }
   }
 
   updateRWR(threatState) {
-    if (!this.enabled || this.masterVolume <= 0 || this.rwrVolume <= 0) return;
+    const paused = Boolean(window.Game && window.Game.simulation && window.Game.simulation.isPaused);
+    if (!this.canPlayCombat() || paused || this.rwrVolume <= 0) {
+      if (this.rwr) this.rwr.stop();
+      return;
+    }
     this.ensureContext();
     if (!this.ctx || !this.rwr) return;
-    this.rwr.update(threatState, this.ctx, this.getMasterDestination(), this.masterVolume, this.rwrVolume);
+    this.rwr.update(threatState, this.ctx, this.getCombatDestination(), this.masterVolume, this.rwrVolume);
   }
 }
 
