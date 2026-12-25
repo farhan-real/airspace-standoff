@@ -103,12 +103,15 @@
 .stored-tabs .m3-seg-btn { height: 34px; padding: 0 11px; font-size: 0.72rem; }
 
 .stored-search {
+  flex: 0 0 36px;
   height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  width: 100%;
   background: var(--md-surface-container);
   border: none;
   border-radius: var(--md-shape-full);
   padding: 0 14px;
-  flex-shrink: 0;
 }
 
 .stored-list {
