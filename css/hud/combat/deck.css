@@ -64,7 +64,7 @@ body.safe-zone-on .maneuver-deck-bay {
   justify-content: space-between;
   padding: 7px 10px;
   cursor: pointer;
-  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
+  transition: background-color var(--md-dur-short) var(--md-spring-effects);
   flex-shrink: 0;
   overflow: hidden;
 }

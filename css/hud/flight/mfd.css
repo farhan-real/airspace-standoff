@@ -83,11 +83,12 @@
 
 .health-bar-fill,
 .stress-bar-fill {
+  width: 100%;
   height: 100%;
-  width: 0%;
   border-radius: var(--md-shape-full);
   background: var(--stat-tier-2);
-  transition: width 0.15s ease, background-color 0.15s ease;
+  transform: translateX(-100%);
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .coffin-indicator {

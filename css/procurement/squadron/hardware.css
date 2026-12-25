@@ -158,9 +158,11 @@
 }
 
 .weight-bar-fill {
+  width: 100%;
   height: 100%;
   background: var(--stat-tier-2);
-  transition: width 0.14s ease;
+  transform: translateX(-100%);
+  transition: transform 0.14s ease;
 }
 
 .weight-bar-fill.heavy { background: var(--stat-tier-3); }

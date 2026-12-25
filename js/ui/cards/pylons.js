@@ -135,7 +135,7 @@ class PylonBayRenderer {
                 <span class="pylon-seeker-tag">${w.rangeKm || 0}km &bull; <b style="color:#ffb830;">${w.damagePerBurst || w.damage || 2} HP</b></span>
                 <span class="pk-value-tag">[${w.seeker || 'GUIDED'}]</span>
               </div>
-              <div class="pk-progress-bar-bg"><div class="pk-progress-fill" style="width: 0%;"></div></div>
+              <div class="pk-progress-bar-bg"><div class="pk-progress-fill" style="clip-path: inset(0 100% 0 0 round 9999px);"></div></div>
               <button type="button" class="btn-fire-pylon" disabled>ENGAGE TARGET</button>
             `;
           }

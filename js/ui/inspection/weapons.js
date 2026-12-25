@@ -159,7 +159,7 @@ class InspectionWeapons {
       const pkVal = content.querySelector('.inspection-probability-value');
       if (pkVal) pkVal.textContent = `${pkPct}% Pk`;
       const bar = content.querySelector('.inspection-probability-bar i');
-      if (bar) bar.style.width = `${pkPct}%`;
+      if (bar) bar.style.clipPath = `inset(0 ${100 - pkPct}% 0 0 round 9999px)`;
       const stEl = content.querySelector('.msl-live-stage, .ovr-msl-stage');
       if (stEl) stEl.textContent = entity.stage || 'BOOST';
       const machEl = content.querySelector('.msl-live-mach');

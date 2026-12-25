@@ -77,13 +77,13 @@ class PylonCardUpdater {
       }
 
       if (w.isJammerPod) {
-        if (pkFill) pkFill.style.width = `${Math.round(w.jamEfficiency * 100)}%`;
+        if (pkFill) pkFill.style.clipPath = `inset(0 ${100 - Math.round(w.jamEfficiency * 100)}% 0 0 round 9999px)`;
         if (fireBtn && !fireBtn.disabled) { fireBtn.disabled = true; fireBtn.textContent = 'ECM ACTIVE'; }
         return;
       }
 
       if (w.isTargetingPod) {
-        if (pkFill) { pkFill.style.width = '100%'; pkFill.style.background = w.grantsESM ? 'var(--md-tertiary)' : (w.grantsIRST && w.a2aPkBonus > 0 ? 'var(--md-primary)' : 'var(--stat-tier-2)'); }
+        if (pkFill) { pkFill.style.clipPath = 'inset(0 0% 0 0 round 9999px)'; pkFill.style.background = w.grantsESM ? 'var(--md-tertiary)' : (w.grantsIRST && w.a2aPkBonus > 0 ? 'var(--md-primary)' : 'var(--stat-tier-2)'); }
         if (fireBtn && !fireBtn.disabled) {
           fireBtn.disabled = true;
           fireBtn.textContent = w.grantsESM
@@ -96,7 +96,7 @@ class PylonCardUpdater {
       }
 
       if (item.cooldown && item.cooldown > 0) {
-        if (pkFill) pkFill.style.width = '0%';
+        if (pkFill) pkFill.style.clipPath = 'inset(0 100% 0 0 round 9999px)';
         if (fireBtn) {
           fireBtn.disabled = true;
           const coolText = `RECHARGE (${item.cooldown.toFixed(1)}s)`;
@@ -109,7 +109,7 @@ class PylonCardUpdater {
 
       if (w.isDecoy || w.isDecoyDrone) {
         const hasTokens = (curTokens >= tokenCost);
-        if (pkFill) pkFill.style.width = item.ammo > 0 ? '100%' : '0%';
+        if (pkFill) pkFill.style.clipPath = item.ammo > 0 ? 'inset(0 0% 0 0 round 9999px)' : 'inset(0 100% 0 0 round 9999px)';
         if (fireBtn) {
           const isDis = (!hasTokens || item.ammo <= 0);
           if (fireBtn.disabled !== isDis) fireBtn.disabled = isDis;
@@ -120,7 +120,7 @@ class PylonCardUpdater {
       }
 
       if (item.ammo <= 0) {
-        if (pkFill) pkFill.style.width = '0%';
+        if (pkFill) pkFill.style.clipPath = 'inset(0 100% 0 0 round 9999px)';
         if (fireBtn) {
           fireBtn.disabled = true;
           const depText = (item.station === 'INTERNAL') ? 'EMPTY BAY' : 'DEPLETED (JETTISONED)';
@@ -135,7 +135,7 @@ class PylonCardUpdater {
 
       if (w.isGunpod || w.category === 'GUN') {
         const hasTokens = (curTokens >= tokenCost);
-        if (pkFill) pkFill.style.width = '100%';
+        if (pkFill) pkFill.style.clipPath = 'inset(0 0% 0 0 round 9999px)';
         if (fireBtn) {
           fireBtn.disabled = !hasTokens;
           const podText = hasTokens ? `POD BURST (${w.damagePerBurst} HP)` : 'NEED TOK';
@@ -147,7 +147,7 @@ class PylonCardUpdater {
       }
 
       if (!validTarget) {
-        if (pkFill) pkFill.style.width = '0%';
+        if (pkFill) pkFill.style.clipPath = 'inset(0 100% 0 0 round 9999px)';
         if (fireBtn) {
           fireBtn.disabled = true;
           if (fireBtn.textContent !== 'SELECT TARGET') fireBtn.textContent = 'SELECT TARGET';
@@ -158,9 +158,9 @@ class PylonCardUpdater {
       }
 
       if (pkFill) {
-        const nextW = `${currentPk}%`;
+        const nextW = `${100 - currentPk}%`;
         const nextBg = pkResult.color || 'var(--md-primary)';
-        if (pkFill._lastW !== nextW) { pkFill._lastW = nextW; pkFill.style.width = nextW; }
+        if (pkFill._lastW !== nextW) { pkFill._lastW = nextW; pkFill.style.clipPath = `inset(0 ${nextW} 0 0 round 9999px)`; }
         if (pkFill._lastBg !== nextBg) { pkFill._lastBg = nextBg; pkFill.style.background = nextBg; }
       }
 
