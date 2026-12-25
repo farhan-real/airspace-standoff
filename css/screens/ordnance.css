@@ -180,6 +180,18 @@
   flex-wrap: nowrap;
 }
 
+.ord-card-actions .spec-inspect-btn {
+  height: 36px;
+  padding: 0 18px;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--md-shape-full);
+}
+
 .ord-buy-one { flex: 1 1 auto; }
 
 .ord-empty {
