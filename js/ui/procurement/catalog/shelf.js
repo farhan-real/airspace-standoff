@@ -98,9 +98,7 @@ class ProcurementShelf {
       catalogEl.replaceChildren();
       this.updateInstructionHeader(tab);
 
-      if (tab === 'airframes') {
-        ShelfAirframesRenderer.renderAirframesTab(this, catalogEl, category, query);
-      } else if (tab === 'guns') {
+      if (tab === 'guns') {
         this.renderGunsTab(catalogEl, query);
       } else if (tab === 'upgrades') {
         this.renderUpgradesTab(catalogEl, query);
@@ -167,12 +165,15 @@ class ProcurementShelf {
     } else if (this.pm.targetEquipStation === 'EXTERNAL' && active.externalCapacity > 0) {
       el.innerHTML = `OUTFITTING AIRCRAFT #${active.index} [${active.callsign} &bull; ${active.model}] &bull; <span class="shelf-active-bay-notice">EQUIPPING TO EXTERNAL PYLONS (${active.remainingExternal}/${active.externalCapacity} SLOTS)</span>`;
     } else if (this.pm.targetEquipStation === 'INTERNAL' && active.internalCapacity > 0) {
-      el.innerHTML = `OUTFITTING AIRCRAFT #${active.index} [${active.callsign} &bull; ${active.model}] &bull; <span class="shelf-active-bay-notice">EQUIPPING TO INTERNAL BAY (${active.remainingInternal}/${active.internalCapacity} SLOTS)</span>`;
+      el.innerHTML = `Outfitting #${active.index} (${active.callsign} &middot; ${active.model}) &middot; <span class="shelf-active-bay-notice">Internal Bay (${active.remainingInternal}/${active.internalCapacity} slots)</span>`;
+    } else if (this.pm.targetEquipStation === 'CENTERLINE' && active.hasCenterline) {
+      const remCtr = Math.max(0, (active.centerlineCapacity || 6) - (active.centerlineUsed || 0));
+      el.innerHTML = `Outfitting #${active.index} (${active.callsign} &middot; ${active.model}) &middot; <span class="shelf-active-bay-notice">Centerline (${remCtr}/${active.centerlineCapacity || 6} slots)</span>`;
     } else {
-      const intMsg = active.internalCapacity > 0 ? `INT BAY: ${active.remainingInternal}/${active.internalCapacity}` : '';
-      const extMsg = active.externalCapacity > 0 ? `EXT PYLONS: ${active.remainingExternal}/${active.externalCapacity}` : '';
-      const parts = [intMsg, extMsg].filter(Boolean).join(' &bull; ');
-      el.innerHTML = `OUTFITTING AIRCRAFT #${active.index} [${active.callsign} &bull; ${active.model}] &bull; <span class="shelf-active-bay-notice">${parts ? `${parts} AVAILABLE` : 'NO WEAPON STATIONS'}</span>`;
+      const intMsg = active.internalCapacity > 0 ? `Int ${active.remainingInternal}/${active.internalCapacity}` : '';
+      const extMsg = active.externalCapacity > 0 ? `Ext ${active.remainingExternal}/${active.externalCapacity}` : '';
+      const parts = [intMsg, extMsg].filter(Boolean).join(' &middot; ');
+      el.innerHTML = `Outfitting #${active.index} (${active.callsign} &middot; ${active.model}) &middot; <span class="shelf-active-bay-notice">${parts ? `${parts} free` : 'No weapon stations'}</span>`;
     }
   }
 
@@ -188,14 +189,14 @@ class ProcurementShelf {
       if (!gun) return;
       const isComp = activeSpec ? window.AircraftRegistry.isGunCompatible(activeSpec, gun) : false;
       btn.disabled = !isComp;
-      btn.textContent = !isComp ? 'INCOMPATIBLE' : (active ? `EQUIP TO AIRCRAFT #${active.index}` : 'EQUIP');
+      btn.textContent = !isComp ? 'Incompatible' : (active ? `Equip to #${active.index}` : 'Equip');
     });
 
     catalogEl.querySelectorAll('.btn-equip-upgrade').forEach(btn => {
       const upg = window.UPGRADES_CATALOG[btn.getAttribute('data-upg-id')];
       const isDisallowed = Boolean(upg && upg.isAllowed && activeSpec && !upg.isAllowed(activeSpec));
       btn.disabled = isDisallowed;
-      btn.textContent = isDisallowed ? 'INCOMPATIBLE' : (active ? `EQUIP TO AIRCRAFT #${active.index}` : 'EQUIP');
+      btn.textContent = isDisallowed ? 'Incompatible' : (active ? `Install on #${active.index}` : 'Equip');
     });
 
     catalogEl.querySelectorAll('.btn-equip-wpn').forEach(btn => {
@@ -205,7 +206,7 @@ class ProcurementShelf {
       const mismatch = activeSpec && (ratings.indexOf(wpn.minRating) > ratings.indexOf(activeSpec.maxPylonRating));
       const isRestricted = Boolean((wpn.allowedAirframes && active && !wpn.allowedAirframes.includes(active.specId)) || mismatch);
       btn.disabled = isRestricted;
-      btn.textContent = isRestricted ? 'INCOMPATIBLE' : (active ? `EQUIP TO AIRCRAFT #${active.index}` : 'EQUIP');
+      btn.textContent = isRestricted ? 'Incompatible' : (active ? `Equip to #${active.index}` : 'Equip');
     });
   }
 

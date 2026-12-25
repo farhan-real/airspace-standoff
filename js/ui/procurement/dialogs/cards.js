@@ -44,9 +44,8 @@ class PreconfigCardsRenderer {
     const gunHtml = gun ? `<span class="pc-item-pill gun" data-tag-title="${gun.name}" data-tag-tooltip="${gun.rpm} RPM &bull; ${gun.damagePerSec} HP/s">${gun.name.split(' ')[0]}</span>` : '';
     const tvcLabel = spec.thrustVector ? '3D TVC' : (spec.isCoffin ? 'COFFIN' : 'AERO');
 
-    const weightBg = metrics ? metrics.weightBg : 'rgba(0, 245, 160, 0.12)';
-    const weightBorder = metrics ? metrics.weightBorder : '#10b981';
-    const weightColor = metrics ? metrics.weightColor : '#00f5a0';
+    const weightBg = metrics ? metrics.weightBg : 'var(--md-primary-container)';
+    const weightColor = metrics ? metrics.weightColor : 'var(--md-on-primary-container)';
     const weightCategory = metrics ? metrics.weightCategory : 'NORMAL';
     const wrPercent = metrics ? metrics.wrPercent : 50;
 
@@ -64,16 +63,16 @@ class PreconfigCardsRenderer {
       <div class="pc-top-row">
         <div class="pc-title-group">
           <div class="pc-template-name">${tpl.name}</div>
-          <div class="pc-spec-name">${spec.name} &bull; ${spec.role}</div>
+          <div class="pc-spec-name">${spec.name} &middot; ${spec.role}</div>
         </div>
         <div class="pc-cost-badge ${costClass}">$${totalCost.toFixed(1)}M</div>
       </div>
       <div class="pc-badges-row">
-        <span class="pc-role-badge">${tpl.roleCategory}</span>
-        ${isCustom ? '<span class="adc-badge" style="background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.45);color:#fef08a;">USER PRESET</span>' : ''}
-        <span class="adc-badge badge-cat-${category.toLowerCase()}">${category}</span>
-        <span class="adc-badge" style="background:rgba(168,199,250,0.12);border:1px solid rgba(168,199,250,0.28);color:var(--color-cyan);">${tvcLabel}</span>
-        <span class="adc-badge" style="background:${weightBg};border:1px solid ${weightBorder};color:${weightColor};" data-tag-title="PAYLOAD STATUS" data-tag-tooltip="Equipped Carriage: ${metrics ? metrics.totalMass : 0}kg / ${metrics ? metrics.maxMass : 5000}kg (${wrPercent}%). Weight tier: ${weightCategory}.">LOAD: ${metrics ? metrics.totalMass : 0}kg / ${metrics ? metrics.maxMass : 5000}kg (${wrPercent}% ${weightCategory})</span>
+        <span class="m3-chip primary">${tpl.roleCategory}</span>
+        ${isCustom ? '<span class="m3-chip tertiary">User Preset</span>' : ''}
+        <span class="m3-chip cat-${category.toLowerCase()}">${category}</span>
+        <span class="m3-chip secondary">${tvcLabel}</span>
+        <span class="m3-chip" style="background:${weightBg};color:${weightColor};" data-tag-title="PAYLOAD STATUS" data-tag-tooltip="Equipped Carriage: ${metrics ? metrics.totalMass : 0}kg / ${metrics ? metrics.maxMass : 5000}kg (${wrPercent}%). Weight tier: ${weightCategory}.">Load ${wrPercent}% (${weightCategory})</span>
       </div>
       <div class="pc-stats-strip">
         <div class="pc-stat-cell"><span>SPEED</span>${metrics ? metrics.speedDualHtml : `<b>M ${(spec.S_0 || 0.9).toFixed(2)}</b>`}</div>

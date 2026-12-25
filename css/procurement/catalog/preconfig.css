@@ -187,12 +187,12 @@
   font-weight: 700;
   display: inline-flex;
   align-items: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: none;
 }
 
-.pc-item-pill.wpn { background: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.34); color: var(--color-cyan); }
-.pc-item-pill.upg { background: rgba(167, 139, 250, 0.16); border: 1px solid rgba(167, 139, 250, 0.42); color: #ede9fe; }
-.pc-item-pill.gun { background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.40); color: #fef08a; }
+.pc-item-pill.wpn { background: var(--md-secondary-container); border: none; color: var(--md-on-secondary-container); }
+.pc-item-pill.upg { background: var(--md-cat-stealth-container); border: none; color: var(--md-cat-stealth); }
+.pc-item-pill.gun { background: var(--md-tertiary-container); border: none; color: var(--md-on-tertiary-container); }
 
 .pc-desc-box {
   font-size: 0.68rem;

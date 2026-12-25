@@ -116,19 +116,26 @@ class SaveGameManager {
   }
 
   static updateHangarLoadButton() {
-    const loadBtn = document.getElementById('btn-proc-load');
-    if (!loadBtn) return;
     const save = this.getSave();
-    loadBtn.textContent = 'RESUME SAVED SORTIE';
-    if (!save) {
-      loadBtn.disabled = true;
-      loadBtn.title = 'No saved sortie available';
-    } else if (save.isCompleted) {
-      loadBtn.disabled = true;
-      loadBtn.title = 'Previous sortie is completed';
-    } else {
-      loadBtn.disabled = false;
-      loadBtn.title = `Inspect or resume saved sortie (${save.squadronName} - ${save.elapsedClock})`;
+    const isActive = Boolean(save && !save.isCompleted);
+    const titleText = !save
+      ? 'No saved sortie available'
+      : (save.isCompleted
+        ? 'Previous sortie is completed'
+        : `Inspect or resume saved sortie (${save.squadronName} - ${save.elapsedClock})`);
+
+    const loadBtn = document.getElementById('btn-proc-load');
+    if (loadBtn) {
+      loadBtn.textContent = isActive ? `Resume Saved Sortie (${save.elapsedClock})` : 'Resume Saved Sortie';
+      loadBtn.disabled = !isActive;
+      loadBtn.title = titleText;
+    }
+
+    const resumeBtn = document.getElementById('home-btn-resume');
+    if (resumeBtn) {
+      resumeBtn.textContent = isActive ? `Resume (${save.elapsedClock})` : 'Resume Sortie';
+      resumeBtn.disabled = !isActive;
+      resumeBtn.title = titleText;
     }
   }
 }

@@ -333,6 +333,11 @@ window.initFlightManual = function() {
 
   const openModal = (e) => {
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const router = window.Game && window.Game.procurement && window.Game.procurement.router;
+    if (router && document.getElementById('screen-manual')) {
+      router.openFromAnywhere('manual');
+      return;
+    }
     ensureModal();
     const m = document.getElementById('glossary-modal');
     const c = document.getElementById('glossary-modal-content');
@@ -342,14 +347,31 @@ window.initFlightManual = function() {
     if (window.Game && window.Game.controls) window.Game.controls.autoPauseOnDialogOpen();
   };
 
+  let screenBound = false;
+  const openInScreen = () => {
+    if (!screenBound) {
+      screenBound = true;
+      bindModalElements();
+    }
+    const c = document.getElementById('glossary-modal-content');
+    const sInput = document.getElementById('manual-search-filter');
+    if (!c || c.children.length === 0) renderChapters((sInput && sInput.value) || '', false);
+  };
+
   const closeModal = (e) => {
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const router = window.Game && window.Game.procurement && window.Game.procurement.router;
+    if (router && router.current === 'manual') {
+      router.back('home');
+      return;
+    }
     const m = document.getElementById('glossary-modal');
     if (m) m.classList.remove('active');
     if (window.Game && window.Game.controls) window.Game.controls.autoUnpauseOnDialogClose();
   };
 
   window.openFlightManual = openModal;
+  window.openFlightManualInScreen = openInScreen;
   window.closeFlightManual = closeModal;
 
   const openHangarBtn = document.getElementById('btn-open-glossary');

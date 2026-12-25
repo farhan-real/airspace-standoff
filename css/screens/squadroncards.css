@@ -1,0 +1,142 @@
+/* css/screens/squadroncards.css - Squadron Overview roster card grid and empty state */
+
+.squad-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
+
+.sq-overview-card {
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition:
+    background var(--md-dur-short) var(--md-spring-effects),
+    border-radius var(--md-dur-med) var(--md-spring-spatial);
+}
+
+.sq-overview-card:hover { background: var(--md-surface-container); }
+
+.sq-overview-card.is-lead {
+  background: color-mix(in srgb, var(--md-tertiary-container) 36%, var(--md-surface-container-low));
+}
+
+.sq-ov-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sq-ov-id {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sq-ov-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sq-ov-num {
+  font-family: var(--font-mono);
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+}
+
+.sq-ov-name {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  letter-spacing: -0.02em;
+}
+
+.sq-ov-cost {
+  font-family: var(--font-mono);
+  font-size: 0.90rem;
+  font-weight: 700;
+  color: var(--md-primary);
+  flex-shrink: 0;
+}
+
+.sq-ov-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sq-ov-stat {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-md);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sq-ov-stat span {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--md-on-surface-variant);
+  text-transform: uppercase;
+}
+
+.sq-ov-stat b {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--md-on-surface);
+}
+
+.sq-ov-weapons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sq-ov-wpn {
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+  font-family: var(--font-sans);
+  font-size: 0.70rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--md-shape-sm);
+}
+
+.sq-ov-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.squad-empty-card {
+  grid-column: 1 / -1;
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-xl);
+  padding: 48px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .squad-cards-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .sq-ov-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

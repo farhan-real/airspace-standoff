@@ -27,8 +27,14 @@ class HomeScreenController {
     const totalMult = game.playerMode === '2P' ? 1.0 : diff.scoreMultiplier * bTier.multiplier;
     const spent = this.computeSpent();
     const count = (game.procurementSquadron || []).length;
-    const hasSave = Boolean(typeof SaveGameManager !== 'undefined' && typeof SaveGameManager.hasAnySave === 'function' ? SaveGameManager.hasAnySave() : (window.Persistence && typeof window.Persistence.getSavedSorties === 'function' && Object.keys(window.Persistence.getSavedSorties() || {}).length > 0));
-    return { mode, diff, doc, bTier, totalMult, spent, count, hasSave, is2P: game.playerMode === '2P' };
+    const rawSave = (typeof SaveGameManager !== 'undefined' && typeof SaveGameManager.getSave === 'function')
+      ? SaveGameManager.getSave()
+      : null;
+    const saveSummary = (rawSave && !rawSave.isCompleted && typeof SaveGameManager !== 'undefined' && typeof SaveGameManager.getSummary === 'function')
+      ? SaveGameManager.getSummary(rawSave)
+      : null;
+    const hasSave = Boolean(saveSummary);
+    return { mode, diff, doc, bTier, totalMult, spent, count, hasSave, saveSummary, is2P: game.playerMode === '2P' };
   }
 
   computeSpent() {
@@ -92,7 +98,7 @@ class HomeScreenController {
             <button type="button" class="m3-btn-primary large" id="home-btn-deploy">Play / Configure Mission</button>
             <button type="button" class="m3-btn-tonal" id="home-btn-squadron">Open Squadron</button>
             <button type="button" class="m3-btn-tonal neutral" id="home-btn-buy">Buy Aircraft</button>
-            <button type="button" class="m3-btn-tonal amber" id="home-btn-resume">Resume Sortie</button>
+            <button type="button" class="m3-btn-tonal amber" id="home-btn-resume" ${s.hasSave ? '' : 'disabled'}>${s.hasSave ? `Resume (${s.saveSummary.elapsedClock})` : 'Resume Sortie'}</button>
           </div>
         </section>
 
@@ -150,10 +156,16 @@ class HomeScreenController {
       if (typeof SaveLoadModal !== 'undefined') SaveLoadModal.open(this.pm.game);
     });
 
+    const resumeSub = s.hasSave
+      ? `${s.saveSummary.modeLabel} &middot; ${s.saveSummary.elapsedClock} &middot; ${s.saveSummary.vpAlly}:${s.saveSummary.vpHostile}`
+      : 'No saved sortie yet';
+    const scoreTile = this.el.querySelector('#home-tile-score');
+    if (scoreTile && s.hasSave) {
+      scoreTile.title = `Saved sortie: ${resumeSub}`;
+    }
+
     if (typeof SaveGameManager !== 'undefined') {
-      const resumeBtn = document.getElementById('home-btn-resume');
-      const loadBtn = document.getElementById('btn-proc-load');
-      if (resumeBtn && loadBtn) resumeBtn.disabled = loadBtn.disabled;
+      SaveGameManager.updateHangarLoadButton();
     }
   }
 }

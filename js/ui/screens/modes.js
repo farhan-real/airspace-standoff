@@ -1,15 +1,8 @@
 /**
- * js/ui/screens/modes.js - Full Mission Setup screen (modes, budget slider, difficulty stats, doctrines).
+ * js/ui/screens/modes.js - Full Mission Setup screen (modes, budget tier, difficulty stats, doctrines).
  */
 
 class ModesScreenController {
-  static MODE_COPY = {
-    SP_SKIRMISH: { tag: '1P Air', desc: 'Air battle between your squadron and an AI wing matched to your chosen difficulty and doctrine.' },
-    TP_SKIRMISH: { tag: '2P Hotseat', desc: 'Local versus match using cloned rosters, live Blue/Red switching, and pre-identified contacts.' },
-    SP_DYNAMIC: { tag: '1P Waves', desc: 'Ongoing battle where friendly and hostile reinforcement wings enter every 80 seconds.' },
-    SP_ATTACK: { tag: '1P Strike', desc: 'Strike primary objectives marked [OBJ] against layered SAM belts, radars, and QRA airbases.' }
-  };
-
   constructor(pm, router) {
     this.pm = pm;
     this.router = router;
@@ -18,36 +11,6 @@ class ModesScreenController {
 
   onEnter() {
     this.render();
-  }
-
-  buildDoctrineMods(doc, isAttack) {
-    const mods = [];
-    if (isAttack) {
-      if (doc.extraLrSam) mods.push(`+${doc.extraLrSam} LR SAM`);
-      if (doc.extraMrSam) mods.push(`+${doc.extraMrSam} MR SAM`);
-      if (doc.extraSrSam) mods.push(`+${doc.extraSrSam} SR SAM`);
-      if (doc.extraCiws) mods.push(`+${doc.extraCiws} CIWS`);
-      if (doc.extraAaa) mods.push(`+${doc.extraAaa} AAA`);
-      if (doc.extraJammer) mods.push(`+${doc.extraJammer} Jammer`);
-      if (doc.extraDecoy) mods.push(`+${doc.extraDecoy} Decoy`);
-      if (doc.extraEwRadar) mods.push(`+${doc.extraEwRadar} EW Radar`);
-      if (doc.extraGapFiller) mods.push(`+${doc.extraGapFiller} Gap-Filler`);
-      if (doc.extraInitialCap) mods.push(`+${doc.extraInitialCap} Start CAP`);
-      if (doc.emconBonus) mods.push(`${doc.emconBonus > 0 ? '+' : ''}${Math.round(doc.emconBonus * 100)}% EMCON`);
-      if (doc.jamEfficiencyMult && doc.jamEfficiencyMult !== 1) mods.push(`${Math.round((doc.jamEfficiencyMult - 1) * 100)}% Jam Power`);
-      if (doc.takeoffIntervalMult && doc.takeoffIntervalMult !== 1) mods.push(`${Math.round((1 - doc.takeoffIntervalMult) * 100)}% Faster QRA`);
-      if (doc.samCooldownMult && doc.samCooldownMult !== 1) mods.push(`${Math.round((1 - doc.samCooldownMult) * 100)}% Faster SAM`);
-    } else {
-      if (doc.desiredHoldKm) mods.push(`${doc.desiredHoldKm} km hold`);
-      if (doc.altitudeBiasFt) mods.push(`${doc.altitudeBiasFt > 0 ? '+' : ''}${doc.altitudeBiasFt.toLocaleString()} ft alt`);
-      if (doc.throttleBias) mods.push(`${doc.throttleBias > 0 ? '+' : ''}${Math.round(doc.throttleBias * 100)}% thrust`);
-      if (doc.minPkOffset) mods.push(`${doc.minPkOffset > 0 ? '+' : ''}${doc.minPkOffset}% Pk gate`);
-      if (doc.salvoBias) mods.push(`${doc.salvoBias > 0 ? '+' : ''}${doc.salvoBias} salvo`);
-      if (doc.stealthWeightBoost) mods.push('Stealth heavy');
-      if (doc.droneWeightBoost > 0) mods.push('UCAV heavy');
-      if (doc.maxEwCount > 1) mods.push(`Up to ${doc.maxEwCount} EW`);
-    }
-    return mods.slice(0, 4);
   }
 
   render() {
@@ -66,7 +29,7 @@ class ModesScreenController {
     const totalMult = is2P ? 1.0 : curDiff.scoreMultiplier * curBudget.multiplier;
 
     const modeCardsHtml = modes.map(m => {
-      const copy = ModesScreenController.MODE_COPY[m.id] || { tag: m.shortName, desc: '' };
+      const copy = ModesCopy.MODE_COPY[m.id] || { tag: m.shortName, desc: '' };
       return `
         <button type="button" class="mode-card ${game.gameMode === m.id ? 'selected' : ''}" data-mode-id="${m.id}">
           <div class="mode-card-top">
@@ -81,8 +44,7 @@ class ModesScreenController {
     const budgetBtnsHtml = budgetEntries.map(([key, tier]) => `
       <button type="button" class="m3-seg-btn ${game.playerBudgetId === key ? 'active' : ''}" data-budget-id="${key}">
         $${tier.budget.toFixed(0)}M
-      </button>
-    `).join('');
+      </button>`).join('');
 
     const diffSectionHtml = is2P ? '' : `
       <section class="modes-section">
@@ -96,8 +58,7 @@ class ModesScreenController {
               <button type="button" class="diff-step-btn ${curDiffKey === key ? 'active' : ''}" data-diff-key="${key}" title="${d.name}">
                 <span class="diff-step-num">T${i + 1}</span>
                 <span class="diff-step-mult">${d.scoreMultiplier.toFixed(2)}x</span>
-              </button>
-            `).join('')}
+              </button>`).join('')}
           </div>
           <div class="diff-stats-grid">
             ${isAttack ? `
@@ -130,7 +91,7 @@ class ModesScreenController {
         </div>
         <div class="doctrine-grid">
           ${docEntries.map(doc => {
-            const mods = this.buildDoctrineMods(doc, isAttack);
+            const mods = ModesCopy.buildDoctrineMods(doc, isAttack);
             return `
               <button type="button" class="doctrine-card ${curDocKey === doc.id ? 'selected' : ''}" data-doc-id="${doc.id}">
                 <div class="doctrine-card-name">${doc.name}</div>
@@ -139,8 +100,7 @@ class ModesScreenController {
               </button>`;
           }).join('')}
         </div>
-      </section>
-    `;
+      </section>`;
 
     const isEditor = Boolean(game.pendingMissionEditorSettings);
     this.el.innerHTML = `
@@ -158,18 +118,12 @@ class ModesScreenController {
         </header>
 
         <section class="modes-section">
-          <div class="modes-section-head">
-            <h2 class="modes-section-title">Game Mode</h2>
-            <span class="modes-section-hint">4 modes</span>
-          </div>
+          <div class="modes-section-head"><h2 class="modes-section-title">Game Mode</h2><span class="modes-section-hint">4 modes</span></div>
           <div class="mode-cards-grid">${modeCardsHtml}</div>
         </section>
 
         <section class="modes-section">
-          <div class="modes-section-head">
-            <h2 class="modes-section-title">Squadron Budget</h2>
-            <span class="modes-section-hint">Controls max aircraft count &amp; VP multiplier</span>
-          </div>
+          <div class="modes-section-head"><h2 class="modes-section-title">Squadron Budget</h2><span class="modes-section-hint">Controls max aircraft count &amp; VP multiplier</span></div>
           <div class="budget-panel">
             <div class="budget-panel-top">
               <div class="budget-big-val">$${curBudget.budget.toFixed(0)}M CR</div>
@@ -196,44 +150,35 @@ class ModesScreenController {
             <button type="button" class="m3-btn-primary" id="modes-btn-squadron">Continue to Squadron</button>
           </div>
         </footer>
-      </div>
-    `;
+      </div>`;
 
+    this.bindEvents();
+  }
+
+  bindEvents() {
+    const game = this.pm.game;
     this.el.querySelectorAll('[data-mode-id]').forEach(btn => {
-      btn.onclick = () => {
-        game.setGameMode(btn.getAttribute('data-mode-id'));
-        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
-        this.render();
-      };
+      btn.onclick = () => { game.setGameMode(btn.getAttribute('data-mode-id')); if (typeof AudioSys !== 'undefined') AudioSys.playClick(); this.render(); };
     });
-
     this.el.querySelectorAll('[data-budget-id]').forEach(btn => {
-      btn.onclick = () => {
-        game.setPlayerBudgetTier(btn.getAttribute('data-budget-id'));
-        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
-        this.render();
-      };
+      btn.onclick = () => { game.setPlayerBudgetTier(btn.getAttribute('data-budget-id')); if (typeof AudioSys !== 'undefined') AudioSys.playClick(); this.render(); };
     });
-
     this.el.querySelectorAll('[data-diff-key]').forEach(btn => {
       btn.onclick = () => {
         const key = btn.getAttribute('data-diff-key');
         if (game.scenarioMode === 'ATTACK') game.attackDifficulty = key;
         else game.aiDifficulty = key;
-        game.updateModeIndicator();
-        game.saveGameplaySettings();
+        game.updateModeIndicator(); game.saveGameplaySettings();
         if (typeof AudioSys !== 'undefined') AudioSys.playClick();
         this.render();
       };
     });
-
     this.el.querySelectorAll('[data-doc-id]').forEach(btn => {
       btn.onclick = () => {
         const key = btn.getAttribute('data-doc-id');
         if (game.scenarioMode === 'ATTACK') game.attackDoctrine = key;
         else game.aiDoctrine = key;
-        game.updateModeIndicator();
-        game.saveGameplaySettings();
+        game.updateModeIndicator(); game.saveGameplaySettings();
         if (typeof AudioSys !== 'undefined') AudioSys.playClick();
         this.render();
       };
@@ -243,14 +188,9 @@ class ModesScreenController {
     if (buyBtn) buyBtn.onclick = () => this.router.go('aircraft');
     const sqBtn = document.getElementById('modes-btn-squadron');
     if (sqBtn) sqBtn.onclick = () => this.router.go('squadron');
-
     const edBtn = document.getElementById('btn-open-mission-editor');
     if (edBtn && window.MissionEditor && typeof window.MissionEditor.open === 'function') {
-      edBtn.onclick = () => {
-        window.MissionEditor.game = game;
-        window.MissionEditor.open();
-        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
-      };
+      edBtn.onclick = () => { window.MissionEditor.game = game; window.MissionEditor.open(); if (typeof AudioSys !== 'undefined') AudioSys.playClick(); };
     }
   }
 }

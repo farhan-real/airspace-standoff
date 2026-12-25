@@ -281,7 +281,7 @@ class SquadronPresetsModalController {
     }
 
     if (entries.length === 0) {
-      grid.innerHTML = `<div style="text-align: center; padding: 40px 10px; color: #8494ab; font-family: var(--font-mono); font-size: 0.74rem;"><b style="color:#00f0ff;">NO SQUADRON PRESETS MATCH THE SELECTED FILTER</b></div>`;
+      grid.innerHTML = `<div style="text-align: center; padding: 48px 16px; color: var(--md-on-surface-variant); font-size: 0.86rem;"><b style="color: var(--md-primary);">No squadron presets match this filter.</b></div>`;
       return;
     }
 

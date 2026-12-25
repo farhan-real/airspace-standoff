@@ -3,7 +3,7 @@
  */
 
 class ScreenRouter {
-  static ORDER = ['home', 'mission', 'squadron', 'aircraft', 'configure', 'acpresets', 'sqpresets'];
+  static ORDER = ['home', 'mission', 'squadron', 'aircraft', 'configure', 'acpresets', 'sqpresets', 'editor', 'leaderboard', 'manual', 'settings', 'specs', 'saveload'];
 
   constructor(pm) {
     this.pm = pm;
@@ -11,6 +11,51 @@ class ScreenRouter {
     this.history = ['home'];
     this.screens = new Map();
     this.onChangeCallbacks = new Set();
+    this.combatOverlayReturn = false;
+    this._preCombatScreen = 'home';
+  }
+
+  isCombatActive() {
+    const hud = document.getElementById('hud-container');
+    return Boolean(hud && !hud.classList.contains('hidden'));
+  }
+
+  openFromAnywhere(targetId, options = {}) {
+    if (this.isCombatActive()) {
+      const proc = document.getElementById('procurement-modal');
+      if (!this.combatOverlayReturn) {
+        this._preCombatScreen = this.current || 'home';
+        this.combatOverlayReturn = true;
+      }
+      if (proc) {
+        proc.classList.remove('hidden');
+        proc.classList.add('active', 'overlay-from-combat');
+      }
+      if (this.pm.game && this.pm.game.controls) {
+        this.pm.game.controls.autoPauseOnDialogOpen();
+      }
+      this.go(targetId, { ...options, instant: true, replace: true });
+      return;
+    }
+    this.go(targetId, options);
+  }
+
+  closeCombatOverlay() {
+    if (!this.combatOverlayReturn) return false;
+    const proc = document.getElementById('procurement-modal');
+    if (proc) {
+      proc.classList.remove('active', 'overlay-from-combat');
+      if (this.isCombatActive()) proc.classList.add('hidden');
+    }
+    this.combatOverlayReturn = false;
+    this.current = this._preCombatScreen || 'home';
+    if (window.ScreenShell && typeof window.ScreenShell.syncActive === 'function') {
+      window.ScreenShell.syncActive(this.current);
+    }
+    if (this.pm.game && this.pm.game.controls) {
+      this.pm.game.controls.autoUnpauseOnDialogClose();
+    }
+    return true;
   }
 
   register(id, controller) {
@@ -97,6 +142,10 @@ class ScreenRouter {
   }
 
   back(fallbackId = 'home') {
+    if (this.combatOverlayReturn) {
+      this.closeCombatOverlay();
+      return;
+    }
     if (this.history.length > 1) {
       const target = this.history[this.history.length - 2];
       this.go(target, { isBack: true, direction: 'backward' });

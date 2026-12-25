@@ -209,6 +209,12 @@ class FullscreenHandler {
 
     const updateBtn = (btn, isSmall) => {
       if (!btn) return;
+      if (btn.classList.contains('nav-util-btn') || btn.id === 'btn-proc-fullscreen') {
+        btn.title = active ? 'Exit Fullscreen' : 'Toggle Fullscreen';
+        btn.setAttribute('aria-label', btn.title);
+        btn.classList.toggle('active', active);
+        return;
+      }
       const span = btn.querySelector('span');
       if (span) {
         span.textContent = label;

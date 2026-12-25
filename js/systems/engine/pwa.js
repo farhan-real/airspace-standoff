@@ -49,6 +49,9 @@ class PwaController {
       const btn = document.getElementById(id);
       if (btn) btn.classList.toggle('hidden', !this.updateReady);
     });
+    if (window.ScreenShell && typeof window.ScreenShell.syncUpdateUi === 'function') {
+      window.ScreenShell.syncUpdateUi();
+    }
   }
 
   static bindUpdateButtons() {
