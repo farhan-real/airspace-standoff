@@ -67,8 +67,11 @@
 .mode-card.selected {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
-  border-radius: var(--md-shape-xxl) var(--md-shape-md) var(--md-shape-xxl) var(--md-shape-md);
+  border-radius: var(--md-shape-xl);
 }
+.mode-card.tone-1.selected { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.mode-card.tone-2.selected { background: var(--md-cat-ew-container); color: var(--md-cat-ew); }
+.mode-card.tone-3.selected { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
 
 .mode-card-top {
   display: flex;
