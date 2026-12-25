@@ -1,12 +1,12 @@
 # Airspace Standoff
 
-[![Platform](https://img.shields.io/badge/PLATFORM-DESKTOP_%7C_MOBILE_%7C_TABLET_%7C_ANDROID-10b981?style=for-the-badge)](#controls-and-platform-support)
+[![Platform](https://img.shields.io/badge/PLATFORM-WEB_ONLY_(DESKTOP_%7C_MOBILE_%7C_TABLET)-10b981?style=for-the-badge)](#controls-and-platform-support)
 [![Dependencies](https://img.shields.io/badge/DEPENDENCIES-ZERO-6366f1?style=for-the-badge)](#technical-overview)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](./LICENSE)
 
 Airspace Standoff is a 2D air combat and ground strike simulator played from a top-down radar display. You build and command a custom squadron across 150 x 100 km air combat maps and 240 x 160 km ground attack sectors, managing radar geometry, airspeed, altitude, payload weight, electronic warfare, and weapon loadouts. Every aircraft, missile, radar beam, SAM site, and runway segment runs on the same underlying simulation.
 
-Play in the browser at [airspace-standoff.pages.dev](https://airspace-standoff.pages.dev/) or [farhan-real.github.io/airspace-standoff](https://farhan-real.github.io/airspace-standoff/).
+Play in the browser at [airspace-standoff.pages.dev](https://airspace-standoff.pages.dev/) or [farhan-real.github.io/airspace-standoff](https://farhan-real.github.io/airspace-standoff/). Airspace Standoff is web-only and installs as an offline web app (PWA) on desktop, tablet, and mobile browsers. There is no native app or APK.
 
 > [!IMPORTANT]
 > Disable the "Dark Reader" browser extension, as it causes UI problems.
@@ -595,12 +595,14 @@ Finished sorties record delta-compressed replays with 0.5x, 1x, and 2x playback,
 | Time Scale | P (Pause), J (1x), K (2x), L (4x) | Pause or change simulation speed |
 | Panels | I / O / M | Toggle Inspector / Settings and Audio / Flight Manual |
 
-### Mobile, Tablet, and Android
+### Mobile, Tablet, and Offline Web App (PWA)
 
 - Drag to pan, pinch with two fingers to zoom, and tap radar contacts to select aircraft, lock targets, or inspect telemetry.
 - Designed for desktop and landscape mobile/tablet screens with an AMOLED black dark theme.
 - Includes optional on-screen TURN LEFT / TURN RIGHT steering buttons and camera-cutout safe-zone padding in Settings.
-- Runs in a native Android WebView container with GPU acceleration and native exit bridge support.
+- Web-only (no native APK or external app install). Install it from your browser as an offline web app (PWA).
+- Offline caching downloads game files once. Updates fetch only changed files and copy unchanged files from the previous cache.
+- Update checks run on load, focus, tab return, reconnect, and every 30 minutes. When idle in the hangar, updates reload automatically; during a sortie or open modal, an UPDATE READY button appears (saving your sortie first before reloading), and Settings > Data has a manual Check for Updates button.
 
 ## Technical Overview
 
@@ -611,6 +613,7 @@ Finished sorties record delta-compressed replays with 0.5x, 1x, and 2x playback,
 | Audio | Web Audio API | Procedural synth with dynamics compressor and separate Master, RWR, and SFX buses |
 | Interface | Modular Vanilla CSS | AMOLED black dark UI with no CSS frameworks |
 | Storage | Browser Web Storage | Local storage for delta-compressed replays, Top 10 scores, custom squadrons, and keybinds |
+| Offline / PWA | Service Worker and Web App Manifest | One-time asset caching, changed-file updates copied from previous cache, and automatic update checks |
 | Dependencies | None | No external libraries, npm packages, or build step |
 
 ## How to Run
