@@ -6,10 +6,15 @@
   padding: 20px;
   display: flex;
   flex-direction: column;
+  height: 100%;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
   gap: 14px;
+}
+
+.buy-right-col > .m3-connected-group {
+  flex: 0 0 auto;
 }
 
 .buy-right-scroll {
