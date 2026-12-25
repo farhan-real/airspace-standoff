@@ -132,7 +132,6 @@ body.pseudo-fullscreen #procurement-modal,
   pointer-events: none;
   overscroll-behavior: contain;
   transition: opacity 0.16s var(--ease-m3);
-  transform: translateZ(0);
   padding: 10px;
 }
 
@@ -158,9 +157,8 @@ body.pseudo-fullscreen #procurement-modal,
   letter-spacing: 0.1px;
   box-shadow: none;
   transition:
-    background var(--md-dur-short) var(--md-spring-effects),
+    background-color var(--md-dur-short) var(--md-spring-effects),
     color var(--md-dur-short) var(--md-spring-effects),
-    border-radius var(--md-dur-short) var(--md-spring-spatial-fast),
     transform var(--md-dur-short) var(--md-spring-spatial-fast);
   white-space: nowrap;
   flex-shrink: 0;
@@ -177,7 +175,6 @@ body.pseudo-fullscreen #procurement-modal,
 }
 
 .hud-btn:hover:not(:disabled) .btn-vector-ico {
-  transform: scale(1.08);
   opacity: 1;
 }
 
@@ -195,8 +192,7 @@ body.pseudo-fullscreen #procurement-modal,
 }
 
 .hud-btn:active:not(:disabled) {
-  border-radius: var(--md-shape-md);
-  transform: scale(0.97);
+  background: color-mix(in srgb, var(--md-on-surface) var(--md-state-press), var(--md-surface-container-high));
 }
 
 .hud-btn:disabled {
@@ -251,56 +247,6 @@ select:focus-visible,
 textarea:focus,
 textarea:focus-visible {
   outline: none;
-}
-
-/* Directional View Transitions for screen navigation */
-@keyframes screen-slide-out-left {
-  to { transform: translateX(-32px); opacity: 0; }
-}
-@keyframes screen-slide-in-right {
-  from { transform: translateX(36px); opacity: 0; }
-}
-@keyframes screen-slide-out-right {
-  to { transform: translateX(32px); opacity: 0; }
-}
-@keyframes screen-slide-in-left {
-  from { transform: translateX(-36px); opacity: 0; }
-}
-
-::view-transition-group(root) {
-  animation-duration: 240ms;
-  animation-timing-function: var(--md-spring-effects);
-}
-
-html:active-view-transition-type(forward)::view-transition-old(root) {
-  animation: screen-slide-out-left 220ms var(--md-spring-effects) both;
-}
-html:active-view-transition-type(forward)::view-transition-new(root) {
-  animation: screen-slide-in-right 280ms var(--md-spring-spatial) both;
-}
-html:active-view-transition-type(backward)::view-transition-old(root) {
-  animation: screen-slide-out-right 220ms var(--md-spring-effects) both;
-}
-html:active-view-transition-type(backward)::view-transition-new(root) {
-  animation: screen-slide-in-left 280ms var(--md-spring-spatial) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(root),
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-  }
-  .modal-backdrop,
-  .hud-btn,
-  .hud-btn .btn-vector-ico {
-    transition-duration: 0.01ms !important;
-  }
-  .hud-btn:hover:not(:disabled) .btn-vector-ico,
-  .hud-btn:active:not(:disabled) {
-    transform: none;
-    border-radius: var(--md-shape-full);
-  }
 }
 
 .is-android #hud-container .hud-banner,

@@ -97,7 +97,7 @@ class ConfigureAircraftPanel {
           <div class="cfgp-stat"><span>G-Limit</span><b class="${rG.colorClass}">${(spec.G_limit || 9).toFixed(1)} G</b></div>
           <div class="cfgp-stat load">
             <span>Payload <b style="color:${metrics.weightColor};">${metrics.weightCategory} ${metrics.wrPercent}%</b></span>
-            <div class="m3-meter"><div class="m3-meter-fill" style="width:${Math.min(100, metrics.wrPercent)}%;background:${metrics.weightColor};"></div></div>
+            <div class="m3-meter"><div class="m3-meter-fill" style="transform:translateX(${Math.min(100, metrics.wrPercent) - 100}%);background:${metrics.weightColor};"></div></div>
           </div>
         </div>
       </div>
