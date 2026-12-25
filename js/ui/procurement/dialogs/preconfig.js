@@ -396,6 +396,18 @@ class PreconfigModalController {
     const pool = window.CALLSIGN_POOL || ['Trigger', 'Mobius', 'Cipher', 'Viper'];
     const assignedCallsign = pool[Math.floor(Math.random() * pool.length)];
     const isFirstCraft = (this.pm.game.procurementSquadron.length === 0);
+    const spec = (window.AIRCRAFT_CATALOG || {})[tpl.specId];
+    const baseCost = spec ? Number(spec.cost || 0) : 0;
+    const shortfall = (typeof HangarStorage !== 'undefined')
+      ? HangarStorage.getLoadoutShortfallCost(this.pm.game, tpl.weapons || [], tpl.upgrades || [])
+      : 0;
+    if (this.pm.game.budgetRemaining < baseCost + shortfall - 1e-6) {
+      this.pm.showAlertModal('INSUFFICIENT FUNDS', `Assigning ${tpl.name} needs $${(baseCost + shortfall).toFixed(1)}M (${shortfall > 0 ? `$${shortfall.toFixed(1)}M for unstored gear` : 'airframe cost'}).`);
+      return;
+    }
+    if (typeof HangarStorage !== 'undefined') {
+      HangarStorage.pullLoadoutFromStorage(this.pm.game, tpl.weapons || [], tpl.upgrades || []);
+    }
 
     this.pm.game.procurementSquadron.push({
       specId: tpl.specId,
