@@ -222,7 +222,7 @@
   white-space: nowrap;
   padding: 0 10px;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: background-color 0.14s var(--md-spring-effects), color 0.14s var(--md-spring-effects);
   flex-shrink: 0;
 }
 

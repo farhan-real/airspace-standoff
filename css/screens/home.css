@@ -14,7 +14,7 @@
 }
 
 .home-bg-art {
-  position: fixed;
+  position: absolute;
   right: -6vw;
   top: 50%;
   transform: translateY(-50%);
@@ -24,6 +24,7 @@
   z-index: -1;
   color: var(--md-outline-variant);
   opacity: 0.55;
+  contain: strict;
 }
 
 .home-top-bar {

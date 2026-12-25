@@ -61,8 +61,7 @@
   cursor: pointer;
   color: var(--md-on-surface);
   transition:
-    background var(--md-dur-short) var(--md-spring-effects),
-    border-radius var(--md-dur-med) var(--md-spring-spatial),
+    background-color var(--md-dur-short) var(--md-spring-effects),
     color var(--md-dur-short) var(--md-spring-effects);
 }
 

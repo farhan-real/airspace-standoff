@@ -227,7 +227,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-badge);
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: background-color 0.14s var(--md-spring-effects), color 0.14s var(--md-spring-effects), border-color 0.14s var(--md-spring-effects);
 }
 
 .empty-bay-indicator:hover {

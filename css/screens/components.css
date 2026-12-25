@@ -71,9 +71,8 @@
   white-space: nowrap;
   flex-shrink: 0;
   transition:
-    background var(--md-dur-short) var(--md-spring-effects),
+    background-color var(--md-dur-short) var(--md-spring-effects),
     color var(--md-dur-short) var(--md-spring-effects),
-    border-radius var(--md-dur-short) var(--md-spring-spatial-fast),
     transform var(--md-dur-short) var(--md-spring-spatial-fast);
 }
 
@@ -88,12 +87,10 @@
 
 .m3-btn-primary:hover:not(:disabled) {
   background: color-mix(in srgb, var(--md-on-primary) 10%, var(--md-primary));
-  border-radius: var(--md-shape-xl);
 }
 
 .m3-btn-primary:active:not(:disabled) {
   transform: scale(0.97);
-  border-radius: var(--md-shape-md);
 }
 
 .m3-btn-primary.large {
@@ -117,7 +114,6 @@
 
 .m3-btn-tonal:active:not(:disabled) {
   transform: scale(0.97);
-  border-radius: var(--md-shape-md);
 }
 
 .m3-btn-tonal.neutral {
