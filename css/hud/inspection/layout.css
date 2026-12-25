@@ -1,31 +1,13 @@
-/* AIRSPACE STANDOFF: Inspection Workspace & Layout Stylesheet */
+/* css/hud/inspection/layout.css - Flat M3 Expressive inspection pane layout */
 
 .inspection-layout .cockpit-workspace {
   grid-template-columns: minmax(0, 1.35fr) minmax(330px, 1.1fr) minmax(230px, 0.75fr);
 }
 
-.inspection-layout #pane-fleet {
-  display: none !important;
-}
-
-.inspection-layout #pane-radar {
-  grid-column: 1;
-  grid-row: 1;
-  min-width: 0;
-}
-
-.inspection-layout .inspection-pane {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.inspection-layout #pane-mfd {
-  display: flex !important;
-  grid-column: 3;
-  grid-row: 1;
-  width: auto;
-  min-width: 0;
-}
+.inspection-layout #pane-fleet { display: none !important; }
+.inspection-layout #pane-radar { grid-column: 1; grid-row: 1; min-width: 0; }
+.inspection-layout .inspection-pane { grid-column: 2; grid-row: 1; }
+.inspection-layout #pane-mfd { display: flex !important; grid-column: 3; grid-row: 1; width: auto; min-width: 0; }
 
 .inspection-pane {
   min-width: 0;
@@ -33,17 +15,15 @@
   display: flex !important;
   flex-direction: column;
   overflow: hidden;
-  background: var(--md-surface-1);
-  border: 1px solid var(--md-outline-subtle);
-  border-radius: 16px;
-  color: var(--color-ice-highlight);
-  font-family: var(--font-untitled-sans);
+  background: var(--md-surface-container-lowest);
+  border: none;
+  border-radius: var(--md-shape-lg-inc);
+  color: var(--md-on-surface);
+  font-family: var(--font-sans);
   z-index: 4;
 }
 
-.inspection-pane.hidden {
-  display: none !important;
-}
+.inspection-pane.hidden { display: none !important; }
 
 .inspection-pane-header {
   flex: 0 0 auto;
@@ -51,9 +31,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 8px 11px;
-  background: transparent;
-  border-bottom: 1px solid var(--md-outline-subtle);
+  padding: 10px 12px 8px;
   position: relative;
   z-index: 50;
 }
@@ -63,30 +41,28 @@
   flex: 1 1 110px;
   min-width: 0;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
 .inspection-kicker {
-  color: var(--theme-accent);
-  font: 700 0.58rem var(--font-dotdigital);
-  letter-spacing: 0.5px;
+  color: var(--md-secondary);
+  font: 700 0.56rem var(--font-mono);
+  letter-spacing: 0.05em;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .insp-ping-dot {
   width: 6px;
   height: 6px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--md-shape-full);
   background: var(--stat-tier-2);
   display: inline-block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .insp-ping-dot {
-    animation: inspPing 2s infinite ease-in-out;
-  }
+  .insp-ping-dot { animation: inspPing 2s infinite ease-in-out; }
 }
 
 @keyframes inspPing {
@@ -96,8 +72,8 @@
 
 .inspection-pane-header strong {
   overflow: hidden;
-  color: var(--color-ice-highlight);
-  font: 700 0.72rem var(--font-dotdigital);
+  color: var(--md-on-surface);
+  font: 700 0.78rem var(--font-display);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -109,89 +85,87 @@
   flex: 1 1 120px;
 }
 
-.inspection-pane-actions {
-  display: flex;
-  gap: 4px;
-}
+.inspection-pane-actions { display: flex; gap: 4px; }
 
 .inspection-pane-actions .hud-btn {
-  padding: 3px 8px;
+  padding: 0 10px;
   font-size: 0.62rem;
-  height: 26px;
+  height: 28px;
 }
 
 .inspection-pane-actions #inspection-enemy-toggle[aria-pressed="true"] {
-  border-color: rgba(52, 211, 153, 0.5);
-  color: #a7f3d0;
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
 }
 
 .inspection-pane-actions #inspection-enemy-toggle.inspection-enemy-off {
-  border-color: rgba(251, 191, 36, 0.55);
-  color: #fde68a;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
 }
 
 #inspection-time-stop {
-  border-color: rgba(248, 113, 113, 0.45);
-  color: #fecaca;
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
   white-space: nowrap;
 }
 
 #inspection-time-stop.inspection-resume {
-  border-color: rgba(52, 211, 153, 0.45);
-  color: #a7f3d0;
-  background: rgba(16, 185, 129, 0.16);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
 }
 
 .inspection-hint {
   flex: 0 0 auto;
-  padding: 5px 10px;
-  background: rgba(0, 0, 0, 0.55);
-  border-bottom: 1px solid var(--glass-border);
-  color: var(--color-moon-mist);
+  margin: 0 10px 6px;
+  padding: 6px 10px;
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-md);
+  color: var(--md-on-surface-variant);
   font-size: 0.62rem;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
-/* 2-Row Header Layout for 6 Tabs */
 .inspection-tabs {
   flex: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: auto auto;
-  background: transparent;
-  border-bottom: 1px solid var(--md-outline-subtle);
-  padding: 6px 8px;
+  padding: 0 10px 8px;
   gap: 5px;
-  box-sizing: border-box;
 }
 
 .inspection-tabs button {
   width: 100%;
-  padding: 6px 4px;
-  background: #141720;
-  border: 1px solid rgba(255, 255, 255, 0.055);
-  border-radius: var(--radius-pill);
-  color: var(--color-moon-mist);
-  font: 700 0.58rem var(--font-dotdigital);
+  height: 30px;
+  padding: 0 6px;
+  background: var(--md-surface-container);
+  border: none;
+  border-radius: var(--md-shape-full);
+  color: var(--md-on-surface-variant);
+  font: 700 0.58rem var(--font-mono);
   cursor: pointer;
-  letter-spacing: 0.3px;
-  transition: background 0.14s var(--ease-m3), color 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
+  letter-spacing: 0.03em;
+  transition: background var(--md-dur-short) var(--md-spring-effects), color var(--md-dur-short) var(--md-spring-effects);
   white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
 }
 
-.inspection-tabs button:hover { background: var(--md-surface-3); color: #ffffff; }
+.inspection-tabs button:hover {
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+}
 
-.inspection-tabs button.active { background: var(--md-primary); color: var(--md-on-primary); }
+.inspection-tabs button.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
 
 .inspection-content {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: 8px;
+  padding: 0 10px 10px;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
@@ -203,67 +177,53 @@
   flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
-  padding: 5px 8px;
-  color: var(--theme-accent);
-  font: 700 0.60rem var(--font-dotdigital);
+  padding: 4px 6px;
+  color: var(--md-secondary);
+  font: 700 0.60rem var(--font-mono);
 }
 
 .inspection-event-list {
   min-height: 0;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   -webkit-overflow-scrolling: touch;
 }
 
 .inspection-event-row {
   width: 100%;
   display: grid;
-  gap: 1px;
-  padding: 5px 8px;
-  border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
-  background: transparent;
-  color: var(--color-frost-glow);
+  gap: 2px;
+  padding: 6px 9px;
+  border: none;
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
   text-align: left;
   cursor: pointer;
-  border-radius: 3px;
-  transition: background 0.12s ease;
+  border-radius: var(--md-shape-md);
+  transition: background var(--md-dur-short) var(--md-spring-effects);
 }
 
 .inspection-event-row:hover,
 .inspection-event-row.focused {
-  background: var(--glass-bg-hover);
-  color: #ffffff;
+  background: var(--md-surface-container-high);
 }
 
 .inspection-event-row span {
-  color: var(--color-fog-veil);
-  font: 600 0.54rem var(--font-dotdigital);
+  color: var(--md-on-surface-muted);
+  font: 600 0.54rem var(--font-mono);
 }
 
-.inspection-event-row b {
-  font-size: 0.64rem;
-  font-weight: 600;
-}
+.inspection-event-row b { font-size: 0.64rem; font-weight: 600; }
 
-@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
-  .inspection-pane { background: var(--md-surface-1) !important; }
-}
 @media (max-width: 1024px) and (orientation: landscape), (max-height: 550px) {
   .inspection-layout .cockpit-workspace {
     display: grid !important;
     grid-template-columns: minmax(0, 1.2fr) minmax(280px, 1.1fr) minmax(200px, 0.8fr) !important;
     grid-template-rows: minmax(0, 1fr) !important;
   }
-  .inspection-layout #pane-radar {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
-  }
-  .inspection-layout .inspection-pane {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-  }
-  .inspection-layout #pane-mfd {
-    grid-column: 3 !important;
-    grid-row: 1 !important;
-  }
+  .inspection-layout #pane-radar { grid-column: 1 !important; grid-row: 1 !important; }
+  .inspection-layout .inspection-pane { grid-column: 2 !important; grid-row: 1 !important; }
+  .inspection-layout #pane-mfd { grid-column: 3 !important; grid-row: 1 !important; }
 }

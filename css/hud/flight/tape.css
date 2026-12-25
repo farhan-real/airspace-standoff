@@ -1,17 +1,16 @@
-/* AIRSPACE STANDOFF: Flight HUD Holographic Tape with Obsidian Depth */
+/* css/hud/flight/tape.css - Flat M3 Expressive radar flight HUD tape */
 
 .radar-flight-hud {
   position: absolute;
   top: 8px;
   left: 16px;
-  transform: none;
   display: flex;
   align-items: stretch;
   justify-content: flex-start;
   gap: 6px;
   z-index: 7;
   pointer-events: none;
-  font-family: var(--font-dotdigital);
+  font-family: var(--font-mono);
   width: auto;
   max-width: calc(100% - 110px);
 }
@@ -22,25 +21,24 @@ body.safe-zone-on .radar-flight-hud {
 }
 
 .rfh-panel {
-  background: rgba(14, 16, 22, 0.94);
-  border: 1px solid var(--md-card-border);
-  border-radius: 16px;
-  padding: 5px 12px;
+  background: color-mix(in srgb, var(--md-surface-container-low) 92%, transparent);
+  border: none;
+  border-radius: var(--md-shape-lg);
+  padding: 6px 13px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  box-shadow: var(--md-card-shadow);
   white-space: nowrap;
   overflow: hidden;
 }
 
 .rfh-label {
   font-size: 0.52rem;
-  color: var(--color-moon-mist);
+  color: var(--md-on-surface-variant);
   font-weight: 700;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.05em;
 }
 
 .rfh-val-box {
@@ -50,31 +48,35 @@ body.safe-zone-on .radar-flight-hud {
   gap: 4px;
 }
 
-.rfh-num { font-size: 0.96rem; font-weight: 700; color: #ffffff; }
+.rfh-num {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+}
 
-.rfh-arrow { font-size: 0.74rem; font-weight: 700; }
-.rfh-sub { font-size: 0.56rem; color: var(--color-cyan); font-weight: 700; }
+.rfh-arrow { font-size: 0.72rem; font-weight: 700; }
+.rfh-sub { font-size: 0.56rem; color: var(--md-primary); font-weight: 700; }
 
 .rfh-alt,
 .rfh-speed {
-  min-width: 78px;
-  padding: 5px 10px;
+  min-width: 82px;
+  padding: 6px 11px;
 }
 
 .rfh-center,
 .rfh-details {
-  min-width: 215px;
-  max-width: 265px;
-  padding: 5px 12px;
-  border-color: rgba(168, 199, 250, 0.36);
+  min-width: 218px;
+  max-width: 270px;
+  padding: 6px 13px;
+  background: color-mix(in srgb, var(--md-surface-container) 94%, transparent);
 }
 
 .rfh-center-top {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1px;
+  gap: 2px;
   width: 100%;
 }
 
@@ -88,10 +90,10 @@ body.safe-zone-on .radar-flight-hud {
 }
 
 .rfh-cs {
-  font-size: 0.76rem;
+  font-family: var(--font-display);
+  font-size: 0.80rem;
   font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.4px;
+  color: var(--md-on-surface);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -100,16 +102,16 @@ body.safe-zone-on .radar-flight-hud {
 .rfh-hp-pill {
   font-size: 0.56rem;
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: var(--radius-pill);
-  background: var(--md-surface-3);
-  color: var(--color-green);
+  padding: 2px 7px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+  color: var(--stat-tier-2);
   flex-shrink: 0;
 }
 
 .rfh-model {
   font-size: 0.54rem;
-  color: var(--color-moon-mist);
+  color: var(--md-on-surface-variant);
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -126,13 +128,8 @@ body.safe-zone-on .radar-flight-hud {
   margin-top: 2px;
 }
 
-.rfh-cardinal { font-size: 0.78rem; font-weight: 700; color: var(--color-green); }
-
-.rfh-deg {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--color-pure-white);
-}
+.rfh-cardinal { font-size: 0.78rem; font-weight: 700; color: var(--stat-tier-2); }
+.rfh-deg { font-size: 0.72rem; font-weight: 600; color: var(--md-on-surface); }
 
 .rfh-sub-pills {
   display: flex;
@@ -141,12 +138,18 @@ body.safe-zone-on .radar-flight-hud {
   margin-left: 2px;
 }
 
-.rfh-pill { font-size: 0.52rem; padding: 2px 7px; border-radius: var(--radius-pill); background: var(--md-surface-3); border: none; color: var(--color-cyan); font-weight: 700; }
+.rfh-pill {
+  font-size: 0.52rem;
+  padding: 2px 8px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-high);
+  color: var(--md-primary);
+  font-weight: 700;
+}
 
 .rfh-pill.coffin-turn {
-  background: var(--jewel-cyan-bg) !important;
-  border: 1px solid rgba(0, 229, 255, 0.55) !important;
-  color: #e0f7ff !important;
+  background: var(--md-secondary-container) !important;
+  color: var(--md-on-secondary-container) !important;
 }
 
 @media (max-width: 1200px) and (orientation: landscape), (max-height: 600px) and (orientation: landscape) {
@@ -156,8 +159,7 @@ body.safe-zone-on .radar-flight-hud {
     gap: 5px !important;
   }
   .rfh-panel {
-    padding: 3px 8px !important;
+    padding: 4px 9px !important;
     min-height: 48px !important;
   }
 }
-

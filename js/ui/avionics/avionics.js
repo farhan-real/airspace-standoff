@@ -114,31 +114,31 @@ class AvionicsUI {
   }
 
   getSpeedColor(speed, sOpt, sMax) {
-    if (speed < 0.35) return '#f26d7d';
-    if (speed >= sMax * 0.98) return '#a8c7fa';
-    if (Math.abs(speed - sOpt) < 0.12) return '#7cdca6';
-    return speed < sOpt ? '#f2a66e' : '#a8c7fa';
+    if (speed < 0.35) return 'var(--stat-tier-5)';
+    if (speed >= sMax * 0.98) return 'var(--md-primary)';
+    if (Math.abs(speed - sOpt) < 0.12) return 'var(--stat-tier-2)';
+    return speed < sOpt ? 'var(--stat-tier-4)' : 'var(--md-primary)';
   }
 
   getAltColor(altFt) {
-    if (altFt >= 40000) return '#a8c7fa';
-    if (altFt >= 20000) return '#7cdca6';
-    return altFt >= 10000 ? '#a8c7fa' : '#f26d7d';
+    if (altFt >= 40000) return 'var(--md-primary)';
+    if (altFt >= 20000) return 'var(--stat-tier-2)';
+    return altFt >= 10000 ? 'var(--md-primary)' : 'var(--stat-tier-5)';
   }
 
   getTurnColor(et, isCoffin = false) {
-    if (isCoffin) return '#c7d2fe';
-    return et >= 0.88 ? '#a8c7fa' : (et >= 0.75 ? '#7cdca6' : (et >= 0.60 ? '#a8c7fa' : '#f26d7d'));
+    if (isCoffin) return 'var(--md-secondary)';
+    return et >= 0.88 ? 'var(--md-primary)' : (et >= 0.75 ? 'var(--stat-tier-2)' : (et >= 0.60 ? 'var(--md-primary)' : 'var(--stat-tier-5)'));
   }
 
-  getLoadColor(wr) { return wr <= 0.35 ? '#a8c7fa' : (wr <= 0.60 ? '#7cdca6' : (wr <= 0.80 ? '#f2a66e' : '#f26d7d')); }
-  getStressColor(s) { return s <= 0.30 ? '#7cdca6' : (s <= 0.65 ? '#f2a66e' : '#f26d7d'); }
+  getLoadColor(wr) { return wr <= 0.35 ? 'var(--md-primary)' : (wr <= 0.60 ? 'var(--stat-tier-2)' : (wr <= 0.80 ? 'var(--stat-tier-4)' : 'var(--stat-tier-5)')); }
+  getStressColor(s) { return s <= 0.30 ? 'var(--stat-tier-2)' : (s <= 0.65 ? 'var(--stat-tier-4)' : 'var(--stat-tier-5)'); }
   getHpColor(hp, maxHp) {
-    if (hp <= 0.05) return '#f26d7d';
+    if (hp <= 0.05) return 'var(--stat-tier-5)';
     const ratio = hp / Math.max(1, maxHp || 1);
-    if (hp <= 1.05 || ratio <= 0.34) return '#f26d7d';
-    if (ratio <= 0.67) return '#f2a66e';
-    return '#7cdca6';
+    if (hp <= 1.05 || ratio <= 0.34) return 'var(--stat-tier-5)';
+    if (ratio <= 0.67) return 'var(--stat-tier-4)';
+    return 'var(--stat-tier-2)';
   }
 
   updateActiveUnitMFD() {
@@ -155,12 +155,12 @@ class AvionicsUI {
     if (!u || u.hp <= 0.05) {
       this.setFastText(nameEl, 'name', 'NO CRAFT SELECTED');
       this.setFastText(callsignValEl, 'cs', '--');
-      if (callsignValEl) callsignValEl.style.color = '#9aa0ad';
+      if (callsignValEl) callsignValEl.style.color = 'var(--md-on-surface-variant)';
       if (coffinTag) coffinTag.classList.add('hidden');
       if (leadTag) leadTag.classList.add('hidden');
       if (aceTag) aceTag.classList.add('hidden');
       this.setFastText(hpValEl, 'hpVal', '0 / 0 HP');
-      this.setFastColor(hpValEl, 'hpValCol', '#9aa0ad');
+      this.setFastColor(hpValEl, 'hpValCol', 'var(--md-on-surface-variant)');
       if (hpFillEl) {
         if (this._cachedStyles.hpFillW !== '0%') {
           this._cachedStyles.hpFillW = '0%';
@@ -172,9 +172,9 @@ class AvionicsUI {
         hpBarEl.setAttribute('aria-valuenow', '0');
       }
       this.setFastText(hudHpTag, 'hudHp', '--/-- HP');
-      this.setFastColor(hudHpTag, 'hudHpCol', '#9aa0ad');
+      this.setFastColor(hudHpTag, 'hudHpCol', 'var(--md-on-surface-variant)');
       this.setFastText(stressValEl, 'stress', '0.00');
-      if (stressValEl) stressValEl.style.color = '#9aa0ad';
+      if (stressValEl) stressValEl.style.color = 'var(--md-on-surface-variant)';
       if (stressFillEl) stressFillEl.style.width = '0%';
       if (glocEl) glocEl.classList.add('hidden');
       if (stressWarnEl) stressWarnEl.classList.add('hidden');
@@ -192,7 +192,7 @@ class AvionicsUI {
 
     this.setFastText(nameEl, 'name', modelName);
     this.setFastText(callsignValEl, 'cs', displayName);
-    if (callsignValEl) callsignValEl.style.color = isFriendly ? '#a8c7fa' : '#f26d7d';
+    if (callsignValEl) callsignValEl.style.color = isFriendly ? 'var(--md-primary)' : 'var(--md-error)';
 
     if (coffinTag) coffinTag.classList.toggle('hidden', !u.isCoffin);
     if (leadTag) leadTag.classList.toggle('hidden', !(u.isFlightLead && !u.isAce));
@@ -248,10 +248,10 @@ class AvionicsUI {
     this.setFastText(hudAltArrow, 'altA', u.altTrend || '--');
     const vsiStr = (fpm > 0 ? '+' : '') + fpm + ' fpm ' + (fpm > 300 ? 'CLIMB' : (fpm < -300 ? 'DIVE' : 'LVL'));
     this.setFastText(hudVsi, 'vsi', vsiStr);
-    this.setFastColor(hudVsi, 'vsiCol', fpm > 300 ? '#7cdca6' : (fpm < -300 ? '#f26d7d' : '#9aa0ad'));
+    this.setFastColor(hudVsi, 'vsiCol', fpm > 300 ? 'var(--stat-tier-2)' : (fpm < -300 ? 'var(--stat-tier-5)' : 'var(--md-on-surface-variant)'));
 
     this.setFastText(hudCallsign, 'hCs', `${callsignText.toUpperCase()}${u.isAce ? ' [ACE]' : (u.isFlightLead ? ' [LEAD]' : '')}`);
-    this.setFastColor(hudCallsign, 'hCsCol', u.isAce ? '#f5d376' : (u.isFlightLead ? '#a8c7fa' : (isFriendly ? '#a8c7fa' : '#f26d7d')));
+    this.setFastColor(hudCallsign, 'hCsCol', u.isAce ? 'var(--md-secondary)' : (u.isFlightLead ? 'var(--md-primary)' : (isFriendly ? 'var(--md-primary)' : 'var(--md-error)')));
     this.setFastText(hudModel, 'hMod', `${modelName.toUpperCase()} - ${u.spec ? u.spec.role.toUpperCase() : 'AIRCRAFT'}`);
     this.setFastText(hudCardinal, 'hCard', cardStr);
     this.setFastText(hudDeg, 'hDeg', String(deg).padStart(3, '0') + '\u00B0');
@@ -259,7 +259,7 @@ class AvionicsUI {
     if (hudEturn) {
       if (u.isCoffin) {
         this.setFastText(hudEturn, 'hTurn', 'TURN: 100% LOCKED');
-        this.setFastColor(hudEturn, 'hTurnCol', '#c7d2fe');
+        this.setFastColor(hudEturn, 'hTurnCol', 'var(--md-secondary)');
       } else {
         this.setFastText(hudEturn, 'hTurn', 'TURN: ' + Math.round(eturn * 100) + '%' + (eturn >= 0.88 ? ' OPT' : ''));
         this.setFastColor(hudEturn, 'hTurnCol', this.getTurnColor(eturn, false));
@@ -283,7 +283,7 @@ class AvionicsUI {
     if (alphaLabel) {
       const modeText = pct > 85 ? 'AFTERBURNER' : (pct > 75 ? 'MIL POWER' : (pct > 35 ? 'CRUISE' : 'IDLE'));
       this.setFastText(alphaLabel, 'alphaLbl', `${pct}% ${modeText} [M ${targetMach.toFixed(2)}]`);
-      this.setFastColor(alphaLabel, 'alphaLblCol', pct > 85 ? '#f2a66e' : '#a8c7fa');
+      this.setFastColor(alphaLabel, 'alphaLblCol', pct > 85 ? 'var(--stat-tier-5)' : 'var(--md-primary)');
       const isBurner = pct > 85;
       if (this._cachedStyles.alphaBurner !== isBurner) {
         this._cachedStyles.alphaBurner = isBurner;
@@ -302,7 +302,7 @@ class AvionicsUI {
     const stressVal = u.isCoffin ? 0.0 : (u.stress || 0);
     if (stressValEl) {
       this.setFastText(stressValEl, 'stressNum', u.isCoffin ? 'IMMUNE' : stressVal.toFixed(2));
-      stressValEl.style.color = u.isCoffin ? '#6366f1' : this.getStressColor(stressVal);
+      stressValEl.style.color = u.isCoffin ? 'var(--md-secondary)' : this.getStressColor(stressVal);
     }
     if (stressFillEl) {
       const nextStressW = u.isCoffin ? '0%' : Math.round(stressVal * 100) + '%';

@@ -86,18 +86,18 @@ class PylonTargetSolution {
       targetBox.className = 'target-solution-box active-target';
       if (nameSpan) {
         nameSpan.textContent = `TARGET: ${tgtName}`;
-        nameSpan.style.color = isStale ? '#fb7185' : (!isKnown ? '#f2a66e' : (validTarget.isPrimaryObjective ? '#f5d376' : (showAceColor ? '#f5d376' : (validTarget.isGhost ? '#94a3b8' : (isHostile ? '#f26d7d' : (isCiv ? '#c2d9fc' : '#a8c7fa'))))));
+        nameSpan.style.color = isStale ? 'var(--md-error)' : (!isKnown ? 'var(--stat-tier-4)' : (validTarget.isPrimaryObjective ? 'var(--md-tertiary)' : (showAceColor ? 'var(--md-secondary)' : (validTarget.isGhost ? 'var(--md-on-surface-variant)' : (isHostile ? 'var(--md-error)' : (isCiv ? 'var(--md-on-surface)' : 'var(--md-primary)'))))));
       }
       if (distSpan) {
         if (inGunRange && inBoresight) {
           distSpan.textContent = `${dist.toFixed(1)} km [IN BORESIGHT]`;
-          distSpan.style.color = '#7cdca6';
+          distSpan.style.color = 'var(--stat-tier-2)';
         } else if (inGunRange) {
           distSpan.textContent = `${dist.toFixed(1)} km [OFF BORESIGHT]`;
-          distSpan.style.color = '#f2a66e';
+          distSpan.style.color = 'var(--stat-tier-4)';
         } else {
           distSpan.textContent = `${dist.toFixed(1)} km`;
-          distSpan.style.color = '#a8c7fa';
+          distSpan.style.color = 'var(--md-primary)';
         }
       }
       if (altB) altB.textContent = tgtAlt;
@@ -106,15 +106,15 @@ class PylonTargetSolution {
 
       if (typeB) {
         typeB.textContent = classification;
-        typeB.style.color = isStale ? '#fb7185' : (isKnown ? (isHostile ? '#f26d7d' : (isCiv ? '#c2d9fc' : '#f8fafc')) : '#f2a66e');
+        typeB.style.color = isStale ? 'var(--md-error)' : (isKnown ? (isHostile ? 'var(--md-error)' : (isCiv ? 'var(--md-on-surface-variant)' : 'var(--md-on-surface)')) : 'var(--stat-tier-4)');
       }
 
       if (gridDiv) gridDiv.classList.remove('hidden');
-      if (emptyPrompt) emptyPrompt.classList.add('hidden');
+      if (emptyPrompt) emptyPrompt.classList.remove('hidden');
     } else {
       targetBox.className = 'target-solution-box no-target';
-      if (nameSpan) { nameSpan.textContent = 'TARGET: NONE'; nameSpan.style.color = '#9aa0ad'; }
-      if (distSpan) { distSpan.textContent = '-- km'; distSpan.style.color = '#a8c7fa'; }
+      if (nameSpan) { nameSpan.textContent = 'TARGET: NONE'; nameSpan.style.color = 'var(--md-on-surface-variant)'; }
+      if (distSpan) { distSpan.textContent = '-- km'; distSpan.style.color = 'var(--md-primary)'; }
       if (gridDiv) gridDiv.classList.add('hidden');
       if (emptyPrompt) emptyPrompt.classList.remove('hidden');
     }

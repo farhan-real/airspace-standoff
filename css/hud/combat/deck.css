@@ -1,19 +1,18 @@
-/* AIRSPACE STANDOFF: Maneuver Deck with Obsidian Glass */
+/* css/hud/combat/deck.css - Flat M3 Expressive maneuver deck */
 
 .maneuver-deck-bay {
-  height: 120px;
-  min-height: 120px;
-  max-height: 120px;
+  height: 122px;
+  min-height: 122px;
+  max-height: 122px;
   flex-shrink: 0;
-  background: var(--md-surface-1);
-  border: 1px solid var(--md-outline-subtle);
-  border-radius: 16px;
-  margin: 0 8px 8px 8px;
+  background: var(--md-surface-container-lowest);
+  border: none;
+  border-radius: var(--md-shape-lg-inc);
+  margin: 0 8px 8px;
   display: flex;
   flex-direction: column;
-  padding: 6px 10px 6px 10px;
-  gap: 4px;
-  box-sizing: border-box;
+  padding: 7px 10px;
+  gap: 5px;
 }
 
 html.safe-zone-on .maneuver-deck-bay,
@@ -25,15 +24,16 @@ body.safe-zone-on .maneuver-deck-bay {
 .deck-header {
   display: flex;
   justify-content: space-between;
-  font-size: 0.64rem;
-  font-family: var(--font-untitled-sans);
+  font-size: 0.62rem;
+  font-family: var(--font-display);
   font-weight: 700;
-  color: var(--color-moon-mist);
+  color: var(--md-on-surface-variant);
+  letter-spacing: 0.04em;
   flex-shrink: 0;
   line-height: 1.2;
 }
 
-.deck-alert { color: var(--color-cyan); }
+.deck-alert { color: var(--md-primary); }
 
 .deck-grid {
   flex: 1 1 auto;
@@ -44,39 +44,42 @@ body.safe-zone-on .maneuver-deck-bay {
   overflow-y: hidden;
   align-items: stretch;
   padding-bottom: 2px;
+  scrollbar-width: none;
 }
 
+.deck-grid::-webkit-scrollbar { display: none; }
+
 .maneuver-card {
-  width: 205px;
-  min-width: 205px;
-  max-width: 205px;
+  width: 208px;
+  min-width: 208px;
+  max-width: 208px;
   height: 92px;
   min-height: 92px;
   max-height: 92px;
-  background: var(--md-surface-2);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-lg);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 6px 9px;
+  padding: 7px 10px;
   cursor: pointer;
-  box-shadow: var(--md-card-shadow);
-  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
-  box-sizing: border-box;
+  transition: background var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial-fast);
   flex-shrink: 0;
   overflow: hidden;
 }
 
-.maneuver-card:hover:not(.locked) { background: var(--md-surface-3); border-color: rgba(168, 199, 250, 0.34); }
+.maneuver-card:hover:not(.locked) { background: var(--md-surface-container); }
 
-.maneuver-card.recommended-card { border-color: var(--md-primary); background: var(--md-primary-container); }
+.maneuver-card.recommended-card {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
 
 .maneuver-card.locked {
   opacity: 0.30;
   filter: grayscale(0.85);
   cursor: not-allowed;
-  box-shadow: none;
 }
 
 .mcard-name-row {
@@ -88,17 +91,22 @@ body.safe-zone-on .maneuver-deck-bay {
 }
 
 .mcard-name {
-  font-size: 0.70rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--color-pure-white);
+  color: var(--md-on-surface);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.maneuver-card.recommended-card .mcard-name {
+  color: var(--md-on-primary-container);
+}
+
 .mcard-cost {
   font-size: 0.60rem;
-  font-family: var(--font-dotdigital);
+  font-family: var(--font-mono);
   color: var(--stat-tier-2);
   font-weight: 700;
   flex-shrink: 0;
@@ -106,8 +114,8 @@ body.safe-zone-on .maneuver-deck-bay {
 
 .mcard-badge {
   font-size: 0.52rem;
-  font-family: var(--font-dotdigital);
-  color: var(--theme-accent);
+  font-family: var(--font-mono);
+  color: var(--md-secondary);
   flex-shrink: 0;
   line-height: 1.1;
   margin-bottom: 2px;
@@ -115,12 +123,11 @@ body.safe-zone-on .maneuver-deck-bay {
 }
 
 .mcard-hint-box {
-  background: var(--md-well);
-  border: none;
-  border-radius: 10px;
-  padding: 3px 6px;
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-sm);
+  padding: 4px 7px;
   font-size: 0.52rem;
-  font-family: var(--font-untitled-sans);
+  font-family: var(--font-sans);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -130,8 +137,12 @@ body.safe-zone-on .maneuver-deck-bay {
   overflow: hidden;
 }
 
+.maneuver-card.recommended-card .mcard-hint-box {
+  background: var(--md-surface-container-lowest);
+}
+
 .mcard-when {
-  color: var(--theme-accent);
+  color: var(--md-secondary);
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -141,12 +152,11 @@ body.safe-zone-on .maneuver-deck-bay {
 }
 
 .mcard-why {
-  color: var(--color-moon-mist);
+  color: var(--md-on-surface-variant);
   line-height: 1.25;
   max-height: 2.5em;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: normal;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -157,36 +167,32 @@ body.safe-zone-on .maneuver-deck-bay {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.62rem;
-  font-family: var(--font-dotdigital);
-  border-top: 1px solid var(--glass-border);
-  padding-top: 2px;
+  font-size: 0.60rem;
+  font-family: var(--font-mono);
+  padding-top: 3px;
   margin-top: 2px;
   gap: 4px;
   width: 100%;
-  box-sizing: border-box;
   flex-shrink: 0;
   min-height: 16px;
-  height: 16px;
 }
 
 .bonus-tag {
   color: var(--stat-tier-2);
   font-weight: 700;
-  font-size: 0.62rem;
+  font-size: 0.60rem;
   white-space: nowrap;
   flex-shrink: 0;
   line-height: 1;
 }
 
 .recom-badge {
-  background: rgba(0, 245, 160, 0.18);
-  border: 1px solid rgba(0, 245, 160, 0.50);
-  color: #d1fae5;
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
   font-weight: 700;
   font-size: 0.50rem;
-  padding: 1px 5px;
-  border-radius: var(--radius-badge);
+  padding: 2px 6px;
+  border-radius: var(--md-shape-full);
   white-space: nowrap;
   flex-shrink: 0;
   line-height: 1;
@@ -194,14 +200,12 @@ body.safe-zone-on .maneuver-deck-bay {
 
 .recom-badge.hidden { display: none; }
 
-
-
 @media (max-width: 1200px) and (orientation: landscape), (max-height: 600px) and (orientation: landscape) {
   .maneuver-deck-bay {
-    height: 54px !important;
-    min-height: 54px !important;
-    max-height: 54px !important;
-    padding: 3px 8px !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+    padding: 4px 8px !important;
   }
   html.safe-zone-on .maneuver-deck-bay,
   body.safe-zone-on .maneuver-deck-bay {
@@ -214,12 +218,12 @@ body.safe-zone-on .maneuver-deck-bay {
     height: 48px !important;
     min-height: 48px !important;
     max-height: 48px !important;
-    width: 165px !important;
-    min-width: 165px !important;
-    max-width: 165px !important;
-    padding: 4px 7px !important;
+    width: 166px !important;
+    min-width: 166px !important;
+    max-width: 166px !important;
+    padding: 5px 8px !important;
   }
-  .mcard-name { font-size: 0.62rem !important; max-width: 110px !important; }
+  .mcard-name { font-size: 0.62rem !important; max-width: 112px !important; }
   .mcard-badge, .mcard-hint-box { display: none !important; }
   .mcard-status-bar { font-size: 0.54rem !important; min-height: 14px !important; margin-top: 0 !important; padding-top: 2px !important; }
 }

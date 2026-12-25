@@ -27,7 +27,7 @@ class AutocannonBayRenderer {
         <div class="mob-cannon-row">
           <div style="display:flex;align-items:center;gap:4px;overflow:hidden;min-width:0;flex:1;">
             <span class="mob-pylon-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0;">${shortGunName}${podTag}</span>
-            <span class="mob-pylon-cap" style="color:#a8c7fa;flex-shrink:0;">${gunRangeKm}km</span>
+            <span class="mob-pylon-cap" style="color:var(--md-primary);flex-shrink:0;">${gunRangeKm}km</span>
             <span id="gun-ui-ammo" class="mob-pylon-cap" style="flex-shrink:0;">${activeUnit.gunAmmo} RDS</span>
           </div>
           <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
@@ -46,14 +46,14 @@ class AutocannonBayRenderer {
       gunBox.innerHTML = `
         <div class="pylon-top-row">
           <div style="display:flex;align-items:center;gap:6px;overflow:hidden;min-width:0;flex:1;">
-            <span id="gun-ui-name" style="color:#f8fafc;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0;">${gunName}${podTag}</span>
+            <span id="gun-ui-name" style="color:var(--md-on-surface);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0;">${gunName}${podTag}</span>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            <span id="gun-ui-ammo" class="gun-ammo-tag" style="color:#7cdca6;font-family:var(--font-dotdigital);font-weight:700;">${activeUnit.gunAmmo} RDS</span>
+            <span id="gun-ui-ammo" class="gun-ammo-tag" style="color:var(--stat-tier-2);font-family:var(--font-mono);font-weight:700;">${activeUnit.gunAmmo} RDS</span>
           </div>
         </div>
         <div class="autocannon-auto-badge">
-          <span id="gun-ui-stats"><b style="color:#a8c7fa;">${gunRangeKm}km</b> &bull; ${coneText} &bull; <b style="color:#ffb830;">${dmgDisplay}</b></span>
+          <span id="gun-ui-stats"><b style="color:var(--md-primary);">${gunRangeKm}km</b> &bull; ${coneText} &bull; <b style="color:var(--md-tertiary);">${dmgDisplay}</b></span>
           <span id="gun-ui-indicator" class="armed-indicator">ARMED</span>
         </div>
         <button type="button" id="btn-fire-cannon-manual" class="btn-fire-pylon cannon-burst-btn">BURST</button>
@@ -100,17 +100,17 @@ class AutocannonBayRenderer {
       if (validTarget) {
         if (inCone) {
           indicatorEl.textContent = 'TARGET IN CONE';
-          indicatorEl.style.color = '#7cdca6';
+          indicatorEl.style.color = 'var(--stat-tier-2)';
         } else if (inGunRange) {
           indicatorEl.textContent = 'OFF BORESIGHT';
-          indicatorEl.style.color = '#f2a66e';
+          indicatorEl.style.color = 'var(--stat-tier-4)';
         } else {
           indicatorEl.textContent = 'OUT OF RANGE';
-          indicatorEl.style.color = '#ef4444';
+          indicatorEl.style.color = 'var(--stat-tier-5)';
         }
       } else {
         indicatorEl.textContent = 'ARMED';
-        indicatorEl.style.color = '#a8c7fa';
+        indicatorEl.style.color = 'var(--md-primary)';
       }
     }
 
