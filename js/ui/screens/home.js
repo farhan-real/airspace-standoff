@@ -7,10 +7,22 @@ class HomeScreenController {
     this.pm = pm;
     this.router = router;
     this.el = document.getElementById('screen-home');
+    this._lastRenderKey = null;
+  }
+
+  getRenderKey() {
+    const s = this.getSummary();
+    const g = this.pm.game;
+    const theme = document.documentElement.dataset.theme || '';
+    const saveClock = s.saveSummary ? s.saveSummary.elapsedClock : '';
+    return `${g.squadronName}|${g.gameMode}|${g.scenarioMode}|${g.aiDifficulty}|${g.attackDifficulty}|${g.aiDoctrine}|${g.attackDoctrine}|${g.playerBudgetId}|${g.playerMode}|${s.spent.toFixed(1)}|${s.count}|${s.storedCount}|${s.storedValue.toFixed(1)}|${saveClock}|${theme}|${Boolean(g.pendingMissionEditorSettings)}`;
   }
 
   onEnter() {
+    const key = this.getRenderKey();
+    if (this._lastRenderKey === key && this.el && this.el.firstElementChild) return false;
     this.render();
+    return true;
   }
 
   getSummary() {
@@ -47,6 +59,7 @@ class HomeScreenController {
 
   render() {
     if (!this.el) return;
+    this._lastRenderKey = this.getRenderKey();
     const s = this.getSummary();
     const sqName = this.pm.game.squadronName || '7th Tactical Squadron';
     const budgetColor = s.spent > s.bTier.budget ? 'var(--stat-tier-5)'

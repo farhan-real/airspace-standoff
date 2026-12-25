@@ -134,6 +134,37 @@ class AircraftSpotlight {
       ${pinnedHtml}
     `;
   }
+
+  static buildCatalogGrid(controller, list) {
+    const sq = controller.pm.game.procurementSquadron || [];
+    if (list.length === 0) {
+      return '<p class="buy-spot-desc" style="grid-column:1/-1;padding:24px;">No aircraft match your filter.</p>';
+    }
+    const rate = StatEvaluator.rate;
+    return list.map(spec => {
+      const isSel = spec.id === controller.selectedId;
+      const owned = sq.filter(it => it && it.specId === spec.id).length;
+      const slotStr = `${spec.internalSlots ? `${spec.internalSlots}I ` : ''}${spec.externalSlots ? `${spec.externalSlots}E` : ''}${spec.hasCenterline ? ' +C' : ''}`;
+      return `
+        <button type="button" class="buy-card ${isSel ? 'selected' : ''}" data-pick-ac="${spec.id}">
+          <div class="buy-card-top">
+            <div class="buy-card-name">${spec.name}</div>
+            <span class="buy-card-cost ${rate('cost_airframe', spec.cost).colorClass}">$${spec.cost.toFixed(1)}M</span>
+          </div>
+          <div class="buy-card-role">${spec.role}</div>
+          <div class="buy-card-stats">
+            <div class="buy-card-stat"><span>MACH</span><b class="${rate('speed', spec.S_0).colorClass}">${spec.S_0.toFixed(2)}</b></div>
+            <div class="buy-card-stat"><span>AGI</span><b class="${rate('agility', spec.AGI_0).colorClass}">${spec.AGI_0.toFixed(2)}</b></div>
+            <div class="buy-card-stat"><span>RADAR</span><b class="${rate('radar_range', spec.R_0).colorClass}">${spec.R_0}km</b></div>
+            <div class="buy-card-stat"><span>RCS</span><b class="${rate('rcs', spec.sigma_0).colorClass}">${spec.sigma_0}m&sup2;</b></div>
+          </div>
+          <div class="buy-card-foot">
+            <span class="m3-chip cat-${spec.category.toLowerCase()}">${spec.category}</span>
+            <span class="modes-section-hint">${slotStr} &middot; <b class="${rate('hp', spec.hp).colorClass}">${spec.hp}HP</b>${owned > 0 ? ` &middot; ${owned} owned` : ''}</span>
+          </div>
+        </button>`;
+    }).join('');
+  }
 }
 
 window.AircraftSpotlight = AircraftSpotlight;

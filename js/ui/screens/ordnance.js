@@ -3,32 +3,9 @@
  */
 
 class OrdnanceBuyScreenController {
-  static SUBGROUPS = {
-    a2a: [
-      { id: 'ALL', label: 'All A2A' }, { id: 'WVR', label: 'WVR / Dogfight' }, { id: 'PASSIVE_IR', label: 'Silent IR' },
-      { id: 'LEGACY_SARH', label: 'Legacy BVR' }, { id: 'MR_BVR', label: 'Medium BVR' }, { id: 'LR_BVR', label: 'Long-Range' },
-      { id: 'RAMJET_BVR', label: 'Ramjet' }, { id: 'HOJ_A2A', label: 'HOJ' }, { id: 'ULR_BVR', label: 'Ultra-Long' },
-      { id: 'SWARM_MICRO', label: 'Micro' }, { id: 'AOE_SPECIAL', label: 'Area Burst' }
-    ],
-    a2g: [
-      { id: 'ALL', label: 'All A2G' }, { id: 'DUMB_BOMBS', label: 'Dumb Bombs' }, { id: 'CLUSTER', label: 'Cluster' },
-      { id: 'GLIDE_SDB', label: 'Glide & SDB' }, { id: 'LASER_BOMBS', label: 'Laser' }, { id: 'BUNKER_RUNWAY', label: 'Bunker/Runway' },
-      { id: 'ROCKETS', label: 'Rockets' }, { id: 'ATGM', label: 'ATGMs' }, { id: 'ARM', label: 'ARM (SEAD)' },
-      { id: 'CRUISE', label: 'Cruise' }, { id: 'LOITERING', label: 'Loitering' }
-    ],
-    guns: [
-      { id: 'ALL', label: 'All Gunpods' }, { id: 'A2A_POD', label: 'A2A Gunpods' }, { id: 'A2G_POD', label: 'A2G Strafe Pods' }
-    ],
-    utility: [
-      { id: 'ALL', label: 'All Pods' }, { id: 'AIR_COMBAT', label: 'A2A Sensors' }, { id: 'ECM', label: 'ECM Jammers' },
-      { id: 'TARGETING', label: 'Targeting' }, { id: 'RECON_IRST', label: 'Recon/ELINT' }, { id: 'DECOY', label: 'Decoys' }
-    ],
-    upgrades: [
-      { id: 'ALL', label: 'All Systems' }, { id: 'STRIKE', label: 'Strike' }, { id: 'SEAD', label: 'SEAD' },
-      { id: 'AVIONICS', label: 'Avionics' }, { id: 'ENGINE', label: 'Engine' }, { id: 'ARMOR', label: 'Armor' },
-      { id: 'STEALTH', label: 'Stealth' }, { id: 'DATALINK', label: 'Datalink' }
-    ]
-  };
+  static get SUBGROUPS() {
+    return (window.OrdnanceCards && window.OrdnanceCards.SUBGROUPS) || {};
+  }
 
   constructor(pm, router) {
     this.pm = pm;
@@ -38,6 +15,14 @@ class OrdnanceBuyScreenController {
     this.sub = 'ALL';
     this.search = '';
     this.sort = 'COST_ASC';
+    this._lastRenderKey = null;
+  }
+
+  getRenderKey() {
+    const g = this.pm.game;
+    const spec = this.getActiveSpec();
+    const st = g.procurementStorage ? JSON.stringify(g.procurementStorage) : '';
+    return `${this.tab}|${this.sub}|${this.search}|${this.sort}|${g.budgetRemaining.toFixed(1)}|${spec ? spec.id : ''}|${st}`;
   }
 
   onEnter(opts = {}) {
@@ -45,7 +30,10 @@ class OrdnanceBuyScreenController {
       this.tab = opts.tab;
       this.sub = 'ALL';
     }
+    const key = this.getRenderKey();
+    if (this._lastRenderKey === key && this.el && this.el.firstElementChild) return false;
     this.render();
+    return true;
   }
 
   getActiveSpec() {
@@ -86,22 +74,67 @@ class OrdnanceBuyScreenController {
     return list.sort(sorters[this.sort] || sorters.COST_ASC);
   }
 
-  render() {
-    if (!this.el) return;
+  _buildGridHtml() {
     const game = this.pm.game;
-    this.pm.recomputeBudget();
     const activeSpec = this.getActiveSpec();
     const items = this.getItems();
-    const storedCount = HangarStorage.getTotalItems(game);
-    const storedValue = HangarStorage.getTotalValue(game);
-    const subs = OrdnanceBuyScreenController.SUBGROUPS[this.tab] || [];
-    const backLabel = this.router.history.includes('configure') ? 'Back to Configure' : 'Back';
-
-    const gridHtml = items.length === 0
+    return items.length === 0
       ? '<div class="ord-empty">No items match your filter.</div>'
       : items.map(it => it.type === 'upgrade'
           ? OrdnanceCards.buildUpgradeCard(game, it.spec, activeSpec)
           : OrdnanceCards.buildWeaponCard(game, it.spec, activeSpec)).join('');
+  }
+
+  _renderGridOnly() {
+    const grid = this.el && this.el.querySelector('.ord-grid');
+    if (!grid) { this.render(); return; }
+    grid.innerHTML = this._buildGridHtml();
+    const scroll = this.el.querySelector('.ord-grid-scroll');
+    if (scroll) scroll.scrollTop = 0;
+    this._bindCardEvents(grid);
+    this._lastRenderKey = this.getRenderKey();
+  }
+
+  _bindCardEvents(root) {
+    const game = this.pm.game;
+    root.querySelectorAll('[data-ord-buy]').forEach(b => {
+      b.onclick = () => {
+        const [type, id, qtyStr] = b.dataset.ordBuy.split(':');
+        const res = HangarStorage.buy(game, type, id, parseInt(qtyStr, 10));
+        if (!res.ok) this.pm.showAlertModal('CANNOT BUY', res.reason);
+        this.pm.updateUI();
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
+    });
+    root.querySelectorAll('[data-ord-sell]').forEach(b => {
+      b.onclick = () => {
+        const [type, id, qtyStr] = b.dataset.ordSell.split(':');
+        HangarStorage.sell(game, type, id, parseInt(qtyStr, 10));
+        this.pm.updateUI();
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
+    });
+    root.querySelectorAll('[data-ord-del]').forEach(b => {
+      b.onclick = () => {
+        const [type, id] = b.dataset.ordDel.split(':');
+        HangarStorage.deleteAll(game, type, id);
+        this.pm.updateUI();
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
+    });
+  }
+
+  render() {
+    if (!this.el) return;
+    this._lastRenderKey = this.getRenderKey();
+    const game = this.pm.game;
+    this.pm.recomputeBudget();
+    const activeSpec = this.getActiveSpec();
+    const storedCount = HangarStorage.getTotalItems(game);
+    const storedValue = HangarStorage.getTotalValue(game);
+    const subs = OrdnanceBuyScreenController.SUBGROUPS[this.tab] || [];
+    const backLabel = this.router.history.includes('configure') ? 'Back to Configure' : 'Back';
+    const gridHtml = this._buildGridHtml();
 
     this.el.innerHTML = `
       <div class="ord-screen-shell">
@@ -169,7 +202,12 @@ class OrdnanceBuyScreenController {
       b.onclick = () => { this.tab = b.dataset.ordTab; this.sub = 'ALL'; this.render(); if (typeof AudioSys !== 'undefined') AudioSys.playClick(); };
     });
     this.el.querySelectorAll('[data-ord-sub]').forEach(b => {
-      b.onclick = () => { this.sub = b.dataset.ordSub; this.render(); if (typeof AudioSys !== 'undefined') AudioSys.playClick(); };
+      b.onclick = () => {
+        this.sub = b.dataset.ordSub;
+        this.el.querySelectorAll('[data-ord-sub]').forEach(p => p.classList.toggle('active', p === b));
+        this._renderGridOnly();
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
     });
 
     const search = document.getElementById('ord-search');
@@ -178,12 +216,7 @@ class OrdnanceBuyScreenController {
       search.oninput = (e) => {
         clearTimeout(t);
         const v = e.target.value;
-        t = setTimeout(() => {
-          this.search = v;
-          this.render();
-          const n = document.getElementById('ord-search');
-          if (n) { n.focus(); n.setSelectionRange(v.length, v.length); }
-        }, 120);
+        t = setTimeout(() => { this.search = v; this._renderGridOnly(); }, 120);
       };
     }
 
@@ -198,35 +231,12 @@ class OrdnanceBuyScreenController {
           { value: 'DAMAGE', text: 'Damage' },
           { value: 'OWNED', text: 'Stored First' }
         ],
-        onChange: (v) => { this.sort = v; this.render(); }
+        onChange: (v) => { this.sort = v; this._renderGridOnly(); }
       });
     }
 
-    this.el.querySelectorAll('[data-ord-buy]').forEach(b => {
-      b.onclick = () => {
-        const [type, id, qtyStr] = b.dataset.ordBuy.split(':');
-        const res = HangarStorage.buy(game, type, id, parseInt(qtyStr, 10));
-        if (!res.ok) this.pm.showAlertModal('CANNOT BUY', res.reason);
-        this.pm.updateUI();
-        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
-      };
-    });
-    this.el.querySelectorAll('[data-ord-sell]').forEach(b => {
-      b.onclick = () => {
-        const [type, id, qtyStr] = b.dataset.ordSell.split(':');
-        HangarStorage.sell(game, type, id, parseInt(qtyStr, 10));
-        this.pm.updateUI();
-        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
-      };
-    });
-    this.el.querySelectorAll('[data-ord-del]').forEach(b => {
-      b.onclick = () => {
-        const [type, id] = b.dataset.ordDel.split(':');
-        HangarStorage.deleteAll(game, type, id);
-        this.pm.updateUI();
-        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
-      };
-    });
+    const grid = this.el.querySelector('.ord-grid');
+    if (grid) this._bindCardEvents(grid);
 
     const sellAllBtn = document.getElementById('ord-btn-sell-all');
     if (sellAllBtn) {

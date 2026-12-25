@@ -7,14 +7,28 @@ class SquadronScreenController {
     this.pm = pm;
     this.router = router;
     this.el = document.getElementById('screen-squadron');
+    this._lastRenderKey = null;
+  }
+
+  getRenderKey() {
+    const g = this.pm.game;
+    const sq = g.procurementSquadron || [];
+    const spent = this.pm.recomputeBudget();
+    const sig = sq.map(it => it ? `${it.specId}:${it.callsign || ''}:${it.isLead ? 1 : 0}:${it.chosenGunId || ''}:${(it.weapons || []).map(w => typeof w === 'string' ? w : (w.id || w.weaponId || '')).join(',')}:${(it.upgrades || []).join(',')}` : '').join(';');
+    const st = g.procurementStorage ? `${HangarStorage.getTotalItems(g)}:${HangarStorage.getTotalValue(g).toFixed(1)}` : '0';
+    return `${g.squadronName}|${g.budgetMax}|${spent.toFixed(1)}|${g.getMaxSquadronSize()}|${st}|${Boolean(g.pendingMissionEditorSettings)}|${sig}`;
   }
 
   onEnter() {
+    const key = this.getRenderKey();
+    if (this._lastRenderKey === key && this.el && this.el.firstElementChild) return false;
     this.render();
+    return true;
   }
 
   render() {
     if (!this.el) return;
+    this._lastRenderKey = this.getRenderKey();
     const game = this.pm.game;
     const squadron = game.procurementSquadron || [];
     const acMap = window.AIRCRAFT_CATALOG || {};

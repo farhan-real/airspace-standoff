@@ -3,6 +3,33 @@
  */
 
 class OrdnanceCards {
+  static SUBGROUPS = {
+    a2a: [
+      { id: 'ALL', label: 'All A2A' }, { id: 'WVR', label: 'WVR / Dogfight' }, { id: 'PASSIVE_IR', label: 'Silent IR' },
+      { id: 'LEGACY_SARH', label: 'Legacy BVR' }, { id: 'MR_BVR', label: 'Medium BVR' }, { id: 'LR_BVR', label: 'Long-Range' },
+      { id: 'RAMJET_BVR', label: 'Ramjet' }, { id: 'HOJ_A2A', label: 'HOJ' }, { id: 'ULR_BVR', label: 'Ultra-Long' },
+      { id: 'SWARM_MICRO', label: 'Micro' }, { id: 'AOE_SPECIAL', label: 'Area Burst' }
+    ],
+    a2g: [
+      { id: 'ALL', label: 'All A2G' }, { id: 'DUMB_BOMBS', label: 'Dumb Bombs' }, { id: 'CLUSTER', label: 'Cluster' },
+      { id: 'GLIDE_SDB', label: 'Glide & SDB' }, { id: 'LASER_BOMBS', label: 'Laser' }, { id: 'BUNKER_RUNWAY', label: 'Bunker/Runway' },
+      { id: 'ROCKETS', label: 'Rockets' }, { id: 'ATGM', label: 'ATGMs' }, { id: 'ARM', label: 'ARM (SEAD)' },
+      { id: 'CRUISE', label: 'Cruise' }, { id: 'LOITERING', label: 'Loitering' }
+    ],
+    guns: [
+      { id: 'ALL', label: 'All Gunpods' }, { id: 'A2A_POD', label: 'A2A Gunpods' }, { id: 'A2G_POD', label: 'A2G Strafe Pods' }
+    ],
+    utility: [
+      { id: 'ALL', label: 'All Pods' }, { id: 'AIR_COMBAT', label: 'A2A Sensors' }, { id: 'ECM', label: 'ECM Jammers' },
+      { id: 'TARGETING', label: 'Targeting' }, { id: 'RECON_IRST', label: 'Recon/ELINT' }, { id: 'DECOY', label: 'Decoys' }
+    ],
+    upgrades: [
+      { id: 'ALL', label: 'All Systems' }, { id: 'STRIKE', label: 'Strike' }, { id: 'SEAD', label: 'SEAD' },
+      { id: 'AVIONICS', label: 'Avionics' }, { id: 'ENGINE', label: 'Engine' }, { id: 'ARMOR', label: 'Armor' },
+      { id: 'STEALTH', label: 'Stealth' }, { id: 'DATALINK', label: 'Datalink' }
+    ]
+  };
+
   static buildWeaponCard(game, wpn, activeSpec) {
     const rate = StatEvaluator.rate;
     const stored = HangarStorage.getCount(game, 'weapon', wpn.id);
