@@ -11,6 +11,7 @@ class ControlsSystem {
   }
 
   init() {
+    if (window.InputGuard && typeof window.InputGuard.init === 'function') window.InputGuard.init();
     this.initHUDButtons();
     this.initModeSelectors();
     this.initMobileControls();
