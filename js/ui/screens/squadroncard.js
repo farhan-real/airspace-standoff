@@ -68,7 +68,7 @@ class SquadronOverviewCard {
           <div class="sq-ov-stat"><span>Hull</span><b class="${rate('hp', metrics.loadedHp).colorClass}">${metrics.loadedHp} HP</b></div>
           <div class="sq-ov-stat"><span>Load</span><b style="color:${metrics.weightColor};">${metrics.weightCategory} ${metrics.wrPercent}%</b></div>
         </div>
-        <div class="m3-meter sq-ov-loadbar"><div class="m3-meter-fill" style="width:${Math.min(100, metrics.wrPercent)}%;background:${metrics.weightColor};"></div></div>
+        <div class="m3-meter sq-ov-loadbar"><div class="m3-meter-fill" style="transform:translateX(${Math.min(100, metrics.wrPercent) - 100}%);background:${metrics.weightColor};"></div></div>
         <div class="sq-ov-weapons">${wpnChips}</div>
         <div class="sq-ov-actions">
           <button type="button" class="m3-btn-primary m3-btn-sm" data-sq-cfg="${sIdx}">Configure</button>

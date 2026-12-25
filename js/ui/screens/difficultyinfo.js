@@ -38,7 +38,7 @@ class DifficultyInfo {
     return `
       <div class="diff-stat-cell bar">
         <div class="diff-stat-head"><span class="diff-stat-label">${label}</span><b style="color:${col};">${text}</b></div>
-        <div class="m3-meter"><div class="m3-meter-fill" style="width:${pct}%;background:${col};"></div></div>
+        <div class="m3-meter"><div class="m3-meter-fill" style="transform:translateX(${pct - 100}%);background:${col};"></div></div>
       </div>`;
   }
 

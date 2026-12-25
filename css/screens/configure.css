@@ -100,7 +100,7 @@
 }
 
 .stored-tabs { flex-shrink: 0; }
-.stored-tabs .m3-seg-btn { height: 34px; padding: 0 11px; font-size: 0.72rem; }
+.stored-tabs .m3-seg-btn { height: 28px; padding: 0 11px; font-size: 0.72rem; }
 
 .stored-search {
   flex: 0 0 36px;

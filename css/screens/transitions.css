@@ -1,0 +1,33 @@
+/* css/screens/transitions.css - Compositor-only screen transition tokens and motion rules */
+
+:root {
+  --ease-screen-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-screen-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-screen-enter: 240ms;
+  --dur-screen-exit: 150ms;
+}
+
+.app-screen.is-entering,
+.app-screen.is-leaving {
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.app-screen.is-entering {
+  z-index: 2;
+}
+
+.app-screen.is-leaving {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hud-btn:hover:not(:disabled) .btn-vector-ico {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+
+  .hud-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}

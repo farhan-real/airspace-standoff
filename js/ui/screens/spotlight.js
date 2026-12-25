@@ -15,7 +15,7 @@ class AircraftSpotlight {
     return `
       <div class="buy-bar-row">
         <div class="buy-bar-meta"><span>${label}</span><b style="color:${col};">${valText}</b></div>
-        <div class="m3-meter"><div class="m3-meter-fill" style="width:${Math.min(100, Math.max(4, pct))}%;background:${col};"></div>${marker}</div>
+        <div class="m3-meter"><div class="m3-meter-fill" style="transform:translateX(${Math.min(100, Math.max(4, pct)) - 100}%);background:${col};"></div>${marker}</div>
       </div>`;
   }
 

@@ -81,7 +81,7 @@ class SquadronScreenController {
               </div>
               <span class="squad-rem-pill ${isOver ? 'over' : ''}">${isOver ? `$${rem.toFixed(1)}M OVER` : `$${rem.toFixed(1)}M LEFT`}</span>
             </div>
-            <div class="m3-meter"><div class="m3-meter-fill ${isOver ? 'error' : ''}" style="width:${pct}%;"></div></div>
+            <div class="m3-meter"><div class="m3-meter-fill ${isOver ? 'error' : ''}" style="transform:translateX(${pct - 100}%);"></div></div>
             <span id="proc-budget-subtext" class="modes-section-hint">Allocation: $${budgetMax.toFixed(0)}M &middot; ${squadron.length}/${maxUnits} jets &middot; $${HangarStorage.getTotalValue(game).toFixed(1)}M in storage (${HangarStorage.getTotalItems(game)} items)</span>
           </div>
           <div class="squad-metric-panel">

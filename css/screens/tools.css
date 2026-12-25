@@ -12,41 +12,49 @@
 }
 
 .tool-tabs-row {
-  display: flex;
-  gap: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
   flex-shrink: 0;
-  background: transparent;
-  padding: 0;
+  align-self: flex-start;
+  max-width: 100%;
+  background: var(--md-surface-container-high);
+  padding: 3px;
+  border-radius: var(--md-shape-full);
   border: none;
+  contain: layout style;
 }
 
 .tool-tabs-row::-webkit-scrollbar { display: none; }
 
 .tool-tabs-row .settings-tab-btn {
-  background: var(--md-surface-container-high);
+  background: transparent;
   border: none;
   color: var(--md-on-surface-variant);
-  border-radius: var(--md-shape-sm);
-  height: 40px;
-  padding: 0 20px;
+  border-radius: var(--md-shape-full);
+  height: 34px;
+  padding: 0 18px;
   font-family: var(--font-sans);
   font-size: 0.80rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background var(--md-dur-short) var(--md-spring-effects), color var(--md-dur-short) var(--md-spring-effects), border-radius var(--md-dur-short) var(--md-spring-spatial);
+  transition:
+    background-color var(--md-dur-short) var(--md-spring-effects),
+    color var(--md-dur-short) var(--md-spring-effects);
 }
 
-.tool-tabs-row .settings-tab-btn:first-child { border-radius: var(--md-shape-full) var(--md-shape-sm) var(--md-shape-sm) var(--md-shape-full); }
-.tool-tabs-row .settings-tab-btn:last-child { border-radius: var(--md-shape-sm) var(--md-shape-full) var(--md-shape-full) var(--md-shape-sm); }
+.tool-tabs-row .settings-tab-btn:hover {
+  background: color-mix(in oklab, var(--md-on-surface) var(--md-state-hover), transparent);
+  color: var(--md-on-surface);
+}
 
 .tool-tabs-row .settings-tab-btn.active {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
-  border-radius: var(--md-shape-full);
 }
 
 .tool-toolbar-card {
