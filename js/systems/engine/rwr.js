@@ -30,6 +30,14 @@ class RWRAudio {
     if (threatState === 'lock') {
       const playMilLockPulse = () => {
         if (this.lastRwrState !== 'lock' || !ctx) return;
+        if (window.AudioSys && typeof window.AudioSys.canPlayCombat === 'function' && !window.AudioSys.canPlayCombat()) {
+          this.stop();
+          return;
+        }
+        if (window.Game && window.Game.simulation && window.Game.simulation.isPaused) {
+          this.stop();
+          return;
+        }
         const nowMs = performance.now();
         if (nowMs - this.lastLockPulseAt < 250) return;
         this.lastLockPulseAt = nowMs;
