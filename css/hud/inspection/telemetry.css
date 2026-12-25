@@ -1,0 +1,167 @@
+/* css/hud/inspection/telemetry.css - Flat M3 Expressive range, sensor, data, and AI state views */
+
+.inspection-range-track {
+  position: relative;
+  height: 6px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+  overflow: visible;
+}
+
+.inspection-range-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--md-primary);
+}
+
+.inspection-range-fill.detecting {
+  background: var(--stat-tier-2);
+}
+
+.inspection-distance-marker {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 3px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-on-surface);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.inspection-range-reading {
+  font-size: 0.60rem;
+  color: var(--md-on-surface-variant);
+}
+
+.inspection-sensor-row {
+  padding: 6px 8px;
+  margin-top: 4px;
+  border-radius: var(--md-shape-sm);
+  background: var(--md-surface-container);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inspection-sensor-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 0.62rem var(--font-mono);
+}
+
+.inspection-sensor-meta b {
+  color: var(--md-on-surface);
+}
+
+.inspection-inbound-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+  border: none;
+  border-radius: var(--md-shape-md);
+  gap: 6px;
+}
+
+.inspection-inbound-card strong {
+  color: var(--md-on-error-container);
+  font: 700 0.66rem var(--font-mono);
+}
+
+.inspection-data-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 11px;
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-lg);
+}
+
+.inspection-data-title {
+  color: var(--md-secondary);
+  font: 700 0.60rem var(--font-mono);
+  padding-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.inspection-data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font: 0.60rem var(--font-mono);
+  padding: 2px 6px;
+  border-radius: var(--md-shape-xs);
+  background: var(--md-surface-container);
+}
+
+.inspection-data-label { color: var(--md-on-surface-variant); }
+.inspection-data-value { color: var(--md-on-surface); text-align: right; }
+
+.insp-cognition-card {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.insp-cognition-card.active-focus {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
+
+.insp-cognition-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+  margin-top: 6px;
+  font: 600 0.62rem var(--font-mono);
+}
+
+.insp-cognition-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 4px 6px;
+  border-radius: var(--md-shape-xs);
+  background: color-mix(in srgb, var(--md-surface-0) 28%, transparent);
+}
+
+.insp-cognition-field span {
+  opacity: 0.80;
+  font-size: 0.56rem;
+}
+
+.insp-cognition-field b {
+  font-size: 0.62rem;
+}
+
+.insp-ico-deg {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  vertical-align: 0.42em;
+  margin-left: 1px;
+}
+
+.insp-ico-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  vertical-align: 0.18em;
+  margin: 0 4px;
+  opacity: 0.75;
+}
+
+.insp-ico-pm {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  vertical-align: -0.05em;
+  margin-right: 1px;
+}

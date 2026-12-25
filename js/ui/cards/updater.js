@@ -32,44 +32,44 @@ class PylonCardUpdater {
 
       if (pkTag) {
         let expectedTag = '';
-        let expectedColor = '#c2d9fc';
+        let expectedColor = 'var(--md-on-surface-variant)';
 
         if (w.isJammerPod) {
           expectedTag = isMobile ? '[ECM]' : 'ACTIVE: [ECM]';
-          expectedColor = '#a8c7fa';
+          expectedColor = 'var(--md-primary)';
         } else if (w.isTargetingPod) {
           if (w.grantsESM) {
             expectedTag = isMobile ? '[ESM]' : 'ACTIVE: [ESM / ELINT]';
-            expectedColor = '#f3c874';
+            expectedColor = 'var(--md-tertiary)';
           } else if (w.grantsIRST && w.a2aPkBonus > 0) {
             expectedTag = isMobile ? '[A2A IRST]' : `ACTIVE: [IRST +${Math.round(w.a2aPkBonus * 100)}% A2A]`;
-            expectedColor = '#a8c7fa';
+            expectedColor = 'var(--md-primary)';
           } else if (w.grantsIRST && w.a2gPkBonus <= 0) {
             expectedTag = isMobile ? '[IRST]' : 'ACTIVE: [PASSIVE IRST]';
-            expectedColor = '#a8c7fa';
+            expectedColor = 'var(--md-primary)';
           } else {
             expectedTag = isMobile ? '[TGP]' : `ACTIVE: [TGP +${Math.round((w.a2gPkBonus || 0) * 100)}%]`;
-            expectedColor = '#7cdca6';
+            expectedColor = 'var(--stat-tier-2)';
           }
         } else if (w.isDecoy || w.isDecoyDrone) {
           expectedTag = isMobile ? '[DECOY]' : 'DEFENSE: [DECOY]';
-          expectedColor = '#c084fc';
+          expectedColor = 'var(--md-secondary)';
         } else if (w.isGunpod || w.category === 'GUN') {
           expectedTag = isMobile ? '[GUNPOD]' : 'BATTERY: [GUNPOD]';
-          expectedColor = '#fde047';
+          expectedColor = 'var(--md-tertiary)';
         } else if (w.isLaser) {
           expectedTag = isMobile ? '[DEW]' : 'DIRECT: [DEW]';
-          expectedColor = '#a8c7fa';
+          expectedColor = 'var(--md-primary)';
         } else {
           const seeker = w.seeker;
           const mixedTag = pkResult.hasMixedSeekers ? ' [MIXED +25%]' : '';
           expectedTag = isMobile ? `[${seeker}]${mixedTag}` : `HOMING: [${seeker}]${mixedTag}`;
           const seekerColors = {
-            'ARH': '#a8c7fa', 'IIR': '#7cdca6', 'EO': '#a8c7fa', 'OPT': '#a8c7fa',
-            'PASSIVE_RADAR': '#ffb830', 'GPS_INS': '#94a3b8', 'INS': '#f5d376', 'LASER': '#7cdca6',
-            'MMW': '#c084fc', 'MMW_IIR': '#c084fc', 'UNGUIDED': '#f2a66e', 'DIRECT_FIRE': '#f3c874'
+            'ARH': 'var(--md-primary)', 'IIR': 'var(--stat-tier-2)', 'EO': 'var(--md-primary)', 'OPT': 'var(--md-primary)',
+            'PASSIVE_RADAR': 'var(--md-tertiary)', 'GPS_INS': 'var(--md-on-surface-variant)', 'INS': 'var(--md-secondary)', 'LASER': 'var(--stat-tier-2)',
+            'MMW': 'var(--md-secondary)', 'MMW_IIR': 'var(--md-secondary)', 'UNGUIDED': 'var(--stat-tier-4)', 'DIRECT_FIRE': 'var(--md-tertiary)'
           };
-          expectedColor = pkResult.hasMixedSeekers ? '#7cdca6' : (seekerColors[seeker] || '#c2d9fc');
+          expectedColor = pkResult.hasMixedSeekers ? 'var(--stat-tier-2)' : (seekerColors[seeker] || 'var(--md-on-surface-variant)');
         }
 
         if (pkTag.textContent !== expectedTag) pkTag.textContent = expectedTag;
@@ -83,7 +83,7 @@ class PylonCardUpdater {
       }
 
       if (w.isTargetingPod) {
-        if (pkFill) { pkFill.style.width = '100%'; pkFill.style.background = w.grantsESM ? '#f3c874' : (w.grantsIRST && w.a2aPkBonus > 0 ? '#a8c7fa' : '#7cdca6'); }
+        if (pkFill) { pkFill.style.width = '100%'; pkFill.style.background = w.grantsESM ? 'var(--md-tertiary)' : (w.grantsIRST && w.a2aPkBonus > 0 ? 'var(--md-primary)' : 'var(--stat-tier-2)'); }
         if (fireBtn && !fireBtn.disabled) {
           fireBtn.disabled = true;
           fireBtn.textContent = w.grantsESM
@@ -101,8 +101,8 @@ class PylonCardUpdater {
           fireBtn.disabled = true;
           const coolText = `RECHARGE (${item.cooldown.toFixed(1)}s)`;
           if (fireBtn.textContent !== coolText) fireBtn.textContent = coolText;
-          fireBtn.style.color = '#94a3b8';
-          fireBtn.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+          fireBtn.style.color = 'var(--md-on-surface-variant)';
+          fireBtn.style.borderColor = '';
         }
         return;
       }
@@ -125,8 +125,8 @@ class PylonCardUpdater {
           fireBtn.disabled = true;
           const depText = (item.station === 'INTERNAL') ? 'EMPTY BAY' : 'DEPLETED (JETTISONED)';
           if (fireBtn.textContent !== depText) fireBtn.textContent = depText;
-          fireBtn.style.color = '#94a3b8';
-          fireBtn.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+          fireBtn.style.color = 'var(--md-on-surface-variant)';
+          fireBtn.style.borderColor = '';
         }
         cardEl.classList.add('depleted-rack');
         return;
@@ -140,8 +140,8 @@ class PylonCardUpdater {
           fireBtn.disabled = !hasTokens;
           const podText = hasTokens ? `POD BURST (${w.damagePerBurst} HP)` : 'NEED TOK';
           if (fireBtn.textContent !== podText) fireBtn.textContent = podText;
-          fireBtn.style.color = '#ffffff';
-          fireBtn.style.borderColor = 'var(--theme-primary)';
+          fireBtn.style.color = '';
+          fireBtn.style.borderColor = '';
         }
         return;
       }
@@ -151,15 +151,15 @@ class PylonCardUpdater {
         if (fireBtn) {
           fireBtn.disabled = true;
           if (fireBtn.textContent !== 'SELECT TARGET') fireBtn.textContent = 'SELECT TARGET';
-          fireBtn.style.color = '#94a3b8';
-          fireBtn.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+          fireBtn.style.color = 'var(--md-on-surface-variant)';
+          fireBtn.style.borderColor = '';
         }
         return;
       }
 
       if (pkFill) {
         const nextW = `${currentPk}%`;
-        const nextBg = pkResult.color || '#a8c7fa';
+        const nextBg = pkResult.color || 'var(--md-primary)';
         if (pkFill._lastW !== nextW) { pkFill._lastW = nextW; pkFill.style.width = nextW; }
         if (pkFill._lastBg !== nextBg) { pkFill._lastBg = nextBg; pkFill.style.background = nextBg; }
       }
@@ -169,8 +169,7 @@ class PylonCardUpdater {
       if (fireBtn) {
         fireBtn.disabled = !canFire;
         let expectedBtnText = '';
-        let expectedBtnColor = '#ffffff';
-        let expectedBtnBorder = 'var(--theme-primary)';
+        let expectedBtnColor = '';
 
         const trackState = (validTarget.type || validTarget.team === activeUnit.team)
           ? 'TRACKED'
@@ -182,29 +181,23 @@ class PylonCardUpdater {
 
         if (isStale) {
           expectedBtnText = 'STALE TRACK (RE-ACQUIRE)';
-          expectedBtnColor = '#fb7185';
-          expectedBtnBorder = 'rgba(251, 113, 133, 0.45)';
+          expectedBtnColor = 'var(--stat-tier-5)';
         } else if (['AIR ONLY', 'GROUND ONLY', 'IMMUNE', 'TOO CLOSE', 'OUT OF RANGE', 'OFF BORESIGHT'].includes(pkResult.label)) {
           expectedBtnText = pkResult.label;
           if (pkResult.label === 'OUT OF RANGE' || pkResult.label === 'TOO CLOSE' || pkResult.label === 'OFF BORESIGHT') {
-            expectedBtnColor = '#f87171';
-            expectedBtnBorder = 'rgba(244, 63, 94, 0.4)';
+            expectedBtnColor = 'var(--stat-tier-5)';
           } else {
-            expectedBtnColor = '#94a3b8';
-            expectedBtnBorder = 'rgba(255, 255, 255, 0.1)';
+            expectedBtnColor = 'var(--md-on-surface-variant)';
           }
         } else if (curTokens < tokenCost) {
           expectedBtnText = 'NEED TOK';
-          expectedBtnColor = '#f3c874';
-          expectedBtnBorder = 'rgba(251, 191, 36, 0.35)';
+          expectedBtnColor = 'var(--md-tertiary)';
         } else if (validTarget.isCivilian) {
           expectedBtnText = 'CIVILIAN ROE (-2000 VP)';
-          expectedBtnColor = '#f26d7d';
-          expectedBtnBorder = 'rgba(244, 63, 94, 0.5)';
+          expectedBtnColor = 'var(--stat-tier-5)';
         } else if (!isKnown) {
           expectedBtnText = `ENGAGE BOGEY [? (${currentPk}%)]`;
-          expectedBtnColor = '#f2a66e';
-          expectedBtnBorder = 'rgba(249, 115, 22, 0.5)';
+          expectedBtnColor = 'var(--stat-tier-4)';
         } else if (pkResult.hasMixedSeekers) {
           expectedBtnText = `ENGAGE (EST. ${currentPk}% MIXED +25%)`;
         } else {
@@ -213,7 +206,7 @@ class PylonCardUpdater {
 
         if (fireBtn.textContent !== expectedBtnText) fireBtn.textContent = expectedBtnText;
         if (fireBtn.style.color !== expectedBtnColor) fireBtn.style.color = expectedBtnColor;
-        if (fireBtn.style.borderColor !== expectedBtnBorder) fireBtn.style.borderColor = expectedBtnBorder;
+        if (fireBtn.style.borderColor) fireBtn.style.borderColor = '';
       }
     });
   }

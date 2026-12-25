@@ -1,6 +1,15 @@
-/* AIRSPACE STANDOFF: Inspection Graphs Workspace Stylesheet */
+/* css/hud/inspection/graphs.css - Flat M3 Expressive inspection graphs */
 
-.inspection-graph-card { padding: 10px 12px; background: var(--md-surface-2); border: 1px solid var(--md-card-border); border-radius: 16px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+.inspection-graph-card {
+  padding: 11px 13px;
+  background: var(--md-surface-container-low);
+  border: none;
+  border-radius: var(--md-shape-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
 
 .inspection-graph-header {
   display: flex;
@@ -11,9 +20,9 @@
 }
 
 .inspection-graph-title {
-  color: var(--theme-accent);
-  font: 700 0.66rem var(--font-dotdigital);
-  letter-spacing: 0.4px;
+  color: var(--md-secondary);
+  font: 700 0.66rem var(--font-display);
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   margin: 0;
 }
@@ -63,44 +72,36 @@
   .inspection-graph-select option:hover { background: var(--md-surface-container-highest); }
 }
 
-.inspection-graph-canvas-wrap { width: 100%; position: relative; background: #000000; border: 1px solid var(--md-outline-subtle); border-radius: 12px; overflow: hidden; }
-
-.inspection-graph-canvas {
-  display: block;
+.inspection-graph-canvas-wrap {
   width: 100%;
-  height: 190px;
+  position: relative;
+  background: #000000;
+  border: none;
+  border-radius: var(--md-shape-md);
+  overflow: hidden;
 }
 
-.inspection-graph-canvas.compact {
-  height: 170px;
-}
-
-.inspection-graph-canvas.turn-gauge {
-  height: 240px;
-}
-
-.inspection-graph-canvas.tall {
-  height: 220px;
-}
+.inspection-graph-canvas { display: block; width: 100%; height: 190px; }
+.inspection-graph-canvas.compact { height: 170px; }
+.inspection-graph-canvas.turn-gauge { height: 240px; }
+.inspection-graph-canvas.tall { height: 220px; }
 
 .inspection-graph-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font: 600 0.58rem var(--font-dotdigital);
-  color: var(--color-moon-mist);
+  font: 600 0.58rem var(--font-mono);
+  color: var(--md-on-surface-variant);
   flex-wrap: wrap;
   gap: 4px;
 }
 
-.inspection-graph-meta b {
-  color: var(--color-pure-white);
-}
+.inspection-graph-meta b { color: var(--md-on-surface); }
 
 .threat-radar-list {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   margin-top: 4px;
 }
 
@@ -108,20 +109,18 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 3px 6px;
-  border-radius: var(--radius-badge);
-  background: rgba(255, 255, 255, 0.03);
-  font: 600 0.56rem var(--font-dotdigital);
+  padding: 5px 8px;
+  border-radius: var(--md-shape-sm);
+  background: var(--md-surface-container);
+  font: 600 0.56rem var(--font-mono);
 }
 
 .threat-radar-row.locked {
-  border-left: 2px solid var(--color-red);
-  background: rgba(244, 63, 94, 0.10);
-  color: #fecdd3;
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
 }
 
 .threat-radar-row.sweeping {
-  border-left: 2px solid var(--color-amber);
-  background: rgba(251, 191, 36, 0.08);
-  color: #fef08a;
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
 }

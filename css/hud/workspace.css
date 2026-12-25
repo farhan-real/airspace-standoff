@@ -1,4 +1,4 @@
-/* AIRSPACE STANDOFF: Cockpit Workspace Layout */
+/* css/hud/workspace.css - Flat M3 Expressive cockpit workspace layout */
 
 .hud-container {
   display: flex;
@@ -8,8 +8,7 @@
   width: 100%;
   overflow: hidden;
   padding: 0;
-  box-sizing: border-box;
-  background-color: var(--color-pitch-black);
+  background: var(--md-surface-0);
 }
 
 .cockpit-workspace {
@@ -17,17 +16,16 @@
   min-height: 0;
   height: 0;
   display: grid;
-  grid-template-columns: 220px 1fr 315px;
+  grid-template-columns: 224px 1fr 318px;
   gap: 8px;
   padding: 8px;
-  background-color: #000000;
+  background: var(--md-surface-0);
   overflow: hidden;
   position: relative;
-  border-bottom: none;
 }
 
 .cockpit-workspace.fleet-collapsed {
-  grid-template-columns: 1fr 315px;
+  grid-template-columns: 1fr 318px;
 }
 
 .cockpit-workspace.fleet-collapsed #pane-fleet {
@@ -36,14 +34,12 @@
 
 .strip-header {
   background: transparent;
-  padding: 6px 10px 7px 10px;
-  font-size: 0.65rem;
+  padding: 8px 12px 6px;
+  font-size: 0.66rem;
   font-weight: 700;
-  font-family: var(--font-untitled-sans);
+  font-family: var(--font-display);
   color: var(--md-primary);
-  border-bottom: 1px solid var(--md-outline-subtle);
-  border-left: none;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em;
   flex-shrink: 0;
 }
 
@@ -52,18 +48,15 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  box-sizing: border-box;
 }
 
 .strip-subhead {
   font-size: 0.60rem;
-  font-weight: 600;
-  color: var(--color-moon-mist);
-  font-family: var(--font-untitled-sans);
-  padding: 3px 0;
-  border-bottom: 1px solid var(--glass-border);
-  margin-bottom: 2px;
-  letter-spacing: 0.4px;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+  font-family: var(--font-mono);
+  padding: 2px 0 4px;
+  letter-spacing: 0.05em;
   flex-shrink: 0;
 }
 
@@ -72,32 +65,32 @@
 }
 
 .fleet-collapse-btn {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   padding: 0;
-  border-radius: 50%;
-  background: var(--md-surface-3);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--color-ice-highlight);
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-high);
+  border: none;
+  color: var(--md-on-surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.14s var(--ease-m3), border-color 0.14s var(--ease-m3);
+  transition: background var(--md-dur-short) var(--md-spring-effects);
 }
 
 .fleet-collapse-btn:hover {
   background: var(--md-primary-container);
-  border-color: rgba(168, 199, 250, 0.35);
+  color: var(--md-on-primary-container);
 }
 
 .mobile-steering-overlay {
   display: none;
   position: absolute;
-  bottom: 8px;
+  bottom: 10px;
   right: 12px;
-  gap: 5px;
+  gap: 6px;
   pointer-events: none;
   z-index: 15;
 }
@@ -108,16 +101,14 @@ body.has-touch .mobile-steering-overlay,
 }
 
 @media (max-width: 1440px) and (min-width: 1201px) {
-  .cockpit-workspace { grid-template-columns: 200px 1fr 295px; }
-  .cockpit-workspace.fleet-collapsed { grid-template-columns: 1fr 295px; }
+  .cockpit-workspace { grid-template-columns: 204px 1fr 296px; }
+  .cockpit-workspace.fleet-collapsed { grid-template-columns: 1fr 296px; }
 }
 
 @media (min-width: 1025px) and (max-width: 1366px) {
-  .cockpit-workspace { grid-template-columns: 190px 1fr 280px; }
-  .cockpit-workspace.fleet-collapsed { grid-template-columns: 1fr 280px; }
+  .cockpit-workspace { grid-template-columns: 194px 1fr 282px; }
+  .cockpit-workspace.fleet-collapsed { grid-template-columns: 1fr 282px; }
 }
-
-
 
 @media (max-width: 1024px), (max-height: 550px) and (max-width: 1024px) {
   .cockpit-workspace {
@@ -130,9 +121,7 @@ body.has-touch .mobile-steering-overlay,
     position: relative !important;
   }
 
-  .mobile-steering-overlay {
-    display: flex !important;
-  }
+  .mobile-steering-overlay { display: flex !important; }
 
   #pane-radar.radar-viewport {
     display: flex !important;
@@ -150,11 +139,11 @@ body.has-touch .mobile-steering-overlay,
     width: 280px !important;
     max-height: 100% !important;
     height: 100% !important;
-    background: var(--md-surface-1) !important;
-    border: 1px solid var(--md-outline-subtle) !important;
-    border-radius: 16px !important;
-    padding: 6px !important;
-    gap: 4px !important;
+    background: var(--md-surface-container-lowest) !important;
+    border: none !important;
+    border-radius: var(--md-shape-lg-inc) !important;
+    padding: 8px !important;
+    gap: 6px !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     z-index: 2 !important;
@@ -165,23 +154,23 @@ body.has-touch .mobile-steering-overlay,
     position: fixed;
     inset: 0;
     z-index: 1200;
-    background: rgba(0, 0, 0, 0.96);
-    padding: 8px 12px;
+    background: var(--md-surface-0);
+    padding: 10px 12px;
+    border-radius: 0;
     overflow-y: auto;
-    box-sizing: border-box;
     width: 100%;
     height: 100%;
   }
 
   html.safe-zone-on #pane-fleet.squadron-flight-data,
   body.safe-zone-on #pane-fleet.squadron-flight-data {
-    padding: max(8px, var(--safe-top, 0px)) max(12px, var(--safe-right, 0px)) max(8px, var(--safe-bottom, 0px)) max(12px, var(--safe-left, 0px));
+    padding: max(10px, var(--safe-top, 0px)) max(12px, var(--safe-right, 0px)) max(10px, var(--safe-bottom, 0px)) max(12px, var(--safe-left, 0px));
   }
 
   #pane-fleet.squadron-flight-data.drawer-open {
     display: flex !important;
     flex-direction: column !important;
-    gap: 6px !important;
+    gap: 8px !important;
   }
 
   #fleet-strip-header {
@@ -192,15 +181,13 @@ body.has-touch .mobile-steering-overlay,
     width: 100% !important;
   }
 
-  .fleet-collapse-btn {
-    display: none !important;
-  }
+  .fleet-collapse-btn { display: none !important; }
 
   .fleet-drawer-close-btn {
     display: inline-flex !important;
     margin-left: auto !important;
-    min-height: 28px;
-    padding: 3px 12px;
+    min-height: 30px;
+    padding: 0 14px;
     font-weight: 700;
     flex-shrink: 0;
   }
