@@ -53,6 +53,7 @@
   "./css/screens/debrief.css": "5853dd32ae69",
   "./css/screens/difficulties.css": "bab4fed433d4",
   "./css/screens/home.css": "abf8d628bac4",
+  "./css/screens/manual.css": "2edb57ff15d4",
   "./css/screens/modes.css": "432278367265",
   "./css/screens/navrail.css": "942bd38bd196",
   "./css/screens/ordnance.css": "205b6825731a",
@@ -88,7 +89,7 @@
   "./icons/settings.svg": "8f4ef98e0db4",
   "./icons/star.svg": "0f10dc078582",
   "./icons/trash.svg": "0156386239c4",
-  "./index.html": "88de320447be",
+  "./index.html": "f5db58522f53",
   "./js/data/ai_difficulties.js": "10032a2c13db",
   "./js/data/aircraft.js": "faf8323e5d29",
   "./js/data/aircraft/air_dominance.js": "bb97b5d22623",
@@ -336,7 +337,7 @@
   "./js/ui/screens/squadroncard.js": "edd8926baad6",
   "./js/ui/screens/storedpane.js": "66c1219bb436",
   "./js/ui/screens/themes.js": "df6a69a90c60",
-  "./js/ui/screens/tools.js": "7816d1e4a832",
+  "./js/ui/screens/tools.js": "720c4481bc02",
   "./js/ui/settings.js": "8fb451513c2e",
   "./manifest.webmanifest": "ca9ba6727ec7"
 }

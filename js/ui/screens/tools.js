@@ -50,19 +50,50 @@ class ManualScreenController {
     this.pm = pm;
     this.router = router;
     this.el = document.getElementById('screen-manual');
+    this._onResize = null;
+    this._onKeyDown = null;
+  }
+
+  isCompactViewport() {
+    if (typeof window.matchMedia === 'function') {
+      return window.matchMedia('(max-width: 899px), (max-height: 540px) and (max-width: 1024px)').matches;
+    }
+    return window.innerWidth <= 899;
+  }
+
+  syncSidebarAria() {
+    const ws = document.getElementById('manual-workspace');
+    const toggleBtn = document.getElementById('btn-manual-index-toggle');
+    const backdrop = document.getElementById('manual-sidebar-backdrop');
+    if (!ws || !toggleBtn) return;
+    const isCompact = this.isCompactViewport();
+    const isOpen = isCompact
+      ? ws.classList.contains('sidebar-open')
+      : !ws.classList.contains('sidebar-collapsed');
+    toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    toggleBtn.classList.toggle('active', isOpen);
+    if (backdrop) backdrop.setAttribute('aria-hidden', (isCompact && isOpen) ? 'false' : 'true');
+  }
+
+  closeMobileSidebar() {
+    const ws = document.getElementById('manual-workspace');
+    if (!ws) return;
+    ws.classList.remove('sidebar-open');
+    this.syncSidebarAria();
   }
 
   onEnter() {
     this.mount();
     if (typeof window.openFlightManualInScreen === 'function') window.openFlightManualInScreen();
+    this.syncSidebarAria();
   }
 
   mount() {
     if (!this.el || this.el.dataset.mounted === '1') return;
     this.el.dataset.mounted = '1';
     this.el.innerHTML = `
-      <div class="tool-screen-shell">
-        <header class="m3-screen-head" style="margin-bottom:0;">
+      <div class="tool-screen-shell manual-screen-shell">
+        <header class="m3-screen-head manual-screen-head">
           <div class="m3-head-text">
             <span class="m3-kicker">Reference</span>
             <h1 class="m3-headline">Flight Manual</h1>
@@ -72,9 +103,17 @@ class ManualScreenController {
             <button type="button" class="m3-back-btn" id="btn-close-glossary">&larr; Back</button>
           </div>
         </header>
-        <div class="manual-toolbar tool-toolbar-card">
+        <div class="manual-control-bar">
+          <button type="button" class="m3-btn-tonal m3-btn-sm manual-index-toggle" id="btn-manual-index-toggle" aria-expanded="false" aria-controls="manual-index-sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="16" y2="12"></line>
+              <line x1="4" y1="17" x2="18" y2="17"></line>
+            </svg>
+            <span>Index</span>
+          </button>
           <search class="manual-search-row">
-            <input type="text" id="manual-search-filter" class="manual-search-input" placeholder="Search manual (EMCON, Clutter, RCS, Notch, Mission Editor, Inspection)..." aria-label="Search flight manual">
+            <input type="text" id="manual-search-filter" class="manual-search-input" placeholder="Search manual (EMCON, Clutter, RCS, Notch, Controls)..." aria-label="Search flight manual">
             <div id="manual-search-actions" class="manual-search-actions">
               <span id="manual-search-count" class="manual-search-count"></span>
               <button type="button" id="btn-manual-search-prev" class="manual-search-nav-btn" title="Previous Match" aria-label="Previous Match">&lt;</button>
@@ -82,14 +121,66 @@ class ManualScreenController {
               <button type="button" id="btn-manual-search-clear" class="manual-search-clear-btn" title="Clear Search" aria-label="Clear Search">&times;</button>
             </div>
           </search>
-          <div class="manual-nav-wrapper">
-            <button type="button" id="btn-manual-nav-prev" class="manual-nav-scroll-btn" title="Scroll left" aria-label="Scroll chapters left"><img src="icons/arrowleft.svg" width="9" height="9" alt=""></button>
-            <nav class="manual-nav-bar" id="manual-quick-nav-bar" aria-label="Manual chapters"></nav>
-            <button type="button" id="btn-manual-nav-next" class="manual-nav-scroll-btn" title="Scroll right" aria-label="Scroll chapters right"><img src="icons/arrowright.svg" width="9" height="9" alt=""></button>
-          </div>
         </div>
-        <div class="tool-screen-body glossary-content" id="glossary-modal-content" role="region" aria-label="Flight manual content" tabindex="0"></div>
+        <div class="manual-workspace" id="manual-workspace">
+          <div class="manual-sidebar-backdrop" id="manual-sidebar-backdrop" aria-hidden="true"></div>
+          <aside class="manual-toolbar manual-index-sidebar" id="manual-index-sidebar" aria-label="Manual chapter index">
+            <div class="manual-sidebar-head">
+              <span>Chapters</span>
+              <button type="button" class="manual-sidebar-close" id="btn-manual-index-close" aria-label="Close index">&times;</button>
+            </div>
+            <div class="manual-nav-wrapper">
+              <button type="button" id="btn-manual-nav-prev" class="manual-nav-scroll-btn" title="Scroll left" aria-label="Scroll chapters left"><img src="icons/arrowleft.svg" width="9" height="9" alt=""></button>
+              <nav class="manual-nav-bar" id="manual-quick-nav-bar" aria-label="Manual chapters"></nav>
+              <button type="button" id="btn-manual-nav-next" class="manual-nav-scroll-btn" title="Scroll right" aria-label="Scroll chapters right"><img src="icons/arrowright.svg" width="9" height="9" alt=""></button>
+            </div>
+          </aside>
+          <div class="tool-screen-body glossary-content manual-content-pane" id="glossary-modal-content" role="region" aria-label="Flight manual content" tabindex="0"></div>
+        </div>
       </div>`;
+
+    const ws = document.getElementById('manual-workspace');
+    const toggleBtn = document.getElementById('btn-manual-index-toggle');
+    const closeBtn = document.getElementById('btn-manual-index-close');
+    const backdrop = document.getElementById('manual-sidebar-backdrop');
+    const navBar = document.getElementById('manual-quick-nav-bar');
+
+    if (toggleBtn && ws) {
+      toggleBtn.onclick = () => {
+        if (this.isCompactViewport()) ws.classList.toggle('sidebar-open');
+        else ws.classList.toggle('sidebar-collapsed');
+        this.syncSidebarAria();
+        if (typeof AudioSys !== 'undefined') AudioSys.playClick();
+      };
+    }
+    if (closeBtn) closeBtn.onclick = () => this.closeMobileSidebar();
+    if (backdrop) backdrop.onclick = () => this.closeMobileSidebar();
+    if (navBar) {
+      navBar.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('.manual-nav-btn') && this.isCompactViewport()) {
+          this.closeMobileSidebar();
+        }
+      });
+    }
+    if (!this._onResize) {
+      this._onResize = () => {
+        if (!this.isCompactViewport() && ws) ws.classList.remove('sidebar-open');
+        this.syncSidebarAria();
+      };
+      window.addEventListener('resize', this._onResize, { passive: true });
+    }
+    if (!this._onKeyDown) {
+      this._onKeyDown = (e) => {
+        if (e.key === 'Escape' && this.router && this.router.current === 'manual' && this.isCompactViewport()) {
+          if (ws && ws.classList.contains('sidebar-open')) {
+            e.preventDefault();
+            this.closeMobileSidebar();
+          }
+        }
+      };
+      document.addEventListener('keydown', this._onKeyDown);
+    }
+    this.syncSidebarAria();
   }
 }
 
