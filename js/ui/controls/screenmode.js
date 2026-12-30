@@ -9,6 +9,70 @@ class FullscreenHandler {
     this.sys = controlsSys;
     this.game = controlsSys ? controlsSys.game : null;
     this.isPseudoFullscreen = false;
+    this._didLockOrientation = false;
+    this._orientationLockPending = false;
+    this._gestureLockBound = false;
+  }
+
+  lockLandscape() {
+    if (this._orientationLockPending || this._didLockOrientation) {
+      return Promise.resolve(this._didLockOrientation);
+    }
+    if (typeof screen === 'undefined' || !screen.orientation || typeof screen.orientation.lock !== 'function') {
+      return Promise.resolve(false);
+    }
+    try {
+      const res = screen.orientation.lock('landscape');
+      if (res && typeof res.then === 'function') {
+        this._orientationLockPending = true;
+        return res.then(() => {
+          this._orientationLockPending = false;
+          this._didLockOrientation = true;
+          this.triggerViewportResize();
+          return true;
+        }).catch(() => {
+          this._orientationLockPending = false;
+          return false;
+        });
+      }
+      this._didLockOrientation = true;
+      this.triggerViewportResize();
+      return Promise.resolve(true);
+    } catch (e) {
+      this._orientationLockPending = false;
+      return Promise.resolve(false);
+    }
+  }
+
+  unlockOrientation() {
+    this._orientationLockPending = false;
+    if (!this._didLockOrientation || this.isFullscreenDisplayMode()) return;
+    this._didLockOrientation = false;
+    try {
+      if (typeof screen !== 'undefined' && screen.orientation && typeof screen.orientation.unlock === 'function') {
+        screen.orientation.unlock();
+      }
+    } catch (e) {}
+  }
+
+  bindGestureOrientationLock() {
+    if (this._gestureLockBound) return;
+    this._gestureLockBound = true;
+
+    const cleanup = () => {
+      document.removeEventListener('touchend', onFirstGesture, true);
+      document.removeEventListener('click', onFirstGesture, true);
+      document.removeEventListener('keydown', onFirstGesture, true);
+    };
+
+    const onFirstGesture = () => {
+      cleanup();
+      this.lockLandscape();
+    };
+
+    document.addEventListener('touchend', onFirstGesture, { capture: true, passive: true });
+    document.addEventListener('click', onFirstGesture, true);
+    document.addEventListener('keydown', onFirstGesture, true);
   }
 
   isFullscreenDisplayMode() {
@@ -172,6 +236,7 @@ class FullscreenHandler {
         this.exitPseudoFullscreen();
       }
       if (this.isNativeFullscreen()) {
+        this.unlockOrientation();
         await this.exitNativeFullscreen();
       }
     } else {
@@ -179,7 +244,9 @@ class FullscreenHandler {
       if (this.hasNativeSupport()) {
         succeeded = await this.requestNativeFullscreen();
       }
-      if (!succeeded) {
+      if (succeeded) {
+        this.lockLandscape();
+      } else {
         this.enterPseudoFullscreen();
       }
     }
@@ -275,6 +342,7 @@ class FullscreenHandler {
       if (this.isActive() || this.shouldHideFullscreenControls()) return;
       this.requestNativeFullscreen().then((ok) => {
         if (ok) {
+          this.lockLandscape();
           this.updateUI();
           this.triggerViewportResize();
         }
@@ -291,6 +359,9 @@ class FullscreenHandler {
       if (document.documentElement) document.documentElement.classList.add('is-pwa', 'is-pwa-fullscreen');
       if (document.body) document.body.classList.add('is-pwa', 'is-pwa-fullscreen');
       this.updateUI();
+      this.lockLandscape().then((locked) => {
+        if (!locked) this.bindGestureOrientationLock();
+      });
       return;
     }
 
@@ -325,6 +396,9 @@ class FullscreenHandler {
           this.isPseudoFullscreen = false;
           if (document.documentElement) document.documentElement.classList.remove('pseudo-fullscreen');
           if (document.body) document.body.classList.remove('pseudo-fullscreen');
+          this.lockLandscape();
+        } else {
+          this.unlockOrientation();
         }
         this.updateUI();
         this.triggerViewportResize();
